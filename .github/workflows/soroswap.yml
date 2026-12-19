@@ -25,11 +25,11 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
-      - name: Build drydock
-        run: cargo build --release --locked -p drydock
-
       - name: Build the candidates from Soroswap's source
         run: ./examples/soroswap/build-candidates.sh
+
+      - name: Build drydock
+        run: cargo build --release --locked -p drydock
 
       - name: Rehearse the current code
         run: NAME=current ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
@@ -44,7 +44,7 @@ jobs:
         if: always()
         run: |
           for n in current sdk30 sdk30-contracttype; do
-            [ -f "$OUT/$n.md" ] && { echo "## $n"; cat "$OUT/$n.md"; } >> "$GITHUB_STEP_SUMMARY"
+            if [ -f "$OUT/$n.md" ]; then { echo "## $n"; cat "$OUT/$n.md"; } >> "$GITHUB_STEP_SUMMARY"; fi
           done
 
       - uses: actions/upload-artifact@v4
