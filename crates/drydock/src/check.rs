@@ -63,7 +63,7 @@ fn lifetime(fork: &Fork, fleet: &Fleet, current: [u8; 32]) -> Vec<Finding> {
         }
         let days = u64::from(until.saturating_sub(now)) * 5 / 86_400;
         let what = if until < now {
-            format!("{what} is already archived; it has to be restored before members can use it")
+            format!("{what} is already archived; it has to be restored before anyone can call it")
         } else {
             format!("{what} is archived after ledger {until}, about {days} day(s) from now; extend it before then")
         };

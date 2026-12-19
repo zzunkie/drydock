@@ -16,6 +16,7 @@
         <a class="mark" href="#">Drydock</a>
         <nav>
           <a href="#candidates">Candidates</a>
+          <a href="#mainnet">Mainnet</a>
           <a href="#fleet">Live fleet</a>
           <a href="#gate">On-chain gate</a>
           <a href="#run">Run it</a>
@@ -46,6 +47,18 @@
           the three vaults deployed on testnet; select a row to see what it found.
         </p>
         <div id="matrix" class="matrix-wrap"><p class="muted">Loading reports…</p></div>
+      </section>
+
+      <section class="wrap" id="mainnet">
+        <h2>Soroswap's 232 pairs on mainnet</h2>
+        <p class="section-lede">
+          Soroswap runs 232 pair contracts on one Wasm. Drydock forked every pair from a public mainnet
+          RPC, read-only, and rehearsed three candidates: the code the pairs run now, Soroswap's own
+          source ported from soroban-sdk 20 to 30, and the same port with its storage keys rewritten as a
+          <span class="mono">#[contracttype]</span> enum. Each square is one pair; select one to see what
+          Drydock found there.
+        </p>
+        <div id="mainnet-out"><p class="muted">Loading the recorded runs…</p></div>
       </section>
 
       <section class="wrap" id="fleet">

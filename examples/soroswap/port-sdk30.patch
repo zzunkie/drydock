@@ -1,0 +1,129 @@
+diff --git a/contracts/factory-interface/Cargo.toml b/contracts/factory-interface/Cargo.toml
+index f02ba9c..09b7176 100644
+--- a/contracts/factory-interface/Cargo.toml
++++ b/contracts/factory-interface/Cargo.toml
+@@ -6,7 +6,7 @@ edition = "2021"
+ publish = false
+ 
+ [dependencies]
+-soroban-sdk = { version = "20.2.0" }
++soroban-sdk = { version = "30.1.0" }
+ 
+ [dev_dependencies]
+-soroban-sdk = { version = "20.2.0", features = ["testutils"] }
+\ No newline at end of file
++soroban-sdk = { version = "30.1.0", features = ["testutils"] }
+\ No newline at end of file
+diff --git a/contracts/pair/Cargo.toml b/contracts/pair/Cargo.toml
+index 8d0dd4d..74095eb 100644
+--- a/contracts/pair/Cargo.toml
++++ b/contracts/pair/Cargo.toml
+@@ -9,14 +9,14 @@ publish = false
+ crate-type = ["cdylib"]
+ 
+ [dependencies]
+-soroban-sdk = { version = "20.2.0" }
+-soroban-token-sdk = { version = "20.0.0" }
++soroban-sdk = { version = "30.1.0" }
++soroban-token-sdk = { version = "30.1.0" }
+ num-integer = { version = "0.1.45", default-features = false, features = ["i128"] }
+ soroswap-factory-interface={ path="../factory-interface", version="0.0.1", package="soroswap-factory-interface" }
+ 
+ 
+ [dev_dependencies]
+-soroban-sdk = { version = "20.2.0", features = ["testutils"] } 
++soroban-sdk = { version = "30.1.0", features = ["testutils"] } 
+ soroswap-factory-interface={path="../factory-interface"}
+ 
+ [profile.release]
+diff --git a/contracts/pair/src/lib.rs b/contracts/pair/src/lib.rs
+index 944ad65..a338c72 100644
+--- a/contracts/pair/src/lib.rs
++++ b/contracts/pair/src/lib.rs
+@@ -17,8 +17,8 @@ mod strings;
+ // ANY TOKEN CONTRACT
+ // TODO: Simplify this and use a any_token_interface
+ pub mod any_token {
+-    soroban_sdk::contractimport!(file = "../token/target/wasm32-unknown-unknown/release/soroban_token_contract.wasm");
+-    pub type TokenClient<'a> = Client<'a>;
++    // soroban-sdk 30 ships the standard token client, so the pair no longer imports a token Wasm.
++    pub type TokenClient<'a> = soroban_sdk::token::TokenClient<'a>;
+ }
+ 
+ use storage::*;
+diff --git a/contracts/pair/src/soroswap_pair_token/contract.rs b/contracts/pair/src/soroswap_pair_token/contract.rs
+index 1e155dc..f0de054 100644
+--- a/contracts/pair/src/soroswap_pair_token/contract.rs
++++ b/contracts/pair/src/soroswap_pair_token/contract.rs
+@@ -10,7 +10,14 @@ use crate::soroswap_pair_token::storage_types::{AllowanceDataKey, AllowanceValue
+ use crate::soroswap_pair_token::storage_types::{INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD};
+ use soroban_sdk::token::{self, Interface as _};
+ use soroban_sdk::{contract, contractimpl, Address, Env, String};
+-use soroban_token_sdk::TokenUtils;
++use soroban_sdk::{symbol_short, IntoVal, Val};
++
++// soroban-token-sdk 30 dropped `TokenUtils::events()`. These publish the same topics and
++// data the v20 helpers did, so indexers see identical events.
++fn publish<T: IntoVal<Env, Val>>(e: &Env, topics: T, data: impl IntoVal<Env, Val>) {
++    #[allow(deprecated)]
++    e.events().publish(topics, data);
++}
+ 
+ fn check_nonnegative_amount(amount: i128) {
+     if amount < 0 {
+@@ -28,7 +35,7 @@ pub fn internal_burn(e: Env, from: Address, amount: i128) {
+     spend_balance(&e, from.clone(), amount);
+     decrease_total_supply(&e, amount);
+ 
+-    TokenUtils::new(&e).events().burn(from, amount);
++    publish(&e, (symbol_short!("burn"), from), amount);
+ } 
+ 
+ pub fn internal_mint(e: Env, to: Address, amount: i128) {
+@@ -41,7 +48,7 @@ pub fn internal_mint(e: Env, to: Address, amount: i128) {
+     receive_balance(&e, to.clone(), amount);
+     increase_total_supply(&e, amount);
+ 
+-    TokenUtils::new(&e).events().mint(e.current_contract_address(), to, amount);
++    publish(&e, (symbol_short!("mint"), e.current_contract_address(), to), amount);
+ }
+ 
+ 
+@@ -82,9 +89,7 @@ impl token::Interface for SoroswapPairToken {
+             .extend_ttl(INSTANCE_LIFETIME_THRESHOLD, INSTANCE_BUMP_AMOUNT);
+ 
+         write_allowance(&e, from.clone(), spender.clone(), amount, expiration_ledger);
+-        TokenUtils::new(&e)
+-            .events()
+-            .approve(from, spender, amount, expiration_ledger);
++        publish(&e, (symbol_short!("approve"), from, spender), (amount, expiration_ledger));
+     }
+ 
+     fn balance(e: Env, id: Address) -> i128 {
+@@ -105,7 +110,7 @@ impl token::Interface for SoroswapPairToken {
+ 
+         spend_balance(&e, from.clone(), amount);
+         receive_balance(&e, to.clone(), amount);
+-        TokenUtils::new(&e).events().transfer(from, to, amount);
++        publish(&e, (symbol_short!("transfer"), from, to), amount);
+     }
+ 
+     fn transfer_from(e: Env, spender: Address, from: Address, to: Address, amount: i128) {
+@@ -120,7 +125,7 @@ impl token::Interface for SoroswapPairToken {
+         spend_allowance(&e, from.clone(), spender, amount);
+         spend_balance(&e, from.clone(), amount);
+         receive_balance(&e, to.clone(), amount);
+-        TokenUtils::new(&e).events().transfer(from, to, amount)
++        publish(&e, (symbol_short!("transfer"), from, to), amount)
+     }
+ 
+     fn burn(e: Env, from: Address, amount: i128) {
+@@ -141,7 +146,7 @@ impl token::Interface for SoroswapPairToken {
+         spend_balance(&e, from.clone(), amount);
+         decrease_total_supply(&e, amount);
+ 
+-        TokenUtils::new(&e).events().burn(from, amount)
++        publish(&e, (symbol_short!("burn"), from), amount)
+     }
+ 
+     fn decimals(e: Env) -> u32 {

@@ -303,6 +303,9 @@ table {
 .sev-warn {
   color: var(--warn);
 }
+.sev-info {
+  color: var(--pass);
+}
 .note {
   color: var(--muted);
   font-size: 13px;
@@ -471,4 +474,66 @@ footer.wrap {
   .kv {
     grid-template-columns: 1fr;
   }
+}
+
+/* Mainnet runs: one square per pair */
+.run {
+  margin-top: 28px;
+}
+.run h3 {
+  margin: 0 0 2px;
+  font-size: 17px;
+}
+.tally {
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin: 0 5px 0 10px;
+  vertical-align: 0;
+}
+.key:first-child {
+  margin-left: 0;
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 14px);
+  gap: 3px;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 3px;
+  padding: 0;
+  cursor: pointer;
+}
+.key-info,
+.dot-info {
+  background: var(--pass);
+}
+.key-warn,
+.dot-warn {
+  background: #d9a21b;
+}
+.key-block,
+.dot-block {
+  background: var(--block);
+}
+.dot.picked,
+.dot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.dot-detail {
+  margin-top: 12px;
+}
+.dot-detail h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
 }

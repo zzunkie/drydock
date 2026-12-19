@@ -20,7 +20,7 @@ interface CallResult {
 interface MemberReport {
   address: string;
   verdict: Severity;
-  verified?: { calls: number; matched: number };
+  verified?: { calls: number; matched: number; moved?: number };
   findings: Finding[];
   calls: CallResult[];
 }
@@ -47,6 +47,28 @@ interface Demo {
   refused: { wasm: string; error: string };
   approve_tx: string;
   upgrade_tx: string;
+}
+
+interface PairFinding {
+  s: Severity;
+  c: string;
+  w: string;
+  b: string;
+  x: string;
+}
+interface MainnetRun {
+  id: string;
+  label: string;
+  change: string;
+  ledger: number;
+  state_source: string;
+  candidate_wasm: string;
+  spec_identical: boolean;
+  calls: string[];
+  verdict: Severity;
+  counts: { pass: number; warn: number; block: number };
+  fidelity: { calls: number | null; matched: number | null; moved: number | null };
+  members: { a: string; v: Severity; f: PairFinding[]; n: number }[];
 }
 
 const CANDIDATES: { id: string; change: string }[] = [
@@ -167,7 +189,7 @@ function renderMatrix(demo: Demo, reports: Map<string, Report>) {
           if (!v.length) return '';
           const calls = v.reduce((a, x) => a + x.calls, 0);
           const matched = v.reduce((a, x) => a + x.matched, 0);
-          return `<p class="meta">Fidelity: ${matched} of ${calls} calls on the current code gave the same result in the fork and in the network's own <span class="mono">simulateTransaction</span>.</p>`;
+          return `<p class="meta">${fidelityText({ calls, matched, moved: v.reduce((a, x) => a + (x.moved ?? 0), 0) })}</p>`;
         })()}
         <p class="meta">Candidate Wasm <span class="mono">${esc(short(r.candidate_wasm, 8))}</span> ·
         ${esc(r.state_source)} · calls: <span class="mono">${esc(r.calls.join(', '))}</span> ·
@@ -320,7 +342,91 @@ async function renderFleet(
        that window. The release record above is contract storage, so it stays readable.</p>`;
 }
 
+function fidelityText(v: { calls: number; matched: number; moved: number }): string {
+  let s = `Fidelity: ${v.matched} of ${v.calls} calls on the current code gave the same result in the fork and in the network's own <span class="mono">simulateTransaction</span>`;
+  if (v.moved) s += `; ${v.moved} more read entries that changed on the network after the fork`;
+  return `${s}.`;
+}
+
+const MAINNET_EXPLORER = 'https://stellar.expert/explorer/public';
+
+function pairDetail(run: MainnetRun, i: number): string {
+  const m = run.members[i];
+  const head = `<h4><a href="${MAINNET_EXPLORER}/contract/${m.a}" target="_blank" rel="noopener" class="mono">${esc(
+    short(m.a, 6),
+  )}</a> <span class="sev sev-${m.v}">${word(m.v)}</span></h4>`;
+  if (!m.f.length) return `${head}<p class="muted">Every call matched.</p>`;
+  const more = m.n > m.f.length ? `<p class="muted">${m.n - m.f.length} more in the report.</p>` : '';
+  return `${head}<table class="findings"><tbody>${m.f
+    .map(
+      (f) => `<tr>
+        <td class="sev sev-${f.s}">${word(f.s)}</td>
+        <td class="mono">${esc(f.c)}</td>
+        <td>${esc(f.w)}</td>
+        <td class="mono change"><span>${esc(f.b)}</span><span class="arrow">→</span><span>${esc(f.x)}</span></td>
+      </tr>`,
+    )
+    .join('')}</tbody></table>${more}`;
+}
+
+async function renderMainnet() {
+  const out = $('mainnet-out');
+  let runs: MainnetRun[];
+  try {
+    runs = (await fetch('mainnet/soroswap.json').then((r) => r.json())).runs;
+  } catch (e) {
+    out.innerHTML = `<p class="error">Could not load the recorded mainnet runs: ${esc(String(e))}</p>`;
+    return;
+  }
+  out.innerHTML = runs
+    .map((run, r) => {
+      const c = run.counts;
+      const f = run.fidelity;
+      const fid = f.calls
+        ? ` · ${f.matched} of ${f.calls} calls on the current code matched mainnet's <span class="mono">simulateTransaction</span>${
+            f.moved ? `, ${f.moved} more read state that changed on mainnet after the fork` : ''
+          }`
+        : '';
+      const dots = run.members
+        .map(
+          (m, i) =>
+            `<button class="dot dot-${m.v}" data-r="${r}" data-i="${i}" title="${esc(m.a)} ${word(m.v)}" aria-label="${esc(
+              m.a,
+            )} ${word(m.v)}"></button>`,
+        )
+        .join('');
+      return `<div class="run">
+        <h3>${esc(run.label)}</h3>
+        <p class="meta">${esc(run.change)} · candidate <span class="mono">${esc(short(run.candidate_wasm, 8))}</span> ·
+          spec diff: ${run.spec_identical ? 'no change' : 'changed'}</p>
+        <p class="tally"><span class="key key-info"></span>${c.pass} pass <span class="key key-warn"></span>${c.warn} warn
+          <span class="key key-block"></span>${c.block} block${fid}</p>
+        <div class="dots">${dots}</div>
+        <div class="dot-detail" id="dd-${r}" hidden></div>
+      </div>`;
+    })
+    .join('');
+  const first = runs[0];
+  out.insertAdjacentHTML(
+    'beforeend',
+    `<p class="meta">Forked at mainnet ledger ${first.ledger.toLocaleString('en-US')} · calls on every pair:
+      <span class="mono">${esc(first.calls.join(', '))}</span> ·
+      <a href="https://github.com/zzunkie/drydock/tree/main/examples/soroswap">reports, saved forks and scripts</a></p>`,
+  );
+  out.querySelectorAll<HTMLButtonElement>('button.dot').forEach((b) =>
+    b.addEventListener('click', () => {
+      const r = Number(b.dataset.r);
+      const panel = $(`dd-${r}`);
+      out.querySelectorAll(`button.dot[data-r="${r}"]`).forEach((d) => d.classList.remove('picked'));
+      b.classList.add('picked');
+      panel.innerHTML = pairDetail(runs[r], Number(b.dataset.i));
+      panel.hidden = false;
+    }),
+  );
+}
+
 async function main() {
+  void renderMainnet();
   let data: { demo: Demo; reports: Map<string, Report> };
   try {
     data = await loadDemo();

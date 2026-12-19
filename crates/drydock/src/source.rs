@@ -29,7 +29,22 @@ pub trait Upstream {
     ) -> Option<Result<Simulated>> {
         None
     }
+
+    /// Several calls through the network's simulation, in order. The default runs them
+    /// one after another.
+    fn simulate_all(&self, calls: &[SimCall]) -> Vec<Option<Result<Simulated>>> {
+        calls
+            .iter()
+            .map(|(contract, function, args)| self.simulate(contract, function, args))
+            .collect()
+    }
 }
+
+/// A call to simulate: contract, function, arguments.
+pub type SimCall = (ScAddress, String, Vec<ScVal>);
+
+/// Simulations of one member run this many at a time.
+const PARALLEL_SIMULATIONS: usize = 8;
 
 impl Upstream for Rpc {
     fn fetch(&self, keys: &[LedgerKey]) -> Result<Vec<FetchedEntry>> {
@@ -43,6 +58,28 @@ impl Upstream for Rpc {
         args: &[ScVal],
     ) -> Option<Result<Simulated>> {
         Some(Rpc::simulate(self, contract, function, args))
+    }
+
+    /// Simulations are independent requests, so they go out together; a fleet check spends
+    /// most of its time waiting on them.
+    fn simulate_all(&self, calls: &[SimCall]) -> Vec<Option<Result<Simulated>>> {
+        let mut out = Vec::with_capacity(calls.len());
+        for chunk in calls.chunks(PARALLEL_SIMULATIONS) {
+            std::thread::scope(|s| {
+                let running: Vec<_> = chunk
+                    .iter()
+                    .map(|(contract, function, args)| {
+                        s.spawn(move || Rpc::simulate(self, contract, function, args))
+                    })
+                    .collect();
+                for handle in running {
+                    out.push(Some(handle.join().unwrap_or_else(|_| {
+                        Err(anyhow::anyhow!("the simulation thread panicked"))
+                    })));
+                }
+            });
+        }
+        out
     }
 }
 
@@ -190,6 +227,38 @@ impl Fork {
         args: &[ScVal],
     ) -> Option<Result<Simulated>> {
         self.upstream.as_ref()?.simulate(contract, function, args)
+    }
+
+    /// The network's own simulation of several calls, in order. Empty if this fork does
+    /// not read from a network.
+    pub fn simulate_all(&self, calls: &[SimCall]) -> Vec<Option<Result<Simulated>>> {
+        match &self.upstream {
+            Some(upstream) => upstream.simulate_all(calls),
+            None => calls.iter().map(|_| None).collect(),
+        }
+    }
+
+    /// The keys among `keys` whose entry on the network now differs from the fork's copy.
+    /// Used when the network's simulation disagrees with the fork, to tell a change of
+    /// state since the fork apart from a difference in execution.
+    pub fn changed_upstream(&self, keys: &[LedgerKey]) -> Result<Vec<LedgerKey>> {
+        let Some(upstream) = &self.upstream else {
+            return Ok(Vec::new());
+        };
+        let fresh: BTreeMap<LedgerKey, LedgerEntry> = upstream
+            .fetch(keys)?
+            .into_iter()
+            .map(|f| (f.key, f.entry))
+            .collect();
+        let cache = self.cache.borrow();
+        Ok(keys
+            .iter()
+            .filter(|k| {
+                let old = cache.get(*k).and_then(|c| c.as_ref()).map(|(e, _)| &e.data);
+                old != fresh.get(*k).map(|e| &e.data)
+            })
+            .cloned()
+            .collect())
     }
 
     /// Whether the fork reads from an upstream (and so is worth saving for replay).

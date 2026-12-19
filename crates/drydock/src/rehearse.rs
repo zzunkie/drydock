@@ -67,6 +67,9 @@ pub struct Observation {
     pub archived_reads: std::vec::Vec<String>,
     /// Storage keys of the member the call touched -> whether the entry existed before it.
     pub touched: BTreeMap<String, bool>,
+    /// Every ledger entry the call read, to re-check against the network.
+    #[serde(skip)]
+    pub reads: std::vec::Vec<LedgerKey>,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq, PartialOrd, Ord)]
@@ -112,6 +115,9 @@ pub struct MemberReport {
 pub struct Verified {
     pub calls: usize,
     pub matched: usize,
+    /// Calls that differed because entries they read changed on the network after the
+    /// fork was taken (an active pool trading, for example).
+    pub moved: usize,
 }
 
 pub struct Policy {
@@ -280,6 +286,7 @@ fn observe(
         .iter()
         .map(ledger_key_text)
         .collect();
+    let reads = source.requested.borrow().clone();
     Ok(Observation {
         outcome,
         signers,
@@ -287,6 +294,7 @@ fn observe(
         writes,
         archived_reads,
         touched,
+        reads,
     })
 }
 
@@ -520,10 +528,26 @@ pub fn rehearse_member(
     // Archived entry -> first call that read it. Reported once per entry.
     let mut archived: BTreeMap<String, String> = BTreeMap::new();
     let mut verified: Option<Verified> = None;
+    let mut sims = if policy.verify {
+        let requests: std::vec::Vec<_> = calls
+            .iter()
+            .map(|c| {
+                (
+                    member.sc_address.clone(),
+                    c.function.clone(),
+                    c.args.clone(),
+                )
+            })
+            .collect();
+        fork.simulate_all(&requests)
+    } else {
+        std::vec::Vec::new()
+    }
+    .into_iter();
     for call in calls {
         let current = observe(fork, fleet, member, call, None)?;
         if policy.verify {
-            if let Some(sim) = fork.simulate(&member.sc_address, &call.function, &call.args) {
+            if let Some(sim) = sims.next().flatten() {
                 let v = verified.get_or_insert_with(Verified::default);
                 v.calls += 1;
                 match sim {
@@ -534,8 +558,29 @@ pub fn rehearse_member(
                             (Err(_), Err(_)) => true,
                             _ => false,
                         };
+                        let moved = if agree {
+                            std::vec::Vec::new()
+                        } else {
+                            fork.changed_upstream(&current.reads).unwrap_or_default()
+                        };
                         if agree {
                             v.matched += 1;
+                        } else if !moved.is_empty() {
+                            v.moved += 1;
+                            findings.push(Finding {
+                                severity: Severity::Info,
+                                call: call.label(),
+                                what: format!(
+                                    "the network's simulation (ledger {}) differs because {} the call read changed on the network after the fork (ledger {}), first {}",
+                                    sim.ledger,
+                                    if moved.len() == 1 { "1 entry".to_string() } else { format!("{} entries", moved.len()) },
+                                    fork.ledger.sequence_number,
+                                    ledger_key_text(&moved[0]),
+                                ),
+                                before: current.outcome.clone().unwrap_or_else(|e| format!("fails: {e}")),
+                                after: network.clone().unwrap_or_else(|e| format!("fails: {e}")),
+                                note: None,
+                            });
                         } else {
                             let text = |o: &std::result::Result<String, String>| match o {
                                 Ok(v) => v.clone(),

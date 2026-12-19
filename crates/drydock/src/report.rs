@@ -1,7 +1,7 @@
 //! The rehearsal report: JSON for machines and approvals, text for people.
 
 use crate::fleet::Fleet;
-use crate::rehearse::{Finding, MemberReport, Severity};
+use crate::rehearse::{Finding, MemberReport, Severity, Verified};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 
@@ -112,10 +112,8 @@ pub fn render_text(r: &Report) -> String {
         ));
     }
     line(format!("Calls: {}", r.calls.join(", ")));
-    if let Some((calls, matched)) = fidelity(r) {
-        line(format!(
-            "Fidelity: {matched} of {calls} calls on the current code match the network's own simulateTransaction"
-        ));
+    if let Some(v) = fidelity(r) {
+        line(fidelity_text(&v, ""));
     }
     line(String::new());
     for m in &r.members {
@@ -156,16 +154,36 @@ pub fn render_text(r: &Report) -> String {
     out
 }
 
-/// (calls, matched) over all members, when the check was run with verification.
-pub fn fidelity(r: &Report) -> Option<(usize, usize)> {
+/// The fidelity check summed over all members, when the check was run with verification.
+pub fn fidelity(r: &Report) -> Option<Verified> {
     let v: Vec<_> = r.members.iter().filter_map(|m| m.verified).collect();
     if v.is_empty() {
         return None;
     }
-    Some((
-        v.iter().map(|x| x.calls).sum(),
-        v.iter().map(|x| x.matched).sum(),
-    ))
+    Some(Verified {
+        calls: v.iter().map(|x| x.calls).sum(),
+        matched: v.iter().map(|x| x.matched).sum(),
+        moved: v.iter().map(|x| x.moved).sum(),
+    })
+}
+
+/// One sentence on the fidelity check, with `code` wrapping the RPC method name.
+fn fidelity_text(v: &Verified, code: &str) -> String {
+    let mut s = format!(
+        "Fidelity: {} of {} calls on the current code match the network's own {code}simulateTransaction{code}",
+        v.matched, v.calls
+    );
+    if v.moved > 0 {
+        s += &format!(
+            "; {} more read entries that changed on the network after the fork",
+            v.moved
+        );
+    }
+    let other = v.calls - v.matched - v.moved;
+    if other > 0 {
+        s += &format!("; {other} disagree, see the warnings");
+    }
+    s
 }
 
 fn cell(s: &str) -> String {
@@ -206,11 +224,8 @@ pub fn render_markdown(r: &Report) -> String {
         );
     }
     let _ = writeln!(s, "Calls: `{}`", r.calls.join("`, `"));
-    if let Some((calls, matched)) = fidelity(r) {
-        let _ = writeln!(
-            s,
-            "Fidelity: {matched} of {calls} calls on the current code match the network's own `simulateTransaction`."
-        );
+    if let Some(v) = fidelity(r) {
+        let _ = writeln!(s, "{}.", fidelity_text(&v, "`"));
     }
     let _ = writeln!(s);
     for f in r.lifetime.iter().chain(r.interface.iter()) {

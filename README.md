@@ -1,107 +1,131 @@
 # Drydock
 
-Drydock rehearses a Soroban contract upgrade against the live state of every contract that will run it, and an on-chain fleet manager refuses to publish the upgrade until that rehearsal has passed.
+Drydock rehearses a Soroban contract upgrade against the live state of every contract that will run it, and blocks the upgrade if any of them would fail, return something different, skip an authorization or store different data. A fleet manager contract on Stellar then refuses to publish the new code until a checker has approved that exact rehearsal report.
 
-It is built for teams that run many copies of one contract (vaults, pools, accounts) through a [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) executable tag, where one transaction upgrades the whole fleet.
+It is for teams that run many instances of one contract: AMM pairs, lending pools, vaults, smart accounts. Soroswap, for example, runs 232 pair contracts on one Wasm on mainnet. Since Protocol 28, [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) lets a fleet like that share one executable through a tag, so a single transaction upgrades every instance at once.
 
-## Why
+Live page: https://drydock-nu.vercel.app reads the testnet demo fleet in your browser.
 
-Since Protocol 28, a contract can be deployed with `ContractExecutable::ExternalRef(owner, tag)`. Every such contract runs whatever Wasm hash the owner stores under the tag, so moving the tag upgrades all of them at once. That is a single transaction with a very large blast radius.
+## What a spec diff misses
 
-The usual pre-upgrade check is a diff of the two contract specs. With Stellar CLI 30.0.1 and soroban-sdk 30.0.0 that diff cannot see storage changes: the build removes types that no public function uses, so storage keys and stored structs are not in the spec at all. We built six upgrade candidates of one vault; all six have a byte-for-byte identical spec, and four of them break or change live vaults:
+The usual check before an upgrade is a diff of the two contract specs. With soroban-sdk 30.0.0 and Stellar CLI 30.0.1 the build drops every type that no public function uses, so storage keys and stored structs are not in the spec at all. We built six upgrade candidates of one demo vault. All six have a byte-for-byte identical spec. Drydock rehearsed each of them against three vaults on testnet holding 100, 250 and 1,000:
 
-| candidate | change | what happens to vaults deployed on v1 |
-|---|---|---|
-| `v2-compatible` | fee math refactored | nothing, safe |
-| `v2-enum-reorder` | storage key enum reordered | nothing, safe (enum variants are stored by name) |
-| `v2-key-rename` | `DataKey::Position` renamed | every read fails, the position is unreachable |
-| `v2-required-field` | required field added to `Position` | every read fails, stored value no longer decodes |
-| `v2-fee-regression` | 3% fee for vaults holding 1,000 or more | only the large vault pays out less |
-| `v2-auth-regression` | owner check skipped below 100 | anyone can drain a vault in small withdrawals |
+| Candidate | Change | Drydock on the 100 / 250 / 1,000 vaults | Why |
+|---|---|---|---|
+| `v2-compatible` | fee math refactored | PASS / PASS / PASS | |
+| `v2-enum-reorder` | storage key enum reordered | PASS / PASS / PASS | enum variants are stored by name |
+| `v2-key-rename` | `DataKey::Position` renamed | BLOCK / BLOCK / BLOCK | every call that reads the position fails |
+| `v2-required-field` | required field added to `Position` | BLOCK / BLOCK / BLOCK | the stored position no longer decodes |
+| `v2-fee-regression` | 3% fee for vaults holding 1,000 or more | PASS / PASS / BLOCK | `quote(100)` returns less, and `withdraw` stores a different position |
+| `v2-auth-regression` | owner check skipped below 100 | BLOCK / BLOCK / BLOCK | `withdraw(50)` no longer needs the owner's signature |
+
+`v2-fee-regression` shows why every member is rehearsed on its own state: it changes nothing for the vaults holding 100 and 250, so a check on fresh test state, or on one canary vault that holds less than 1,000, passes it.
+
+The fleet manager then refused to move the tag to a candidate nobody had approved (`Error(Contract, #3)`), accepted the approval of the `v2-compatible` report and upgraded all three vaults in one transaction. Every call Drydock made on the current code also matched the network's own `simulateTransaction` (24 of 24).
+
+## A real fleet on mainnet
+
+To see whether the fork holds up on contracts we did not write, Drydock rehearsed Soroswap's pair contract against all 232 Soroswap pairs on mainnet, read-only, with the code the pairs run today as the candidate (`examples/soroswap/`). TODO-SOROSWAP
 
 ## How it works
 
-`drydock check` forks the ledger state of every fleet member from Stellar RPC, then runs the same calls twice on each member: once on the code the fleet runs now and once on the candidate. Both runs use the Soroban host from soroban-sdk 30 on identical state. It compares, per call:
+`drydock check` reads the fleet, forks its state and runs the same calls twice on every member: once on the code the member runs now and once on the candidate.
 
-- the result or error,
-- which addresses had to authorize the call,
-- the events the member emitted,
-- the storage entries the call wrote.
+- **Members.** With `--manager` and `--tag`, the members are the contracts the fleet manager has spawned on that tag. With `--member`, any contract: one that follows a tag (`ExternalRef`) or one that runs its own Wasm.
+- **Fork.** State is read lazily from Stellar RPC: the first time the Soroban host asks for a ledger entry, Drydock fetches it with `getLedgerEntries` and caches it. Both runs see identical state. The cache is saved, so any rehearsal replays later with `--offline`; a file from `stellar snapshot create` works there as well.
+- **Comparison.** Per call, Drydock compares the result or error, the addresses that had to authorize it, the events the member emitted, and the storage entries the call wrote. A call that fails only on the candidate, a changed result, a dropped authorization or different stored data blocks the upgrade. Results you expect to change, such as `version`, are allowed in the scenario file.
+- **Calls.** Every public function without arguments is called, plus the calls listed in a scenario file (`examples/demo-vault.toml`). Drydock runs the Soroban host from soroban-sdk 30 at the forked ledger's sequence, timestamp, protocol version and network ID, and reports reads of archived entries.
+- **Fidelity.** With `--verify`, every call on the current code is also sent to the RPC's `simulateTransaction`. A mismatch between the fork and the network becomes a warning in the report.
+- **Lifetime.** The report warns when the tag, the code it points at, or a member instance will be archived within about seven days, or already is.
 
-A call that fails only on the candidate, a changed result, a dropped authorization or different stored state blocks the upgrade. Results you expect to change (for example `version`) can be allowed in a scenario file.
+The fleet manager contract (`contracts/fleet-manager`) owns the tag. It moves the tag only when a separate checker key has approved that exact move: the current code hash, the candidate hash, the SHA-256 of the Drydock report and a hash of the member list. An approval expires after at most one day, is used once, and is void if a member joins or the tag moves in the meantime. After an upgrade the manager keeps a release record (from, to, report hash, ledger) in contract storage, so anyone can check later which report approved the code a fleet runs. The web page does that check: it reads the release record from testnet and compares the stored hash with the SHA-256 of the report file it serves.
 
-State is fetched lazily: the first time the host asks for a ledger entry, Drydock reads it with `getLedgerEntries` and caches it. A check of three vaults takes about three seconds on testnet. The cache is saved, so the same rehearsal can be replayed offline with `--offline`.
+## How to run
 
-The fleet manager contract (`contracts/fleet-manager`) owns the tag. It moves the tag only when a separate checker key has approved that exact move: the current hash, the candidate hash, the SHA-256 of the Drydock report and a hash of the member list. The approval expires after at most one day, is used once, and is void if a member joins or the tag moves in the meantime. After an upgrade the manager keeps a release record (from, to, report hash, ledger) in contract storage, so anyone can later check which report approved the code a fleet runs, after RPC has dropped the events.
+Requirements: Rust 1.91 or newer with the `wasm32v1-none` target, [Stellar CLI 30.0.1](https://github.com/stellar/stellar-cli/releases/tag/v30.0.1), `jq` and `curl`. No environment variables or secrets are needed. `DRYDOCK_RPC` optionally sets the RPC endpoint.
 
-The web page (`web/`) reads a fleet from testnet in the browser: the tag, the Wasm it points at, each member's executable and balance, the release record and the manager's recent events. It hashes the report file it serves and compares it with the report hash stored on chain.
+The whole flow on testnet, in one command:
 
-## Run it
+```sh
+./scripts/demo-testnet.sh
+```
 
-Requirements: Rust 1.91+ with the `wasm32v1-none` target, [Stellar CLI 30.0.1](https://github.com/stellar/stellar-cli/releases/tag/v30.0.1), `jq`.
+It builds the contracts and Drydock, creates two throwaway testnet identities funded by friendbot in `.demo-keys/`, deploys a fleet manager and three vaults, extends their entries, rehearses all six candidates with `--verify`, shows the manager refusing an unapproved upgrade, approves the passing candidate with `drydock approve`, upgrades the three vaults in one transaction and prints their state. Reports, saved forks and transaction hashes go to `.drydock/demo/`. The first run takes a few minutes, mostly compiling.
+
+Without sending any transaction:
 
 ```sh
 rustup target add wasm32v1-none
-./scripts/build-contracts.sh      # fleet manager + every demo-vault candidate into artifacts/
-cargo test                        # rehearsal engine, end to end, no network needed
-(cd contracts && cargo test)      # fleet manager rules
-./scripts/demo-testnet.sh         # the full flow on testnet with fresh friendbot-funded keys
-```
+./scripts/build-contracts.sh     # fleet manager and the seven vault builds into artifacts/
+cargo test                       # engine, and every candidate rehearsed on a local fleet
+(cd contracts && cargo test)     # fleet manager rules
 
-`demo-testnet.sh` deploys a fleet manager and three vaults, rehearses every candidate against them, shows the manager refusing an unapproved upgrade, then approves the passing candidate and upgrades all three vaults in one transaction. Reports, saved forks and the transaction hashes land in `.drydock/demo/`.
-
-The recorded run behind the web page is in `web/public/demo/`: one report and one saved fork per candidate, plus `demo.json` with the contract addresses and transactions. Any of them can be replayed without the network:
-
-```sh
+# replay a recorded testnet rehearsal from its saved fork, no network needed
 cargo run --release -p drydock -- check --offline web/public/demo/v2-fee-regression.fork.json \
   --manager "$(jq -r .manager web/public/demo/demo.json)" --tag stable \
   --candidate artifacts/demo-vault/v2-fee-regression.wasm --scenarios examples/demo-vault.toml
+
+# rehearse against Soroswap's 232 pairs on mainnet, read-only
+./examples/soroswap/rehearse.sh
 ```
 
-To check your own fleet:
+## Verify the testnet run
+
+The recorded run behind the web page is in `web/public/demo/`: `demo.json` with the addresses and transaction hashes, and one report and one saved fork per candidate. Open them on [stellar.expert](https://stellar.expert/explorer/testnet). TODO-DEMO-TABLE
+
+## Use it on your own contracts
 
 ```sh
-cargo run --release -p drydock -- check \
-  --manager <fleet manager C...> --tag stable \
-  --candidate path/to/new.wasm \
-  --scenarios drydock.toml
+drydock check --manager <fleet manager> --tag stable --candidate target/new.wasm --scenarios drydock.toml --verify
+drydock check --member <contract> --member <contract> --candidate target/new.wasm
 ```
 
-Without `--manager`, pass each contract with `--member`; contracts that run plain Wasm are rehearsed the same way. Exit code 0 means pass, 1 means blocked, 2 means the check could not run.
-
-When the report passes, the checker signs the approval for exactly that move. `drydock approve` refuses a blocked report, hashes the report file and calls the manager through Stellar CLI, so the key never leaves the CLI keystore:
+Exit code 0 means pass (or warnings only), 1 means blocked, 2 means the check could not run. When the report passes, the checker approves it on the fleet manager. `drydock approve` refuses a blocked report, hashes the report file and signs through Stellar CLI, so the key stays in the CLI keystore:
 
 ```sh
-cargo run --release -p drydock -- approve --report drydock-report.json --source <checker identity>
+drydock approve --report drydock-report.json --source <checker identity>
+stellar contract invoke --id <fleet manager> --source <admin> -- upgrade --tag stable --to <candidate hash>
 ```
 
-Then the admin publishes with `stellar contract invoke --id <manager> -- upgrade --tag stable --to <candidate hash>`.
+The same check runs on pull requests as a GitHub Action. It writes the verdict and a findings table to the job summary, uploads the report and the fork, and fails the job on a blocked report:
+
+```yaml
+- uses: zzunkie/drydock@main
+  with:
+    candidate: target/wasm32v1-none/release/pool.wasm
+    manager: C...        # or members: C... C...
+    tag: stable
+    scenarios: drydock.toml
+```
+
+`.github/workflows/rehearse.yml` runs it against the testnet demo fleet with three candidates and checks the verdicts.
 
 ## Status
 
-Working now:
+Working now and covered by CI:
 
-- forking state from testnet RPC, offline replay of a saved fork
-- rehearsal of fleet members (`ExternalRef`) and standalone contracts (`Wasm`)
-- result, authorization, event and storage comparison
-- the fleet manager with checker approvals, rollback and TTL extension
-- `drydock approve`, which signs only passing reports
-- end-to-end tests over the six demo candidates on a lazily read fork, contract tests for the manager
-- a web page with the recorded rehearsals and a live read of any fleet
+- rehearsal of fleet members and standalone contracts against state forked from RPC, offline replay
+- comparison of results, authorizations, events and stored data; fidelity check against `simulateTransaction`; lifetime warnings
+- the fleet manager with checker approvals, release records, rollback and TTL extension; `drydock approve`
+- the GitHub Action, the testnet demo script and the web page
 
-Not yet:
+Limits to know about:
 
-- a GitHub Action that runs the check on pull requests
+- Drydock only exercises the calls it makes: zero-argument functions and the calls in the scenario file. A break in a code path no call reaches is not found.
+- Authorizations are mocked and recorded. The report compares which addresses had to sign, but signatures and custom account checks (`__check_auth`) are not run.
+- Resource use (CPU instructions, fees) is not compared yet.
+- The fleet manager is demo code and has not been audited. It runs on testnet only; Drydock reads mainnet but sends nothing there.
 
 ## Layout
 
 ```
-contracts/fleet-manager   CAP-85 tag owner with checker-gated upgrades
-contracts/demo-vault      vault with six upgrade candidates behind cargo features
 crates/drydock            the CLI and rehearsal engine
-examples/demo-vault.toml  scenario file for the demo vault
-scripts/                  build, testnet demo, copy the demo run into web/
-web/                      static page: recorded rehearsals, live fleet read
+contracts/fleet-manager   CAP-85 tag owner with checker-gated upgrades and release records
+contracts/demo-vault      vault with six upgrade candidates behind cargo features
+examples/                 scenario file for the demo vault, Soroswap mainnet rehearsal
+scripts/                  contract build, testnet demo, copy of the demo run into web/
+web/                      static page: recorded rehearsals, live read of a fleet
+action.yml                GitHub Action
 ```
 
 ## License

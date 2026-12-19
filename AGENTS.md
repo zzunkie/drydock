@@ -10,6 +10,7 @@ Drydock rehearses a Soroban contract upgrade against the live state of every con
 | `contracts/fleet-manager` | Owns a CAP-85 executable tag; moves it only with a checker approval bound to a report hash |
 | `contracts/demo-vault` | A vault with six upgrade candidates behind cargo features (`v2-*`) |
 | `examples/demo-vault.toml` | Scenario file: calls to make and results allowed to change |
+| `examples/soroswap/` | Read-only rehearsal against Soroswap's 232 pairs on mainnet, and two candidates built from Soroswap's source |
 | `scripts/` | `build-contracts.sh`, `demo-testnet.sh`, `publish-demo.sh` |
 | `web/` | Static page (Vite, TypeScript, `@stellar/stellar-sdk` 17.5) |
 | `web/public/demo/` | The recorded testnet run: `demo.json`, one report and one saved fork per candidate |
@@ -50,6 +51,16 @@ cargo run --release -p drydock -- check --offline web/public/demo/v2-fee-regress
   --manager "$(jq -r .manager web/public/demo/demo.json)" --tag stable \
   --candidate artifacts/demo-vault/v2-fee-regression.wasm --scenarios examples/demo-vault.toml
 ```
+
+## Rehearse a real fleet on mainnet
+
+```sh
+./examples/soroswap/rehearse.sh                 # the pairs' current code against itself, with --verify
+./examples/soroswap/build-candidates.sh         # two candidates from Soroswap's public source
+CANDIDATE=.drydock/soroswap/pair-sdk30-contracttype.wasm ./examples/soroswap/rehearse.sh
+```
+
+Read-only: state comes from a public mainnet RPC and nothing is signed or sent. `examples/soroswap/README.md` has the recorded results.
 
 ## Conventions
 
