@@ -70,7 +70,24 @@ pub struct Observation {
     /// Every ledger entry the call read, to re-check against the network.
     #[serde(skip)]
     pub reads: std::vec::Vec<LedgerKey>,
+    /// What the call cost, as the host metered it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cost: Option<Cost>,
 }
+
+/// The cost of one call as the Soroban host metered it. The host runs with mainnet's
+/// per-transaction limits, so a call over them fails like it would on the network.
+#[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq)]
+pub struct Cost {
+    pub instructions: i64,
+    /// Estimated resource fee in stroops without rent, from soroban-sdk's snapshot of
+    /// mainnet fees. Rent is left out because it depends on how close each entry is to
+    /// archival, and the candidate's freshly uploaded code always starts far from it.
+    pub fee: i64,
+}
+
+/// A candidate call that needs this many times the current code's instructions is flagged.
+pub const COST_WARN_RATIO: f64 = 1.5;
 
 #[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq, PartialOrd, Ord)]
 #[serde(rename_all = "lowercase")]
@@ -248,6 +265,18 @@ fn observe(
         Err(_) => Err("host panic".to_string()),
     };
 
+    let cost = catch_unwind(AssertUnwindSafe(|| {
+        let estimate = env.cost_estimate();
+        Cost {
+            instructions: estimate.resources().instructions,
+            fee: {
+                let f = estimate.fee();
+                f.total - f.persistent_entry_rent - f.temporary_entry_rent
+            },
+        }
+    }))
+    .ok();
+
     let signers = env
         .auths()
         .iter()
@@ -295,6 +324,7 @@ fn observe(
         archived_reads,
         touched,
         reads,
+        cost,
     })
 }
 
@@ -365,6 +395,12 @@ fn member_writes(source: &RunSource, env: &Env, member: &Member) -> BTreeMap<Str
 /// Which of the member's storage keys the failing candidate run went for, so a renamed
 /// key or a value that no longer decodes is visible instead of only a host error.
 fn failure_note(cur: &Observation, cand: &Observation) -> Option<String> {
+    if matches!(&cand.outcome, Err(e) if e.contains("Budget") && e.contains("ExceededLimit")) {
+        return Some(
+            "the candidate goes over mainnet's per-transaction CPU or memory limit on this member's state"
+                .into(),
+        );
+    }
     let list = |keys: std::vec::Vec<&String>| {
         keys.iter()
             .map(|k| k.as_str())
@@ -490,6 +526,21 @@ fn compare(
                     show(b),
                 );
             }
+        }
+    }
+    if let (Some(a), Some(b)) = (cur.cost, cand.cost) {
+        if a.instructions > 0 && b.instructions as f64 > a.instructions as f64 * COST_WARN_RATIO {
+            add(
+                Severity::Warn,
+                &format!(
+                    "needs {:.1}x the CPU instructions; estimated fee without rent {} -> {} stroops",
+                    b.instructions as f64 / a.instructions as f64,
+                    a.fee,
+                    b.fee
+                ),
+                a.instructions.to_string(),
+                b.instructions.to_string(),
+            );
         }
     }
     f

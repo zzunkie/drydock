@@ -37,6 +37,8 @@ State is read lazily from Stellar RPC. The first time the Soroban host asks for 
 
 Every public function without arguments is called, plus the calls listed in a scenario file (`examples/demo-vault.toml`). Per call, Drydock compares the result or error, the addresses that had to authorize it, the events the member emitted, and the storage entries it wrote. A call that fails only on the candidate, a changed result, a dropped authorization or different stored data blocks the upgrade. Results you expect to change, such as `version`, are allowed in the scenario file.
 
+The host enforces mainnet's per-transaction CPU and memory limits, so a candidate that runs out of budget on some member's state fails there like any other error. Drydock also records the metered CPU instructions and the fee soroban-sdk estimates for every call (without rent, which depends on how close each entry is to archival), warns when the candidate needs more than 1.5 times the instructions of the current code, and prints the range of changes over the whole fleet.
+
 With `--verify`, every call on the current code is also sent to the RPC's `simulateTransaction`, so the report says how far the fork can be trusted. When the two disagree, Drydock reads the entries the call used again: if they changed on the network after the fork (a pool that traded in the meantime, for example), the call is counted as moved; otherwise the mismatch is a warning.
 
 The report also warns about lifetime: the tag, the code it points at, or a member instance that will be archived within about seven days or already is, and any archived entry a call reads, which the network restores first for a fee.
@@ -110,7 +112,7 @@ The same check runs on pull requests as a GitHub Action. It writes the verdict a
 Working now and covered by CI:
 
 - rehearsal of fleet members and standalone contracts against state forked from RPC, offline replay
-- comparison of results, authorizations, events and stored data; fidelity check against `simulateTransaction`; lifetime warnings
+- comparison of results, authorizations, events, stored data and metered cost; fidelity check against `simulateTransaction`; lifetime warnings
 - the fleet manager with checker approvals, release records, rollback and TTL extension; `drydock approve`
 - the GitHub Action, the testnet demo script and the web page
 
@@ -118,7 +120,7 @@ Limits to know about:
 
 - Drydock only exercises the calls it makes: zero-argument functions and the calls in the scenario file. A break in a code path no call reaches is not found.
 - Authorizations are mocked and recorded. The report compares which addresses had to sign, but signatures and custom account checks (`__check_auth`) are not run.
-- Resource use (CPU instructions, fees) is not compared yet.
+- Fees are estimated with the fee settings soroban-sdk 30 ships with (a mainnet snapshot), not read from the forked ledger, so they are approximate.
 - The fleet manager is demo code and has not been audited. It runs on testnet only; Drydock reads mainnet but sends nothing there.
 
 ## Layout

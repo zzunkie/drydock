@@ -115,6 +115,9 @@ pub fn render_text(r: &Report) -> String {
     if let Some(v) = fidelity(r) {
         line(fidelity_text(&v, ""));
     }
+    if let Some(c) = cost_change(r) {
+        line(cost_text(&c));
+    }
     line(String::new());
     for m in &r.members {
         line(format!(
@@ -165,6 +168,55 @@ pub fn fidelity(r: &Report) -> Option<Verified> {
         matched: v.iter().map(|x| x.matched).sum(),
         moved: v.iter().map(|x| x.moved).sum(),
     })
+}
+
+/// How the candidate's metered cost compares with the current code over every call that
+/// succeeded on both: the range of instruction changes and of estimated fee changes.
+pub struct CostChange {
+    pub calls: usize,
+    pub min_pct: f64,
+    pub max_pct: f64,
+    pub min_fee: i64,
+    pub max_fee: i64,
+}
+
+pub fn cost_change(r: &Report) -> Option<CostChange> {
+    let mut out: Option<CostChange> = None;
+    for c in r.members.iter().flat_map(|m| m.calls.iter()) {
+        let (Some(a), Some(b)) = (c.current.cost, c.candidate.cost) else {
+            continue;
+        };
+        if a.instructions <= 0 || c.current.outcome.is_err() || c.candidate.outcome.is_err() {
+            continue;
+        }
+        let pct = (b.instructions - a.instructions) as f64 * 100.0 / a.instructions as f64;
+        let fee = b.fee - a.fee;
+        let o = out.get_or_insert(CostChange {
+            calls: 0,
+            min_pct: pct,
+            max_pct: pct,
+            min_fee: fee,
+            max_fee: fee,
+        });
+        o.calls += 1;
+        o.min_pct = o.min_pct.min(pct);
+        o.max_pct = o.max_pct.max(pct);
+        o.min_fee = o.min_fee.min(fee);
+        o.max_fee = o.max_fee.max(fee);
+    }
+    out
+}
+
+fn cost_text(c: &CostChange) -> String {
+    let pct = |p: f64| format!("{p:+.1}%");
+    let fee = |f: i64| format!("{f:+}");
+    let range = |a: String, b: String| if a == b { a } else { format!("{a} to {b}") };
+    format!(
+        "Cost: over {} calls that succeed on both, the candidate needs {} CPU instructions and {} stroops in estimated fees without rent per call",
+        c.calls,
+        range(pct(c.min_pct), pct(c.max_pct)),
+        range(fee(c.min_fee), fee(c.max_fee)),
+    )
 }
 
 /// One sentence on the fidelity check, with `code` wrapping the RPC method name.
@@ -226,6 +278,9 @@ pub fn render_markdown(r: &Report) -> String {
     let _ = writeln!(s, "Calls: `{}`", r.calls.join("`, `"));
     if let Some(v) = fidelity(r) {
         let _ = writeln!(s, "{}.", fidelity_text(&v, "`"));
+    }
+    if let Some(c) = cost_change(r) {
+        let _ = writeln!(s, "{}.", cost_text(&c));
     }
     let _ = writeln!(s);
     for f in r.lifetime.iter().chain(r.interface.iter()) {
