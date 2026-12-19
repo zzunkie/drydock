@@ -105,6 +105,26 @@ for member in $(stellar contract invoke --id "$MANAGER" --source drydock-admin "
   echo "$member  version $v  balance $b"
 done
 
+say "Keep the demo readable for about 60 days (testnet entries otherwise archive after ~7)"
+KEEP=1036800
+keep() {
+  stellar contract extend "$@" --ledgers-to-extend "$KEEP" --source drydock-admin "${NET[@]}" \
+    >> "$OUT/extend.log" 2>&1 || { tail -n 5 "$OUT/extend.log"; exit 1; }
+}
+POSITION_KEY=$(echo '{"vec":[{"symbol":"Position"}]}' | stellar xdr encode --type ScVal --input json --output single-base64)
+for member in "${VAULTS[@]}"; do
+  keep --id "$member"
+  keep --id "$member" --key-xdr "$POSITION_KEY"
+done
+keep --wasm-hash "$V1"
+keep --wasm-hash "$GOOD"
+keep --id "$MANAGER"
+for key in '{"executable_tag":"stable"}' '{"vec":[{"symbol":"Members"},{"string":"stable"}]}' \
+  '{"vec":[{"symbol":"Release"},{"string":"stable"}]}'; do
+  keep --id "$MANAGER" --key-xdr "$(echo "$key" | stellar xdr encode --type ScVal --input json --output single-base64)"
+done
+echo "vaults, balances, both Wasm codes, the manager, its tag, member list and release record: +$KEEP ledgers"
+
 jq -n --arg manager "$MANAGER" --arg admin "$ADMIN" --arg checker "$CHECKER" --arg v1 "$V1" \
   --arg good "$GOOD" --arg bad "$BAD" --arg refused "$REFUSED" \
   --arg approve_tx "$APPROVE_TX" --arg upgrade_tx "$UPGRADE_TX" \
