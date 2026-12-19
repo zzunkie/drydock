@@ -125,7 +125,7 @@ Working now and covered by CI:
 - rehearsal of fleet members and standalone contracts against state forked from RPC, offline replay
 - comparison of results, authorizations, events, stored data and metered cost; fidelity check against `simulateTransaction`; lifetime warnings
 - the fleet manager with checker approvals, release records, rollback and TTL extension; `drydock approve`
-- the GitHub Action, the testnet demo script and the web page
+- the GitHub Action, the testnet demo script (the `demo` workflow runs it on a clean runner) and the web page
 
 Limits to know about:
 

@@ -14,6 +14,12 @@ use stellar_xdr::{
 /// getLedgerEntries accepts at most this many keys per request.
 const MAX_KEYS_PER_REQUEST: usize = 200;
 
+/// A request that is rate limited (429), hits a server error (5xx) or fails in transport
+/// is tried this many times in all, waiting 1, 2, 4, 8 and 16 seconds in between, or as
+/// long as the server's Retry-After asks (up to a minute). Public RPC endpoints rate limit
+/// a rehearsal of a large fleet.
+const ATTEMPTS: u32 = 6;
+
 pub struct Rpc {
     url: String,
     agent: ureq::Agent,
@@ -98,10 +104,12 @@ impl Rpc {
     fn call<T: for<'de> Deserialize<'de>>(&self, method: &str, params: Value) -> Result<T> {
         let body = json!({"jsonrpc": "2.0", "id": 1, "method": method, "params": params});
         let mut last_err = None;
-        for attempt in 0..3 {
+        let mut wait = Duration::ZERO;
+        for attempt in 0..ATTEMPTS {
             if attempt > 0 {
-                std::thread::sleep(Duration::from_millis(500 * attempt));
+                std::thread::sleep(wait);
             }
+            let backoff = Duration::from_secs(1 << attempt);
             match self.agent.post(&self.url).send_json(body.clone()) {
                 Ok(resp) => {
                     let v: Value = resp.into_json().context("RPC returned invalid JSON")?;
@@ -115,7 +123,19 @@ impl Rpc {
                     return serde_json::from_value(result)
                         .with_context(|| format!("unexpected {method} response"));
                 }
-                Err(e) => last_err = Some(e),
+                Err(ureq::Error::Status(code, resp)) if code == 429 || code >= 500 => {
+                    wait = resp
+                        .header("Retry-After")
+                        .and_then(|s| s.trim().parse::<u64>().ok())
+                        .map(|s| Duration::from_secs(s.min(60)))
+                        .unwrap_or(backoff);
+                    last_err = Some(ureq::Error::Status(code, resp));
+                }
+                Err(e @ ureq::Error::Transport(_)) => {
+                    wait = backoff;
+                    last_err = Some(e);
+                }
+                Err(e) => return Err(anyhow!("RPC {method} to {} failed: {e}", self.url)),
             }
         }
         Err(anyhow!(
