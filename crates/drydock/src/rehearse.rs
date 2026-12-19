@@ -290,7 +290,16 @@ fn invoke(
         Ok(Ok(Err(e))) => Err(format!("result conversion failed: {e:?}")),
         Ok(Err(Ok(e))) => Err(with_cause(host, format!("{e:?}"))),
         Ok(Err(Err(e))) => Err(with_cause(host, format!("{e:?}"))),
-        Err(_) => Err("host panic".to_string()),
+        Err(p) => Err(
+            match p
+                .downcast_ref::<String>()
+                .map(String::as_str)
+                .or_else(|| p.downcast_ref::<&str>().copied())
+            {
+                Some(m) => format!("host panic: {}", m.lines().next().unwrap_or(m)),
+                None => "host panic".to_string(),
+            },
+        ),
     })
 }
 
@@ -861,8 +870,8 @@ pub struct TxReport {
 /// the transaction keeps it live for the replay.
 const REPLAY_TTL: u32 = 17_280;
 
-/// How many times mainnet's memory limit the test host may spend, bookkeeping included.
-const SHADOW_ROOM: u64 = 10;
+/// How many times mainnet's CPU and memory limits the test host may spend, bookkeeping included.
+const SHADOW_ROOM: u64 = 100;
 
 /// The fork as `replay` found it: the entries it changed set back to their earlier values,
 /// the ones it created taken away. Entries it only read stay as the fork has them.
@@ -950,11 +959,12 @@ fn run_replay(
     host.set_auths(&replay.auth);
     // The test host also meters its own bookkeeping (debug events, the record of
     // authorizations) against a shadow budget the size of the real one, and a transaction
-    // with a deep call tree uses it up. Room for that bookkeeping; mainnet's limits are
-    // still checked on what the transaction itself used.
+    // with a deep call tree uses it up. Room for that bookkeeping; the soroban-sdk test
+    // host still checks mainnet's per-transaction limits on what the transaction itself
+    // used after every call.
     let limits = InvocationResourceLimits::mainnet();
     host.cost_estimate().budget().reset_limits(
-        limits.instructions as u64,
+        limits.instructions as u64 * SHADOW_ROOM,
         limits.mem_bytes as u64 * SHADOW_ROOM,
     );
     let outcome = invoke(
@@ -1044,18 +1054,21 @@ fn chain_differences(replay: &Replay, cur: &Observation, end: &EndState) -> std:
             chain.len()
         ));
     }
-    let differing = replay
+    let differing: std::vec::Vec<String> = replay
         .after
         .iter()
         .filter(|(k, v)| {
             replay_compares(k)
                 && end.get(*k).cloned().flatten() != v.as_ref().map(|e| e.data.clone())
         })
-        .count();
-    if differing > 0 {
+        .map(|(k, _)| ledger_key_text(k))
+        .collect();
+    if !differing.is_empty() {
         out.push(format!(
-            "leaves {differing} ledger entr{} different from the chain's",
-            if differing == 1 { "y" } else { "ies" }
+            "leaves {} ledger entr{} different from the chain's ({})",
+            differing.len(),
+            if differing.len() == 1 { "y" } else { "ies" },
+            differing.join(", ")
         ));
     }
     out

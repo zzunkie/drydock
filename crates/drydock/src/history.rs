@@ -29,8 +29,8 @@ pub struct Replay {
     pub args: Vec<ScVal>,
     /// The signed authorizations the transaction carried, checked again on every replay.
     pub auth: Vec<SorobanAuthorizationEntry>,
-    /// The account that sent it (the inner transaction's source for a fee bump), which
-    /// source-account authorizations stand for.
+    /// The account source-account authorizations stand for: the operation's own source
+    /// when it has one, otherwise the transaction's (the inner one's, for a fee bump).
     pub source: AccountId,
     /// Every entry the transaction declared it would read or write.
     pub footprint: Vec<LedgerKey>,
@@ -176,7 +176,7 @@ impl Replay {
             function: call.function_name.to_utf8_string_lossy(),
             args: call.args.to_vec(),
             auth: invoke.auth.to_vec(),
-            source: account_of(&tx.source_account),
+            source: account_of(op.source_account.as_ref().unwrap_or(&tx.source_account)),
             footprint,
             before,
             after,

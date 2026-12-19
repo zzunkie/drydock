@@ -3,9 +3,9 @@
 #
 #   ./examples/soroswap/rehearse.sh                    # the code the pairs run now
 #   CANDIDATE=path/to/pair.wasm NAME=mine ./examples/soroswap/rehearse.sh
-#   REPLAY=examples/soroswap/recorded/sdk30.fork.json CANDIDATE=... ./examples/soroswap/rehearse.sh
+#   REPLAY=examples/soroswap/recorded/sdk30.fork.json.gz CANDIDATE=... ./examples/soroswap/rehearse.sh
 #
-# With REPLAY the rehearsal runs offline from a saved fork instead of mainnet.
+# With REPLAY the rehearsal runs offline from a saved fork (gzipped or not) instead of mainnet.
 # Every transaction that touched a pair in the last day (up to TXS, default 1000) is
 # replayed as well, each on the state it saw; TXS=0 turns that off. TX_FILE replays the
 # transactions listed in that file (one hash per line) instead, so several candidates can
@@ -45,6 +45,9 @@ fi
 cd "$ROOT"
 cargo build --release --quiet -p drydock
 if [ -n "${REPLAY:-}" ]; then
+  case "$REPLAY" in
+    *.gz) gunzip -c "$REPLAY" > "$OUT/$NAME.replayed-fork.json"; REPLAY="$OUT/$NAME.replayed-fork.json" ;;
+  esac
   state=(--offline "$REPLAY")
 else
   state=(--rpc "$RPC" --verify --save-fork "$OUT/$NAME.fork.json")
