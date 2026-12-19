@@ -47,6 +47,8 @@ State is read lazily from Stellar RPC. The first time the Soroban host asks for 
 
 Drydock calls every public function that takes no arguments, plus the calls listed in a scenario file (`examples/demo-vault.toml`). For each call it compares the result or error, the addresses that had to authorize it, the events the member emitted and the storage entries it wrote. A call that fails only on the candidate, a changed result, a dropped authorization or different stored data blocks the upgrade. The scenario file can allow results that are expected to change, such as `version`.
 
+With `--replay <n>`, Drydock also replays up to n of the fleet's latest successful transactions, found through the events its members emitted over the last day (`--replay-window` sets how many ledgers back), and `--tx <hash>` adds any transaction by hash. RPC serves only the current state, but each transaction's meta records every entry it changed as it was just before. Drydock lays those values over the fork, sets the transaction's own ledger sequence and close time, and runs the recorded call with its real arguments and signers twice: on the current code, where the return value, events and ledger entries must match what the chain recorded, and with every member the transaction touched on the candidate. The two runs are compared like the calls above. When a replay on the current code does not match the chain, usually because an entry the transaction only read has changed since, the report says so next to its verdict.
+
 The host enforces mainnet's per-transaction CPU and memory limits, so a candidate that runs out of budget on some member's state is blocked on that member like any other failure. Drydock also records the metered CPU instructions and the fee soroban-sdk estimates for every call (without rent, which depends on how close each entry is to archival), warns when the candidate needs more than 1.5 times the instructions of the current code, and prints the range of changes over the whole fleet.
 
 With `--verify`, every call on the current code is also sent to the RPC's `simulateTransaction`, and the report counts how many results match. When the two disagree, Drydock fetches the entries that call read once more. If they changed on the network after the fork (a pool that traded in the meantime, for example), the call is counted as moved; otherwise the mismatch is a warning.
@@ -88,7 +90,7 @@ Without sending any transaction:
 ```sh
 rustup target add wasm32v1-none
 ./scripts/build-contracts.sh     # fleet manager, vault v1 and the six candidates into artifacts/
-cargo test                       # engine, and every candidate rehearsed on a local fleet
+cargo test                       # engine, every candidate on a local fleet, three Soroswap transactions replayed
 (cd contracts && cargo test)     # fleet manager rules
 
 # replay a recorded testnet rehearsal from its saved fork, no network needed
@@ -140,6 +142,7 @@ The same check runs on pull requests as a GitHub Action. It writes the verdict a
     manager: C...        # or members: C... C...
     tag: stable
     scenarios: drydock.toml
+    replay: 200          # also replay the fleet's latest 200 transactions
 ```
 
 `.github/workflows/rehearse.yml` runs it against the testnet demo fleet with three candidates and checks the verdicts.
@@ -152,12 +155,14 @@ Working now and covered by CI:
 
 - rehearsal of fleet members and standalone contracts against state forked from RPC, offline replay
 - comparison of results, authorizations, events, stored data and metered cost; fidelity check against `simulateTransaction`; archival warnings
+- replay of a fleet's recent mainnet or testnet transactions on the ledger state each one saw
 - the fleet manager with checker approvals, release records, rollback and TTL extension; `drydock approve`
 - the GitHub Action, the testnet demo script (the `demo` workflow runs it on a clean runner) and the web page
 
 Mocked or limited:
 
-- Drydock compares the calls it makes, which are the zero-argument functions and the calls in the scenario file.
+- Drydock compares the calls it makes, which are the zero-argument functions, the calls in the scenario file and, with `--replay` or `--tx`, real transactions.
+- Only transactions made of a single contract call are replayed. Entries a transaction only read come from the current fork, not from its own ledger. Recent transactions are found through contract events, and public RPC keeps about seven days of them.
 - Authorizations are mocked and recorded, so the report compares which addresses had to authorize a call. Signatures and custom account checks (`__check_auth`) are not run.
 - Fees are estimated with the mainnet fee settings that soroban-sdk 30 ships with, not read from the forked ledger, and exclude rent.
 - The fleet manager is deployed on testnet. Mainnet rehearsals only read state.

@@ -2,7 +2,8 @@
 # Summarize the recorded Soroswap runs in examples/soroswap/recorded/ for the web page:
 # per run the verdict counts, the fidelity check, the change in metered CPU instructions
 # and estimated fees over calls that succeed on both, and each pair's verdict with its
-# first findings. Writes web/public/mainnet/soroswap.json.
+# first findings, and the replayed transactions with their verdicts. Writes
+# web/public/mainnet/soroswap.json.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 REC="$ROOT/examples/soroswap/recorded"
@@ -10,22 +11,38 @@ DEST="$ROOT/web/public/mainnet"
 mkdir -p "$DEST"
 
 run() { # id, label, change
-  jq -c --arg id "$1" --arg label "$2" --arg change "$3" '{
-    id: $id, label: $label, change: $change,
-    ledger, state_source, current_wasm, candidate_wasm, spec_identical, calls, verdict,
-    counts: (reduce .members[] as $m ({pass: 0, warn: 0, block: 0};
-      .[if $m.verdict == "info" then "pass" else $m.verdict end] += 1)),
-    fidelity: ([.members[].verified // empty] | {calls: (map(.calls) | add), matched: (map(.matched) | add), moved: (map(.moved // 0) | add)}),
-    cost: ([.members[].calls[]
+  jq -c --arg id "$1" --arg label "$2" --arg change "$3" '
+  def spread: if length == 0 then null else
+      (map(.p) | sort) as $p | (map(.f) | sort) as $f
+      | {calls: length, pct: {min: $p[0], median: $p[length / 2 | floor], max: $p[-1]},
+         fee: {min: $f[0], median: $f[length / 2 | floor], max: $f[-1]}}
+    end;
+  def costs: [.[]
       | select(.current.cost and .candidate.cost and (.current.outcome | has("Ok"))
           and (.candidate.outcome | has("Ok")) and .current.cost.instructions > 0)
       | {p: ((.candidate.cost.instructions - .current.cost.instructions) * 100 / .current.cost.instructions),
-         f: (.candidate.cost.fee - .current.cost.fee)}]
-      | if length == 0 then null else
-          (map(.p) | sort) as $p | (map(.f) | sort) as $f
-          | {calls: length, pct: {min: $p[0], median: $p[length / 2 | floor], max: $p[-1]},
-             fee: {min: $f[0], median: $f[length / 2 | floor], max: $f[-1]}}
-        end),
+         f: (.candidate.cost.fee - .current.cost.fee)}] | spread;
+  def tally: reduce .[] as $x ({pass: 0, warn: 0, block: 0};
+      .[if $x.verdict == "info" then "pass" else $x.verdict end] += 1);
+  {
+    id: $id, label: $label, change: $change,
+    ledger, state_source, current_wasm, candidate_wasm, spec_identical, calls, verdict,
+    counts: (.members | tally),
+    fidelity: ([.members[].verified // empty] | {calls: (map(.calls) | add), matched: (map(.matched) | add), moved: (map(.moved // 0) | add)}),
+    cost: ([.members[].calls[]] | costs),
+    transactions: ((.transactions // []) as $t | if ($t | length) == 0 then null else {
+      n: ($t | length),
+      reproduced: ([$t[] | select(.reproduced)] | length),
+      first_ledger: ($t | map(.ledger) | min), last_ledger: ($t | map(.ledger) | max),
+      counts: ($t | tally),
+      cost: ($t | costs),
+      list: [$t[] | {
+        h: .hash, l: .ledger, c: .contract, fn: .function, v: .verdict, r: .reproduced,
+        d: (.differs_from_chain // []), m: .members,
+        f: [.findings[] | select(.severity != "info") | {s: .severity, w: .what, b: .before, x: .after}][0:3],
+        n: ([.findings[] | select(.severity != "info")] | length)
+      }]
+    } end),
     members: [.members[] | {
       a: .address, v: .verdict,
       f: [.findings[] | select(.severity != "info") | {s: .severity, c: .call, w: .what, b: .before, x: .after}][0:3],

@@ -537,6 +537,17 @@ footer.wrap {
 .dot-detail {
   margin-top: 12px;
 }
+.tally.traffic {
+  margin: 20px 0 2px;
+}
+.tally .strip {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: 4px;
+}
+#mainnet-out > p.meta {
+  margin-top: 28px;
+}
 .dot-detail h4 {
   margin: 0 0 6px;
   font-size: 15px;

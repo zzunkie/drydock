@@ -74,6 +74,29 @@ const signed = (n: number, digits = 0) => {
 };
 const count = (n: number) => n.toLocaleString('en-US');
 
+interface TxItem {
+  h: string;
+  l: number;
+  c: string;
+  fn: string;
+  v: Severity;
+  r: boolean;
+  d: string[];
+  m: string[];
+  f: { s: Severity; w: string; b: string; x: string }[];
+  n: number;
+}
+
+interface TxRun {
+  n: number;
+  reproduced: number;
+  first_ledger: number;
+  last_ledger: number;
+  counts: { pass: number; warn: number; block: number };
+  cost: { calls: number; pct: Spread; fee: Spread } | null;
+  list: TxItem[];
+}
+
 interface MainnetRun {
   id: string;
   label: string;
@@ -88,6 +111,7 @@ interface MainnetRun {
   fidelity: { calls: number | null; matched: number | null; moved: number | null };
   cost: { calls: number; pct: Spread; fee: Spread } | null;
   members: { a: string; v: Severity; f: PairFinding[]; n: number }[];
+  transactions: TxRun | null;
 }
 
 const CANDIDATES: { id: string; change: string }[] = [
@@ -393,6 +417,49 @@ function fidelityText(v: { calls: number; matched: number; moved: number }): str
 
 const MAINNET_EXPLORER = 'https://stellar.expert/explorer/public';
 
+/** The metered cost line for a recorded run, over `what` ("calls" or "transactions"). */
+function costLine(k: { calls: number; pct: Spread; fee: Spread } | null, what: string): string {
+  if (!k) return '';
+  const same = [k.pct.min, k.pct.max, k.fee.min, k.fee.max].every((x) => signed(x, 1) === '0');
+  if (same)
+    return `<p class="meta">Metered cost over ${count(k.calls)} ${what} that succeed on both: identical CPU instructions and estimated fees</p>`;
+  return `<p class="meta">Metered cost over ${count(k.calls)} ${what} that succeed on both: CPU instructions ${signed(
+    k.pct.median,
+    1,
+  )}% at the median (${signed(k.pct.min, 1)}% to ${signed(k.pct.max, 1)}%), estimated fee without rent ${signed(
+    k.fee.min,
+  )} to ${signed(k.fee.max)} stroops</p>`;
+}
+
+function contractLink(id: string): string {
+  return `<a href="${MAINNET_EXPLORER}/contract/${id}" target="_blank" rel="noopener" class="mono">${esc(short(id, 6))}</a>`;
+}
+
+function txDetail(run: MainnetRun, j: number): string {
+  const x = run.transactions!.list[j];
+  const head = `<h4><a href="${MAINNET_EXPLORER}/tx/${x.h}" target="_blank" rel="noopener" class="mono">${esc(
+    short(x.h, 6),
+  )}</a> <span class="sev sev-${x.v}">${word(x.v)}</span></h4>
+    <p class="meta">Ledger ${count(x.l)} · called ${contractLink(x.c)} <span class="mono">${esc(x.fn)}</span> · touched ${x.m
+      .map(contractLink)
+      .join(', ')}</p>`;
+  const chain = x.r
+    ? ''
+    : `<p class="meta">On the current code this replay differs from the chain: ${esc(x.d.join('; '))}</p>`;
+  if (!x.f.length)
+    return `${head}${chain}<p class="muted">Same result, authorizations, events and ledger writes on both runs.</p>`;
+  const more = x.n > x.f.length ? `<p class="muted">${x.n - x.f.length} more in the report.</p>` : '';
+  return `${head}${chain}<table class="findings"><tbody>${x.f
+    .map(
+      (f) => `<tr>
+        <td class="sev sev-${f.s}">${word(f.s)}</td>
+        <td>${esc(f.w)}</td>
+        <td class="mono change"><span>${esc(f.b)}</span><span class="arrow">→</span><span>${esc(f.x)}</span></td>
+      </tr>`,
+    )
+    .join('')}</tbody></table>${more}`;
+}
+
 function pairDetail(run: MainnetRun, i: number): string {
   const m = run.members[i];
   const head = `<h4><a href="${MAINNET_EXPLORER}/contract/${m.a}" target="_blank" rel="noopener" class="mono">${esc(
@@ -430,18 +497,28 @@ async function renderMainnet() {
             f.moved ? `, ${f.moved} more read state that changed on mainnet after the fork` : ''
           }`
         : '';
-      const k = run.cost;
-      const same = k && [k.pct.min, k.pct.max, k.fee.min, k.fee.max].every((x) => signed(x, 1) === '0');
-      const cost = !k
+      const cost = costLine(run.cost, 'calls');
+      const t = run.transactions;
+      const traffic = !t
         ? ''
-        : same
-          ? `<p class="meta">Metered cost over ${count(k.calls)} calls that succeed on both: identical CPU instructions and estimated fees</p>`
-          : `<p class="meta">Metered cost over ${count(k.calls)} calls that succeed on both: CPU instructions ${signed(
-              k.pct.median,
-              1,
-            )}% per call at the median (${signed(k.pct.min, 1)}% to ${signed(k.pct.max, 1)}%), estimated fee without rent ${signed(
-              k.fee.min,
-            )} to ${signed(k.fee.max)} stroops</p>`;
+        : `<p class="tally traffic"><span class="strip">Transactions</span><span class="key key-info"></span>${
+            t.counts.pass
+          } pass <span class="key key-warn"></span>${t.counts.warn} warn <span class="key key-block"></span>${t.counts.block} block</p>
+          <p class="meta">${count(t.n)} mainnet transactions from ledgers ${count(t.first_ledger)} to ${count(
+            t.last_ledger,
+          )}, each replayed on the state it saw. On the current code, ${count(t.reproduced)} of ${count(
+            t.n,
+          )} gave the result, events and ledger entries the chain recorded.</p>
+          ${costLine(t.cost, 'transactions')}
+          <div class="dots txdots">${t.list
+            .map(
+              (x, j) =>
+                `<button class="dot dot-${x.v}" data-r="${r}" data-t="${j}" title="${esc(x.h)} ${word(x.v)}" aria-label="transaction ${esc(
+                  x.h,
+                )} ${word(x.v)}"></button>`,
+            )
+            .join('')}</div>
+          <div class="dot-detail" id="td-${r}" hidden></div>`;
       const dots = run.members
         .map(
           (m, i) =>
@@ -454,10 +531,11 @@ async function renderMainnet() {
         <h3>${esc(run.label)}</h3>
         <p class="meta">${esc(run.change)} · candidate <span class="mono">${esc(short(run.candidate_wasm, 8))}</span> ·
           spec diff: ${run.spec_identical ? 'no change' : 'changed'}</p>
-        <p class="tally"><span class="key key-info"></span>${c.pass} pass <span class="key key-warn"></span>${c.warn} warn
+        <p class="tally"><span class="strip">Pairs</span><span class="key key-info"></span>${c.pass} pass <span class="key key-warn"></span>${c.warn} warn
           <span class="key key-block"></span>${c.block} block${fid}</p>${cost}
         <div class="dots">${dots}</div>
         <div class="dot-detail" id="dd-${r}" hidden></div>
+        ${traffic}
       </div>`;
     })
     .join('');
@@ -471,10 +549,12 @@ async function renderMainnet() {
   out.querySelectorAll<HTMLButtonElement>('button.dot').forEach((b) =>
     b.addEventListener('click', () => {
       const r = Number(b.dataset.r);
-      const panel = $(`dd-${r}`);
-      out.querySelectorAll(`button.dot[data-r="${r}"]`).forEach((d) => d.classList.remove('picked'));
+      const tx = b.dataset.t !== undefined;
+      const panel = $(tx ? `td-${r}` : `dd-${r}`);
+      const group = tx ? `button.dot[data-r="${r}"][data-t]` : `button.dot[data-r="${r}"][data-i]`;
+      out.querySelectorAll(group).forEach((d) => d.classList.remove('picked'));
       b.classList.add('picked');
-      panel.innerHTML = pairDetail(runs[r], Number(b.dataset.i));
+      panel.innerHTML = tx ? txDetail(runs[r], Number(b.dataset.t)) : pairDetail(runs[r], Number(b.dataset.i));
       panel.hidden = false;
     }),
   );
