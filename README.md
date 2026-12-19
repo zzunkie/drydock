@@ -25,7 +25,17 @@ The fleet manager then refused to move the tag to a candidate nobody had approve
 
 ## A real fleet on mainnet
 
-To see whether the fork holds up on contracts we did not write, Drydock rehearsed Soroswap's pair contract against all 232 Soroswap pairs on mainnet, read-only, with the code the pairs run today as the candidate (`examples/soroswap/`). TODO-SOROSWAP
+To see whether the fork holds up on contracts we did not write, Drydock rehearsed three candidates of Soroswap's pair contract against all 232 Soroswap pairs on mainnet, read-only, with `--verify`. Every pair gets the ten public functions that take no arguments, 2,320 calls per candidate. The `soroswap` workflow runs this on a GitHub-hosted runner in about 12 minutes per candidate ([run 50541484249](https://github.com/zzunkie/drydock/actions/runs/50541484249)); the reports and saved forks are in `examples/soroswap/recorded/`.
+
+| Candidate | Change | Pairs blocked | What Drydock found |
+|---|---|---|---|
+| the deployed Wasm | none, as a control | 0 of 232 | identical results, stored data and metered cost on every pair |
+| `port-sdk30.patch` | Soroswap's pair source moved from soroban-sdk 20.2 to 30.1, storage layout unchanged | 0 of 232 | `transfer` now takes a `MuxedAddress`, which every existing caller still satisfies; CPU instructions change by -1.1% to +0.3% per call |
+| `contracttype-keys.patch` | the same port with the pair's `DataKey` written as a `#[contracttype]` enum | 232 of 232 | `factory()`, `get_reserves()`, `sync()`, `token_0()` and `token_1()` fail on every pair, and on the 18 pairs that store a `KLast` value `k_last()` returns 0 instead |
+
+The pairs store their keys as `u32` numbers, so the modern enum looks for every value under a different key. A spec diff of the two ports shows the same single change (`transfer`), because the build leaves storage types out of the spec.
+
+Of the 6,960 calls made on the deployed code across the three runs, 6,957 matched mainnet's own `simulateTransaction`; the other 3 read a pool whose reserves changed on mainnet after the fork. The report also warns about 34 pairs that need a restore before anyone can call them: 27 whose own instance is archived, 4 whose token contract is archived and 3 whose token balance entry is archived.
 
 ## How it works
 

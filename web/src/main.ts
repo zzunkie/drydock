@@ -68,8 +68,11 @@ interface Spread {
   max: number;
 }
 
-const signed = (n: number, digits = 0) =>
-  (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: digits });
+const signed = (n: number, digits = 0) => {
+  const r = Number(n.toFixed(digits));
+  return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-US', { maximumFractionDigits: digits });
+};
+const count = (n: number) => n.toLocaleString('en-US');
 
 interface MainnetRun {
   id: string;
@@ -423,19 +426,22 @@ async function renderMainnet() {
       const c = run.counts;
       const f = run.fidelity;
       const fid = f.calls
-        ? ` · ${f.matched} of ${f.calls} calls on the current code matched mainnet's <span class="mono">simulateTransaction</span>${
+        ? ` · ${count(f.matched ?? 0)} of ${count(f.calls)} calls on the current code matched mainnet's <span class="mono">simulateTransaction</span>${
             f.moved ? `, ${f.moved} more read state that changed on mainnet after the fork` : ''
           }`
         : '';
       const k = run.cost;
-      const cost = k
-        ? `<p class="meta">Metered cost over ${k.calls.toLocaleString('en-US')} calls that succeed on both: CPU instructions ${signed(
-            k.pct.median,
-            1,
-          )}% per call at the median (${signed(k.pct.min, 1)}% to ${signed(k.pct.max, 1)}%), estimated fee without rent ${signed(
-            k.fee.median,
-          )} stroops</p>`
-        : '';
+      const same = k && [k.pct.min, k.pct.max, k.fee.min, k.fee.max].every((x) => signed(x, 1) === '0');
+      const cost = !k
+        ? ''
+        : same
+          ? `<p class="meta">Metered cost over ${count(k.calls)} calls that succeed on both: identical CPU instructions and estimated fees</p>`
+          : `<p class="meta">Metered cost over ${count(k.calls)} calls that succeed on both: CPU instructions ${signed(
+              k.pct.median,
+              1,
+            )}% per call at the median (${signed(k.pct.min, 1)}% to ${signed(k.pct.max, 1)}%), estimated fee without rent ${signed(
+              k.fee.min,
+            )} to ${signed(k.fee.max)} stroops</p>`;
       const dots = run.members
         .map(
           (m, i) =>

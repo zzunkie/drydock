@@ -11,7 +11,23 @@ Soroswap's factory on mainnet (`CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYH
 | `port-sdk30.patch` | the pair ported from soroban-sdk 20.2 to 30.1 with its storage layout unchanged, plus `overflow-checks = true` in the release profile, which Stellar CLI 30 requires |
 | `contracttype-keys.patch` | on top of the port, the pair's `DataKey` rewritten as a `#[contracttype]` enum |
 
-TODO-RESULTS
+`recorded/` holds the report, the saved fork and the job-summary Markdown of each run from [run 50541484249](https://github.com/zzunkie/drydock/actions/runs/50541484249), forked at mainnet ledgers 66,084,827 to 66,085,113:
+
+| Run | Candidate Wasm | Verdict | Pairs pass / warn / block | Calls matching `simulateTransaction` |
+|---|---|---|---|---|
+| `current` | `18051456…` (deployed) | WARN | 198 / 34 / 0 | 2,320 of 2,320 |
+| `sdk30` | `ac8aabb5…` | WARN | 198 / 34 / 0 | 2,317 of 2,320, 3 read reserves that moved |
+| `sdk30-contracttype` | `5738f659…` | BLOCK | 0 / 0 / 232 | 2,320 of 2,320 |
+
+The 34 warnings in every run are lifetime warnings: those pairs read an archived entry, which the network restores first for a fee. Any run replays offline from its saved fork:
+
+```sh
+./examples/soroswap/build-candidates.sh
+REPLAY=examples/soroswap/recorded/sdk30.fork.json CANDIDATE=.drydock/soroswap/pair-sdk30.wasm \
+  NAME=sdk30-replay ./examples/soroswap/rehearse.sh
+```
+
+A build on another machine can produce a Wasm with a different hash and slightly different instruction counts. Replaying the first 20 pairs with candidates built on macOS gave the same verdicts and findings as the recorded runs.
 
 ## Reproduce
 

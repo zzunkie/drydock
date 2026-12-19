@@ -41,6 +41,10 @@ a:hover {
   padding: 0 28px;
 }
 
+section[id] {
+  scroll-margin-top: 72px;
+}
+
 .top {
   border-bottom: 1px solid var(--line);
   position: sticky;

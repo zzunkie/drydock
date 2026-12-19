@@ -3,7 +3,9 @@
 #
 #   ./examples/soroswap/rehearse.sh                    # the code the pairs run now
 #   CANDIDATE=path/to/pair.wasm NAME=mine ./examples/soroswap/rehearse.sh
+#   REPLAY=examples/soroswap/recorded/sdk30.fork.json CANDIDATE=... ./examples/soroswap/rehearse.sh
 #
+# With REPLAY the rehearsal runs offline from a saved fork instead of mainnet.
 # Writes $OUT/$NAME.json (report), $NAME.fork.json (saved fork) and $NAME.md (summary).
 # Exits like drydock check: 0 pass or warnings only, 1 blocked, 2 could not run.
 #
@@ -30,5 +32,10 @@ fi
 
 cd "$ROOT"
 cargo build --release --quiet -p drydock
-time ./target/release/drydock check --rpc "$RPC" "${members[@]}" --candidate "$CANDIDATE" \
-  --verify --report "$OUT/$NAME.json" --save-fork "$OUT/$NAME.fork.json" --summary "$OUT/$NAME.md"
+if [ -n "${REPLAY:-}" ]; then
+  state=(--offline "$REPLAY")
+else
+  state=(--rpc "$RPC" --verify --save-fork "$OUT/$NAME.fork.json")
+fi
+time ./target/release/drydock check "${state[@]}" "${members[@]}" --candidate "$CANDIDATE" \
+  --report "$OUT/$NAME.json" --summary "$OUT/$NAME.md"
