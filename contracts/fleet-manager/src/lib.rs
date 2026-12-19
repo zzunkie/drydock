@@ -49,6 +49,19 @@ pub struct Approval {
     pub expires: u32,
 }
 
+/// The upgrade that put a tag's current code in place, kept so anyone can later check
+/// which Drydock report approved the code the fleet runs (events expire from RPC).
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Release {
+    pub from: BytesN<32>,
+    pub to: BytesN<32>,
+    /// SHA-256 of the Drydock report the checker approved.
+    pub report: BytesN<32>,
+    /// Ledger the upgrade ran in.
+    pub ledger: u32,
+}
+
 #[contracttype]
 #[derive(Clone)]
 enum Key {
@@ -57,6 +70,7 @@ enum Key {
     Members(String),
     Approval(String),
     Previous(String),
+    Release(String),
 }
 
 #[contractevent(topics = ["spawned"])]
@@ -129,11 +143,16 @@ fn bump(env: &Env, tag: &String) {
         .extend_ttl(ENTRY_TTL_THRESHOLD, ENTRY_TTL);
     env.executable_refs()
         .extend_ttl(tag, ENTRY_TTL_THRESHOLD, ENTRY_TTL);
-    let members_key = Key::Members(tag.clone());
-    if env.storage().persistent().has(&members_key) {
-        env.storage()
-            .persistent()
-            .extend_ttl(&members_key, ENTRY_TTL_THRESHOLD, ENTRY_TTL);
+    for key in [
+        Key::Members(tag.clone()),
+        Key::Previous(tag.clone()),
+        Key::Release(tag.clone()),
+    ] {
+        if env.storage().persistent().has(&key) {
+            env.storage()
+                .persistent()
+                .extend_ttl(&key, ENTRY_TTL_THRESHOLD, ENTRY_TTL);
+        }
     }
 }
 
@@ -244,6 +263,15 @@ impl FleetManager {
         env.storage()
             .persistent()
             .set(&Key::Previous(tag.clone()), &current);
+        env.storage().persistent().set(
+            &Key::Release(tag.clone()),
+            &Release {
+                from: current.clone(),
+                to: to.clone(),
+                report: approval.report.clone(),
+                ledger: env.ledger().sequence(),
+            },
+        );
         env.executable_refs().set(&tag, &to);
         bump(&env, &tag);
         Upgraded {
@@ -266,6 +294,10 @@ impl FleetManager {
             None => panic_with_error!(&env, Error::NoPrevious),
         };
         env.storage().persistent().remove(&prev_key);
+        // No report approved the code we return to, so there is no release to show.
+        env.storage()
+            .persistent()
+            .remove(&Key::Release(tag.clone()));
         env.executable_refs().set(&tag, &previous);
         bump(&env, &tag);
         RolledBack {
@@ -294,6 +326,11 @@ impl FleetManager {
 
     pub fn previous(env: Env, tag: String) -> Option<BytesN<32>> {
         env.storage().persistent().get(&Key::Previous(tag))
+    }
+
+    /// The approved upgrade behind the tag's current code, if it got there by `upgrade`.
+    pub fn release(env: Env, tag: String) -> Option<Release> {
+        env.storage().persistent().get(&Key::Release(tag))
     }
 
     pub fn members(env: Env, tag: String) -> Vec<Address> {

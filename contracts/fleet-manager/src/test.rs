@@ -94,6 +94,11 @@ fn approved_upgrade_moves_every_member_in_one_call() {
     assert_eq!(versions(&f), [2, 2, 2]);
     assert_eq!(f.manager.previous(&f.tag), Some(f.v1.clone()));
     assert_eq!(f.manager.approval(&f.tag), None);
+    let release = f.manager.release(&f.tag).unwrap();
+    assert_eq!(
+        (release.from, release.to, release.report),
+        (f.v1.clone(), f.v2.clone(), report)
+    );
     // State written under v1 is still readable under v2.
     assert_eq!(vault_v1::Client::new(&f.env, &f.members[1]).balance(), 200);
 }
@@ -105,6 +110,7 @@ fn approval_is_single_use() {
     f.manager.approve(&f.tag, &f.v1, &f.v2, &report, &100);
     f.manager.upgrade(&f.tag, &f.v2);
     f.manager.rollback(&f.tag);
+    assert_eq!(f.manager.release(&f.tag), None);
     let err = f.manager.try_upgrade(&f.tag, &f.v2).unwrap_err().unwrap();
     assert_eq!(err, Error::NoApproval.into());
 }

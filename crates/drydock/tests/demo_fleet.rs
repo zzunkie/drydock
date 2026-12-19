@@ -182,7 +182,7 @@ fn fee_regression_blocks_only_the_large_vault() {
         [Severity::Info, Severity::Info, Severity::Block]
     );
     assert!(has(&r, 2, "result changed"));
-    assert!(has(&r, 2, "stored state differs"));
+    assert!(has(&r, 2, "stored Persistent:[Position] differs"));
 }
 
 #[test]

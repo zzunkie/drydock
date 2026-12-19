@@ -1,0 +1,329 @@
+import './style.css';
+import { readFleet, readEvents, sha256Hex, type LiveFleet, type FleetEvent } from './live';
+
+type Severity = 'info' | 'warn' | 'block';
+type Outcome = { Ok: string } | { Err: string };
+
+interface Finding {
+  severity: Severity;
+  call: string;
+  what: string;
+  before: string;
+  after: string;
+  note?: string;
+}
+interface CallResult {
+  call: string;
+  current: { outcome: Outcome };
+  candidate: { outcome: Outcome };
+}
+interface MemberReport {
+  address: string;
+  verdict: Severity;
+  findings: Finding[];
+  calls: CallResult[];
+}
+interface Report {
+  ledger: number;
+  state_source: string;
+  current_wasm: string;
+  candidate_wasm: string;
+  spec_identical: boolean;
+  calls: string[];
+  members: MemberReport[];
+  verdict: Severity;
+}
+interface Demo {
+  at: string;
+  manager: string;
+  tag: string;
+  admin: string;
+  checker: string;
+  v1: string;
+  vaults: string[];
+  passing_candidate: string;
+  refused: { wasm: string; error: string };
+  approve_tx: string;
+  upgrade_tx: string;
+}
+
+const CANDIDATES: { id: string; change: string }[] = [
+  { id: 'v2-compatible', change: 'Fee math refactored, same results' },
+  { id: 'v2-enum-reorder', change: 'Storage key enum variants reordered' },
+  { id: 'v2-key-rename', change: 'Storage key Position renamed to Account' },
+  { id: 'v2-required-field', change: 'Required field added to the stored Position' },
+  { id: 'v2-fee-regression', change: '3% fee for vaults holding 1,000 or more' },
+  { id: 'v2-auth-regression', change: 'Owner signature skipped below 100' },
+];
+
+const EXPLORER = 'https://stellar.expert/explorer/testnet';
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+function esc(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+const short = (s: string, n = 6) => (s.length > 2 * n + 1 ? `${s.slice(0, n)}…${s.slice(-n)}` : s);
+const word = (s: Severity) => (s === 'block' ? 'BLOCK' : s === 'warn' ? 'WARN' : 'PASS');
+const link = (path: string, text: string) =>
+  `<a href="${EXPLORER}/${path}" target="_blank" rel="noopener">${esc(text)}</a>`;
+
+function balanceOf(m: MemberReport): string {
+  const call = m.calls.find((c) => c.call === 'balance()');
+  const out = call?.current.outcome;
+  return out && 'Ok' in out ? out.Ok : '?';
+}
+
+async function loadDemo(): Promise<{ demo: Demo; reports: Map<string, Report> }> {
+  const demo: Demo = await fetch('demo/demo.json').then((r) => r.json());
+  const reports = new Map<string, Report>();
+  await Promise.all(
+    CANDIDATES.map(async (c) => {
+      reports.set(c.id, await fetch(`demo/${c.id}.json`).then((r) => r.json()));
+    }),
+  );
+  return { demo, reports };
+}
+
+function renderFacts(demo: Demo, any: Report) {
+  $('facts').innerHTML = [
+    'Stellar testnet',
+    'soroban-sdk 30',
+    'CAP-85 shared executables',
+    `recorded ${esc(demo.at.slice(0, 10))} at ledger ${any.ledger.toLocaleString('en-US')}`,
+  ]
+    .map((f) => `<span>${f}</span>`)
+    .join('');
+}
+
+function findingRows(m: MemberReport): string {
+  const shown = m.findings.filter((f) => f.severity !== 'info');
+  if (!shown.length) {
+    const allowed = m.findings.filter((f) => f.severity === 'info').map((f) => f.call);
+    return `<p class="muted">Every call matched${
+      allowed.length ? ` (allowed to change: ${esc(allowed.join(', '))})` : ''
+    }.</p>`;
+  }
+  return `<table class="findings"><tbody>${shown
+    .map(
+      (f) => `<tr>
+        <td class="sev sev-${f.severity}">${word(f.severity)}</td>
+        <td class="mono">${esc(f.call)}</td>
+        <td>${esc(f.what)}${f.note ? `<div class="note">${esc(f.note)}</div>` : ''}</td>
+        <td class="mono change"><span>${esc(f.before)}</span><span class="arrow">→</span><span>${esc(f.after)}</span></td>
+      </tr>`,
+    )
+    .join('')}</tbody></table>`;
+}
+
+function renderMatrix(demo: Demo, reports: Map<string, Report>) {
+  const first = reports.get(CANDIDATES[0].id)!;
+  const order = demo.vaults;
+  const memberOf = (r: Report, addr: string) => r.members.find((m) => m.address === addr);
+  const head = order
+    .map((addr) => {
+      const m = memberOf(first, addr);
+      return `<th class="vault">Vault ${link(`contract/${addr}`, short(addr, 4))}<span>balance ${
+        m ? esc(balanceOf(m)) : '?'
+      }</span></th>`;
+    })
+    .join('');
+  const rows = CANDIDATES.map((c, i) => {
+    const r = reports.get(c.id)!;
+    const blocked = r.members.filter((m) => m.verdict === 'block').length;
+    const cells = order
+      .map((addr) => {
+        const v = memberOf(r, addr)?.verdict ?? 'block';
+        return `<td class="cell cell-${v}">${word(v)}</td>`;
+      })
+      .join('');
+    const verdict =
+      r.verdict === 'block'
+        ? `<td class="verdict v-block">Blocked on ${blocked} of ${r.members.length}</td>`
+        : `<td class="verdict v-pass">Safe to ship</td>`;
+    const details = order
+      .map((addr) => {
+        const m = memberOf(r, addr);
+        if (!m) return '';
+        return `<div class="member"><h4>Vault ${esc(short(addr, 4))} <span class="muted">balance ${esc(
+          balanceOf(m),
+        )}</span></h4>${findingRows(m)}</div>`;
+      })
+      .join('');
+    return `<tbody class="cand" data-i="${i}">
+      <tr class="row">
+        <th scope="row"><button class="toggle" aria-expanded="false" aria-controls="d-${i}">
+          <span class="mono">${esc(c.id)}</span><span class="change-text">${esc(c.change)}</span>
+        </button></th>
+        <td class="spec">${r.spec_identical ? 'no change' : 'changed'}</td>
+        ${cells}
+        ${verdict}
+      </tr>
+      <tr class="detail" id="d-${i}" hidden><td colspan="${order.length + 3}">
+        <p class="meta">Candidate Wasm <span class="mono">${esc(short(r.candidate_wasm, 8))}</span> ·
+        ${esc(r.state_source)} · calls: <span class="mono">${esc(r.calls.join(', '))}</span> ·
+        <a href="demo/${c.id}.json" target="_blank">report JSON</a> ·
+        <a href="demo/${c.id}.fork.json" target="_blank">saved fork</a></p>
+        ${details}
+      </td></tr>
+    </tbody>`;
+  }).join('');
+
+  $('matrix').innerHTML = `<table class="matrix">
+    <thead><tr><th>Candidate</th><th>Spec diff</th>${head}<th>Drydock</th></tr></thead>
+    ${rows}
+  </table>`;
+  $('matrix')
+    .querySelectorAll<HTMLButtonElement>('button.toggle')
+    .forEach((b) =>
+      b.addEventListener('click', () => {
+        const open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(open));
+        ($(b.getAttribute('aria-controls')!) as HTMLTableRowElement).hidden = !open;
+      }),
+    );
+}
+
+function renderGate(demo: Demo, reports: Map<string, Report>) {
+  const names = hashNames(demo, reports);
+  $('gate-out').innerHTML = `<ol class="steps">
+    <li>
+      <div class="step-what">The admin tries to publish <span class="mono">v2-fee-regression</span> with no approval.</div>
+      <div class="step-result bad">Refused by the manager: <span class="mono">${esc(demo.refused.error)}</span>, NoApproval</div>
+    </li>
+    <li>
+      <div class="step-what">The checker runs <span class="mono">drydock approve</span> on the passing report for
+      <span class="mono">${esc(names.get(demo.v1) ?? short(demo.v1))}</span> →
+      <span class="mono">${esc(names.get(demo.passing_candidate) ?? short(demo.passing_candidate))}</span>.
+      It refuses blocked reports and signs through Stellar CLI.</div>
+      <div class="step-result">Approval stored on chain · ${link(`tx/${demo.approve_tx}`, `tx ${short(demo.approve_tx, 8)}`)}</div>
+    </li>
+    <li>
+      <div class="step-what">The admin calls <span class="mono">upgrade</span>. The manager checks the approval and moves the tag.</div>
+      <div class="step-result good">All ${demo.vaults.length} vaults run the new code with their balances intact · ${link(
+        `tx/${demo.upgrade_tx}`,
+        `tx ${short(demo.upgrade_tx, 8)}`,
+      )}</div>
+    </li>
+  </ol>`;
+}
+
+function hashNames(demo: Demo, reports: Map<string, Report>): Map<string, string> {
+  const names = new Map<string, string>([[demo.v1, 'v1']]);
+  for (const [id, r] of reports) names.set(r.candidate_wasm, id);
+  return names;
+}
+
+async function renderFleet(
+  manager: string,
+  tag: string,
+  demo: Demo,
+  reports: Map<string, Report>,
+) {
+  const out = $('fleet-out');
+  out.innerHTML = `<p class="muted">Reading testnet…</p>`;
+  let fleet: LiveFleet;
+  try {
+    fleet = await readFleet(manager.trim(), tag.trim());
+  } catch (e) {
+    out.innerHTML = `<p class="error">Could not read this fleet: ${esc(String((e as Error)?.message ?? e))}</p>`;
+    return;
+  }
+  const names = hashNames(demo, reports);
+  const named = (h: string) =>
+    names.has(h)
+      ? `<span class="mono">${esc(names.get(h)!)}</span> <span class="hash">${esc(short(h, 8))}</span>`
+      : `<span class="mono">${esc(short(h, 8))}</span>`;
+
+  let release = '<p class="muted">No release record: the current code was not published through an approved upgrade.</p>';
+  if (fleet.release) {
+    const rel = fleet.release;
+    const match = [...reports.entries()].find(([, r]) => r.candidate_wasm === rel.to);
+    let check = '';
+    if (match) {
+      const fileHash = await sha256Hex(`demo/${match[0]}.json`).catch(() => '');
+      check =
+        fileHash === rel.report
+          ? `<span class="ok">matches the SHA-256 of <a href="demo/${match[0]}.json" target="_blank">${esc(
+              match[0],
+            )}.json</a> served with this page</span>`
+          : `<span class="bad">does not match ${esc(match[0])}.json (${esc(short(fileHash, 8))})</span>`;
+    }
+    release = `<dl class="kv">
+      <dt>Last release</dt><dd>${named(rel.from)} → ${named(rel.to)} at ledger ${rel.ledger.toLocaleString('en-US')}</dd>
+      <dt>Approved report</dt><dd><span class="mono">${esc(short(rel.report, 10))}</span> ${check}</dd>
+    </dl>`;
+  }
+
+  const rows = fleet.members
+    .map(
+      (m) => `<tr>
+      <td class="mono">${link(`contract/${m.address}`, short(m.address, 6))}</td>
+      <td>${esc(m.executable)}</td>
+      <td class="num">${m.balance ?? '–'}</td>
+      <td class="num">${m.withdrawn ?? '–'}</td>
+    </tr>`,
+    )
+    .join('');
+
+  out.innerHTML = `<dl class="kv">
+      <dt>Network</dt><dd>Stellar testnet, ledger ${fleet.latestLedger.toLocaleString('en-US')}</dd>
+      <dt>Tag</dt><dd><span class="mono">${esc(fleet.tag)}</span> owned by ${link(
+        `contract/${fleet.manager}`,
+        short(fleet.manager, 6),
+      )}, kept alive until ledger ${fleet.tagLiveUntil?.toLocaleString('en-US') ?? '?'}</dd>
+      <dt>Runs</dt><dd>${named(fleet.wasm)}</dd>
+    </dl>
+    ${release}
+    <table class="members">
+      <thead><tr><th>Member</th><th>Executable</th><th class="num">Balance</th><th class="num">Withdrawn</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="4" class="muted">No members on this tag.</td></tr>'}</tbody>
+    </table>
+    <div id="events"><p class="muted">Reading manager events…</p></div>`;
+
+  let events: FleetEvent[] = [];
+  try {
+    const known = [fleet.release?.ledger, ...fleet.members.map((m) => m.since)].filter(
+      (l): l is number => typeof l === 'number',
+    );
+    events = await readEvents(fleet.manager, known.length ? Math.min(...known) - 200 : 0);
+  } catch {
+    /* shown below as unavailable */
+  }
+  $('events').innerHTML = events.length
+    ? `<h3>Manager events still held by RPC</h3><table class="events"><tbody>${events
+        .map(
+          (e) => `<tr><td class="mono">${esc(e.name)}</td><td>${esc(e.summary)}</td>
+          <td class="num">ledger ${e.ledger.toLocaleString('en-US')}</td>
+          <td>${link(`tx/${e.txHash}`, short(e.txHash, 6))}</td></tr>`,
+        )
+        .join('')}</tbody></table>`
+    : `<p class="muted">RPC serves events for about seven days, and none from this manager are left in
+       that window. The release record above is contract storage, so it stays readable.</p>`;
+}
+
+async function main() {
+  let data: { demo: Demo; reports: Map<string, Report> };
+  try {
+    data = await loadDemo();
+  } catch (e) {
+    $('matrix').innerHTML = `<p class="error">Could not load the recorded reports: ${esc(String(e))}</p>`;
+    return;
+  }
+  const { demo, reports } = data;
+  renderFacts(demo, reports.get(CANDIDATES[0].id)!);
+  renderMatrix(demo, reports);
+  renderGate(demo, reports);
+
+  const manager = $<HTMLInputElement>('manager');
+  const tag = $<HTMLInputElement>('tag');
+  manager.value = demo.manager;
+  tag.value = demo.tag;
+  $('fleet-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    void renderFleet(manager.value, tag.value, demo, reports);
+  });
+  void renderFleet(demo.manager, demo.tag, demo, reports);
+}
+
+void main();

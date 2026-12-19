@@ -1,0 +1,822 @@
+{
+  "drydock_version": "0.1.0",
+  "network_passphrase": "Test SDF Network ; September 2015",
+  "ledger": 6323483,
+  "state_source": "forked from https://soroban-testnet.stellar.org at ledger 6323483",
+  "fleet": {
+    "tag": {
+      "owner": "CADEQX4XRYJ4V7MYYYDSV7GM5XVKO5OLVZX2WN6ILR6VAKIBTYEG77LD",
+      "tag": "stable",
+      "wasm_hash": "360b2318772f11acbf680531f485041787d5a5e13ca88e01053d4e04beff04d5",
+      "live_until": 6841878
+    },
+    "members": [
+      {
+        "address": "CBMNDU2V65OHUCZITZH7VWSUPW6PVIXXL6SETKS3YYY5YKSF6IOEQUHN",
+        "executable": {
+          "kind": "follows_tag"
+        },
+        "instance_live_until": 6444438
+      },
+      {
+        "address": "CCYYFS3PO64X4HDGQMLHXYESPENTUJ254IOGZOGB6XZSZEQM77YSNGDT",
+        "executable": {
+          "kind": "follows_tag"
+        },
+        "instance_live_until": 6444439
+      },
+      {
+        "address": "CBDYMCPE7EBTPLK47T4ADX2YJWD4GPPP3ZX2QJDFQT532WRN5W236JNW",
+        "executable": {
+          "kind": "follows_tag"
+        },
+        "instance_live_until": 6444440
+      }
+    ],
+    "membership": "read from the fleet manager's member list"
+  },
+  "current_wasm": "360b2318772f11acbf680531f485041787d5a5e13ca88e01053d4e04beff04d5",
+  "candidate_wasm": "dfff07ec85e678d891cb31f0408aea83befca6e1dbb4e326cb440775b9bb27eb",
+  "spec_identical": true,
+  "interface": [],
+  "calls": [
+    "balance()",
+    "fee_bps()",
+    "owner()",
+    "version()",
+    "withdrawn()",
+    "quote(100)",
+    "withdraw(50)",
+    "withdraw(100)"
+  ],
+  "members": [
+    {
+      "address": "CBMNDU2V65OHUCZITZH7VWSUPW6PVIXXL6SETKS3YYY5YKSF6IOEQUHN",
+      "executable": {
+        "kind": "follows_tag"
+      },
+      "verdict": "info",
+      "findings": [
+        {
+          "severity": "info",
+          "call": "version()",
+          "what": "result changed (allowed)",
+          "before": "1",
+          "after": "2"
+        }
+      ],
+      "calls": [
+        {
+          "call": "balance()",
+          "current": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "fee_bps()",
+          "current": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          }
+        },
+        {
+          "call": "owner()",
+          "current": {
+            "outcome": {
+              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          }
+        },
+        {
+          "call": "version()",
+          "current": {
+            "outcome": {
+              "Ok": "1"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "2"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          }
+        },
+        {
+          "call": "withdrawn()",
+          "current": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "quote(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "withdraw(50)",
+          "current": {
+            "outcome": {
+              "Ok": "50"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 50, withdrawn: 50}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "50"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 50, withdrawn: 50}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "withdraw(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 0, withdrawn: 99}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 0, withdrawn: 99}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "address": "CCYYFS3PO64X4HDGQMLHXYESPENTUJ254IOGZOGB6XZSZEQM77YSNGDT",
+      "executable": {
+        "kind": "follows_tag"
+      },
+      "verdict": "info",
+      "findings": [
+        {
+          "severity": "info",
+          "call": "version()",
+          "what": "result changed (allowed)",
+          "before": "1",
+          "after": "2"
+        }
+      ],
+      "calls": [
+        {
+          "call": "balance()",
+          "current": {
+            "outcome": {
+              "Ok": "250"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "250"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "fee_bps()",
+          "current": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          }
+        },
+        {
+          "call": "owner()",
+          "current": {
+            "outcome": {
+              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          }
+        },
+        {
+          "call": "version()",
+          "current": {
+            "outcome": {
+              "Ok": "1"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "2"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          }
+        },
+        {
+          "call": "withdrawn()",
+          "current": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "quote(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "withdraw(50)",
+          "current": {
+            "outcome": {
+              "Ok": "50"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 200, withdrawn: 50}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "50"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 200, withdrawn: 50}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "withdraw(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 150, withdrawn: 99}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 150, withdrawn: 99}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "address": "CBDYMCPE7EBTPLK47T4ADX2YJWD4GPPP3ZX2QJDFQT532WRN5W236JNW",
+      "executable": {
+        "kind": "follows_tag"
+      },
+      "verdict": "block",
+      "findings": [
+        {
+          "severity": "info",
+          "call": "version()",
+          "what": "result changed (allowed)",
+          "before": "1",
+          "after": "2"
+        },
+        {
+          "severity": "block",
+          "call": "quote(100)",
+          "what": "result changed",
+          "before": "99",
+          "after": "97"
+        },
+        {
+          "severity": "block",
+          "call": "withdraw(50)",
+          "what": "result changed",
+          "before": "50",
+          "after": "49"
+        },
+        {
+          "severity": "block",
+          "call": "withdraw(50)",
+          "what": "stored Persistent:[Position] differs",
+          "before": "{balance: 950, withdrawn: 50}",
+          "after": "{balance: 950, withdrawn: 49}"
+        },
+        {
+          "severity": "block",
+          "call": "withdraw(100)",
+          "what": "result changed",
+          "before": "99",
+          "after": "97"
+        },
+        {
+          "severity": "block",
+          "call": "withdraw(100)",
+          "what": "stored Persistent:[Position] differs",
+          "before": "{balance: 900, withdrawn: 99}",
+          "after": "{balance: 900, withdrawn: 97}"
+        }
+      ],
+      "calls": [
+        {
+          "call": "balance()",
+          "current": {
+            "outcome": {
+              "Ok": "1000"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "1000"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "fee_bps()",
+          "current": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          }
+        },
+        {
+          "call": "owner()",
+          "current": {
+            "outcome": {
+              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          }
+        },
+        {
+          "call": "version()",
+          "current": {
+            "outcome": {
+              "Ok": "1"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "2"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            }
+          }
+        },
+        {
+          "call": "withdrawn()",
+          "current": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "quote(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "97"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "withdraw(50)",
+          "current": {
+            "outcome": {
+              "Ok": "50"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 950, withdrawn: 50}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "49"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 950, withdrawn: 49}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        },
+        {
+          "call": "withdraw(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 900, withdrawn: 99}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "97"
+            },
+            "signers": [
+              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 900, withdrawn: 97}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "verdict": "block"
+}

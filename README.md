@@ -32,7 +32,9 @@ A call that fails only on the candidate, a changed result, a dropped authorizati
 
 State is fetched lazily: the first time the host asks for a ledger entry, Drydock reads it with `getLedgerEntries` and caches it. A check of three vaults takes about three seconds on testnet. The cache is saved, so the same rehearsal can be replayed offline with `--offline`.
 
-The fleet manager contract (`contracts/fleet-manager`) owns the tag. It moves the tag only when a separate checker key has approved that exact move: the current hash, the candidate hash, the SHA-256 of the Drydock report and a hash of the member list. The approval expires after at most one day, is used once, and is void if a member joins or the tag moves in the meantime.
+The fleet manager contract (`contracts/fleet-manager`) owns the tag. It moves the tag only when a separate checker key has approved that exact move: the current hash, the candidate hash, the SHA-256 of the Drydock report and a hash of the member list. The approval expires after at most one day, is used once, and is void if a member joins or the tag moves in the meantime. After an upgrade the manager keeps a release record (from, to, report hash, ledger) in contract storage, so anyone can later check which report approved the code a fleet runs, after RPC has dropped the events.
+
+The web page (`web/`) reads a fleet from testnet in the browser: the tag, the Wasm it points at, each member's executable and balance, the release record and the manager's recent events. It hashes the report file it serves and compares it with the report hash stored on chain.
 
 ## Run it
 
@@ -47,6 +49,14 @@ cargo test                        # rehearsal engine, end to end, no network nee
 ```
 
 `demo-testnet.sh` deploys a fleet manager and three vaults, rehearses every candidate against them, shows the manager refusing an unapproved upgrade, then approves the passing candidate and upgrades all three vaults in one transaction. Reports, saved forks and the transaction hashes land in `.drydock/demo/`.
+
+The recorded run behind the web page is in `web/public/demo/`: one report and one saved fork per candidate, plus `demo.json` with the contract addresses and transactions. Any of them can be replayed without the network:
+
+```sh
+cargo run --release -p drydock -- check --offline web/public/demo/v2-fee-regression.fork.json \
+  --manager "$(jq -r .manager web/public/demo/demo.json)" --tag stable \
+  --candidate artifacts/demo-vault/v2-fee-regression.wasm --scenarios examples/demo-vault.toml
+```
 
 To check your own fleet:
 
@@ -77,10 +87,10 @@ Working now:
 - the fleet manager with checker approvals, rollback and TTL extension
 - `drydock approve`, which signs only passing reports
 - end-to-end tests over the six demo candidates on a lazily read fork, contract tests for the manager
+- a web page with the recorded rehearsals and a live read of any fleet
 
 Not yet:
 
-- a web view of reports and fleets
 - a GitHub Action that runs the check on pull requests
 
 ## Layout
@@ -90,7 +100,8 @@ contracts/fleet-manager   CAP-85 tag owner with checker-gated upgrades
 contracts/demo-vault      vault with six upgrade candidates behind cargo features
 crates/drydock            the CLI and rehearsal engine
 examples/demo-vault.toml  scenario file for the demo vault
-scripts/                  build and testnet demo
+scripts/                  build, testnet demo, copy the demo run into web/
+web/                      static page: recorded rehearsals, live fleet read
 ```
 
 ## License

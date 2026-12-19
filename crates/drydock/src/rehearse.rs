@@ -445,18 +445,20 @@ fn compare(
         );
     }
     if cur.writes != cand.writes && !allowed && cur.outcome.is_ok() && cand.outcome.is_ok() {
-        let fmt = |w: &BTreeMap<String, String>| {
-            w.iter()
-                .map(|(k, v)| format!("{k} = {v}"))
-                .collect::<Vec<_>>()
-                .join("; ")
-        };
-        add(
-            Severity::Block,
-            "stored state differs",
-            fmt(&cur.writes),
-            fmt(&cand.writes),
-        );
+        let keys: BTreeSet<&String> = cur.writes.keys().chain(cand.writes.keys()).collect();
+        for key in keys {
+            let (a, b) = (cur.writes.get(key), cand.writes.get(key));
+            if a != b {
+                let show =
+                    |v: Option<&String>| v.cloned().unwrap_or_else(|| "(not written)".into());
+                add(
+                    Severity::Block,
+                    &format!("stored {key} differs"),
+                    show(a),
+                    show(b),
+                );
+            }
+        }
     }
     f
 }

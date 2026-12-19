@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drydock · rehearse Soroban upgrades on live state</title>
+    <meta
+      name="description"
+      content="Drydock replays real calls on every contract a Soroban upgrade will reach, on live testnet state, and a fleet manager publishes only what a passing report approved."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111418'/><path d='M7 20h18l-3 5H10z M9 8h2v10H9z M15 11h2v7h-2z M21 6h2v12h-2z' fill='%23fff'/></svg>" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="mark" href="#">Drydock</a>
+        <nav>
+          <a href="#candidates">Candidates</a>
+          <a href="#fleet">Live fleet</a>
+          <a href="#gate">On-chain gate</a>
+          <a href="#run">Run it</a>
+          <a href="https://github.com/zzunkie/drydock">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <h1>Rehearse a Soroban upgrade on every contract it will reach, before it ships.</h1>
+        <p class="lede">
+          Since Protocol 28, contracts can share one executable through a CAP-85 tag, so a single
+          transaction moves a whole fleet to new code. Drydock forks each member's live state from
+          Stellar RPC, runs the same calls on the current code and on the candidate, and blocks the
+          upgrade when results, required signatures, events or stored state differ. A fleet manager
+          contract publishes only an upgrade that a passing report approved.
+        </p>
+        <p class="facts" id="facts"></p>
+      </section>
+
+      <section class="wrap" id="candidates">
+        <h2>Six candidates with one contract spec</h2>
+        <p class="section-lede">
+          Each candidate below is a v2 of the same demo vault. Built with soroban-sdk 30, all six have a
+          byte-identical contract spec, because the build drops storage types that no public function
+          uses. A spec diff therefore reports no change for any of them. Drydock ran each one against
+          the three vaults deployed on testnet; select a row to see what it found.
+        </p>
+        <div id="matrix" class="matrix-wrap"><p class="muted">Loading reports…</p></div>
+      </section>
+
+      <section class="wrap" id="fleet">
+        <h2>The fleet on testnet, read live</h2>
+        <p class="section-lede">
+          This reads Stellar testnet directly from your browser: the tag the manager owns, the Wasm it
+          points at, each member's executable and stored balance, and the release record the manager
+          wrote when it published the current code. The report hash in that record is checked against
+          the report file served with this page.
+        </p>
+        <form id="fleet-form" class="fleet-form">
+          <label>Fleet manager <input id="manager" spellcheck="false" autocomplete="off" /></label>
+          <label class="tag-field">Tag <input id="tag" spellcheck="false" autocomplete="off" /></label>
+          <button type="submit">Read</button>
+        </form>
+        <div id="fleet-out" aria-live="polite"></div>
+      </section>
+
+      <section class="wrap" id="gate">
+        <h2>The gate on chain</h2>
+        <p class="section-lede">
+          The manager moves the tag only with an approval from a separate checker key. The approval
+          names the current Wasm, the candidate, the SHA-256 of the Drydock report and a hash of the
+          member list. It expires within a day, is used once, and is void if a member joins or the tag
+          moves first. This is what happened in the recorded testnet run:
+        </p>
+        <div id="gate-out"></div>
+      </section>
+
+      <section class="wrap" id="run">
+        <h2>Run it</h2>
+        <p class="section-lede">
+          Needs Rust with the <code>wasm32v1-none</code> target, Stellar CLI 30.0.1 and <code>jq</code>.
+          The demo script uses fresh testnet keys funded by friendbot.
+        </p>
+<pre><code>git clone https://github.com/zzunkie/drydock && cd drydock
+./scripts/build-contracts.sh     # fleet manager and the six candidates
+cargo test                       # rehearsal engine end to end, no network
+./scripts/demo-testnet.sh        # deploy, rehearse, refuse, approve, upgrade
+
+# check your own fleet before an upgrade
+cargo run --release -p drydock -- check \
+  --manager C... --tag stable --candidate new.wasm --scenarios drydock.toml
+
+# replay a recorded rehearsal without the network
+cargo run --release -p drydock -- check --offline web/public/demo/v2-fee-regression.fork.json \
+  --manager "$(jq -r .manager web/public/demo/demo.json)" --tag stable \
+  --candidate artifacts/demo-vault/v2-fee-regression.wasm \
+  --scenarios examples/demo-vault.toml</code></pre>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <div class="foot">
+        <span>Drydock · Apache-2.0</span>
+        <a href="https://github.com/zzunkie/drydock">Source</a>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
