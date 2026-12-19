@@ -24,6 +24,7 @@ interface MemberReport {
   calls: CallResult[];
 }
 interface Report {
+  lifetime?: Finding[];
   ledger: number;
   state_source: string;
   current_wasm: string;
@@ -164,6 +165,9 @@ function renderMatrix(demo: Demo, reports: Map<string, Report>) {
         ${esc(r.state_source)} · calls: <span class="mono">${esc(r.calls.join(', '))}</span> ·
         <a href="demo/${c.id}.json" target="_blank">report JSON</a> ·
         <a href="demo/${c.id}.fork.json" target="_blank">saved fork</a></p>
+        ${(r.lifetime ?? [])
+          .map((f) => `<p class="note">${word(f.severity)} ${esc(f.call)}: ${esc(f.what)}</p>`)
+          .join('')}
         ${details}
       </td></tr>
     </tbody>`;
@@ -255,6 +259,9 @@ async function renderFleet(
     </dl>`;
   }
 
+  // Ledgers close about every five seconds.
+  const days = (until?: number) =>
+    until === undefined ? '–' : `${Math.max(0, Math.floor(((until - fleet.latestLedger) * 5) / 86400))} days`;
   const rows = fleet.members
     .map(
       (m) => `<tr>
@@ -262,6 +269,7 @@ async function renderFleet(
       <td>${esc(m.executable)}</td>
       <td class="num">${m.balance ?? '–'}</td>
       <td class="num">${m.withdrawn ?? '–'}</td>
+      <td class="num">${days(m.liveUntil)}</td>
     </tr>`,
     )
     .join('');
@@ -271,13 +279,15 @@ async function renderFleet(
       <dt>Tag</dt><dd><span class="mono">${esc(fleet.tag)}</span> owned by ${link(
         `contract/${fleet.manager}`,
         short(fleet.manager, 6),
-      )}, kept alive until ledger ${fleet.tagLiveUntil?.toLocaleString('en-US') ?? '?'}</dd>
+      )}; the tag entry archives in ${days(fleet.tagLiveUntil)} (ledger ${
+        fleet.tagLiveUntil?.toLocaleString('en-US') ?? '?'
+      })</dd>
       <dt>Runs</dt><dd>${named(fleet.wasm)}</dd>
     </dl>
     ${release}
     <table class="members">
-      <thead><tr><th>Member</th><th>Executable</th><th class="num">Balance</th><th class="num">Withdrawn</th></tr></thead>
-      <tbody>${rows || '<tr><td colspan="4" class="muted">No members on this tag.</td></tr>'}</tbody>
+      <thead><tr><th>Member</th><th>Executable</th><th class="num">Balance</th><th class="num">Withdrawn</th><th class="num">Instance archives in</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="5" class="muted">No members on this tag.</td></tr>'}</tbody>
     </table>
     <div id="events"><p class="muted">Reading manager events…</p></div>`;
 

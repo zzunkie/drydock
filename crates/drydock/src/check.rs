@@ -1,7 +1,7 @@
 //! A whole check: resolve the fleet, compare interfaces, rehearse every member, report.
 
 use crate::fleet::{self, Executable, Fleet};
-use crate::rehearse::{self, Candidate, Policy, Severity};
+use crate::rehearse::{self, Candidate, Finding, Policy, Severity};
 use crate::report::Report;
 use crate::scenarios::Scenarios;
 use crate::source::Fork;
@@ -19,6 +19,9 @@ pub struct CheckInput<'a> {
     pub scenarios: &'a Scenarios,
     pub allow_change: &'a [String],
 }
+
+/// Entries closer than this to being archived get a warning: about seven days of ledgers.
+const LIFETIME_WARN_LEDGERS: u32 = 120_960;
 
 pub fn code_of(fork: &Fork, hash: [u8; 32]) -> Result<Vec<u8>> {
     let (entry, _) = fork
@@ -44,6 +47,53 @@ pub fn current_hash(f: &Fleet) -> Result<[u8; 32]> {
         }
     }
     bail!("none of the members runs plain Wasm, and no tag was given")
+}
+
+/// Warnings for the entries every member depends on: the tag, the code it names and
+/// each member's instance. Archived entries have to be restored before members run.
+fn lifetime(fork: &Fork, fleet: &Fleet, current: [u8; 32]) -> Vec<Finding> {
+    let now = fork.ledger.sequence_number;
+    let mut out = Vec::new();
+    let mut check = |subject: String, what: &str, live_until: Option<u32>| {
+        let Some(until) = live_until else { return };
+        if until >= now.saturating_add(LIFETIME_WARN_LEDGERS) {
+            return;
+        }
+        let days = u64::from(until.saturating_sub(now)) * 5 / 86_400;
+        out.push(Finding {
+            severity: Severity::Warn,
+            call: subject,
+            what: format!("{what} is archived after ledger {until}, about {days} day(s) from now; extend it before then"),
+            before: until.to_string(),
+            after: "-".into(),
+            note: None,
+        });
+    };
+    if let Some(t) = &fleet.tag {
+        check(
+            format!("tag {:?}", t.tag),
+            "the executable tag entry",
+            t.live_until,
+        );
+    }
+    let code_ttl = fork
+        .get(&fleet::code_key(current))
+        .ok()
+        .flatten()
+        .and_then(|(_, l)| l);
+    check(
+        format!("Wasm {}", &hex::encode(current)[..8]),
+        "the current Wasm code",
+        code_ttl,
+    );
+    for m in &fleet.members {
+        check(
+            m.address.clone(),
+            "the member's instance",
+            m.instance_live_until,
+        );
+    }
+    out
 }
 
 pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<Report> {
@@ -90,6 +140,7 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
         candidate_wasm: hex::encode(input.candidate.hash),
         spec_identical: current_iface.raw == candidate_iface.raw,
         interface: spec::compare(&current_iface, &candidate_iface),
+        lifetime: lifetime(fork, &fleet, current),
         calls: calls.iter().map(|c| c.label()).collect(),
         members,
         fleet,

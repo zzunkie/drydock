@@ -65,6 +65,9 @@ enum Command {
         /// Where to save the forked state for offline replay.
         #[arg(long, default_value = ".drydock/fork.json")]
         save_fork: PathBuf,
+        /// Append a Markdown summary to this file (for example `$GITHUB_STEP_SUMMARY`).
+        #[arg(long)]
+        summary: Option<PathBuf>,
     },
     /// Show the fleet: tag, current code, members and what each one runs.
     Fleet {
@@ -184,6 +187,7 @@ fn run() -> Result<i32> {
             allow_change,
             report,
             save_fork,
+            summary,
         } => {
             let (fork, state_source) = open_fork(&target)?;
             let fork = Rc::new(fork);
@@ -209,6 +213,15 @@ fn run() -> Result<i32> {
             )?;
             std::fs::write(&report, r.to_json())
                 .with_context(|| format!("write {}", report.display()))?;
+            if let Some(path) = &summary {
+                use std::io::Write;
+                std::fs::OpenOptions::new()
+                    .create(true)
+                    .append(true)
+                    .open(path)
+                    .and_then(|mut f| f.write_all(report::render_markdown(&r).as_bytes()))
+                    .with_context(|| format!("write {}", path.display()))?;
+            }
             if fork.is_live() {
                 fork.save(&save_fork)?;
             }

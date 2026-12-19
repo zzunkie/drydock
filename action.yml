@@ -1,0 +1,116 @@
+name: Drydock upgrade rehearsal
+description: Rehearse a Soroban contract upgrade against the live state of every contract that will run it.
+branding:
+  icon: anchor
+  color: blue
+
+inputs:
+  candidate:
+    description: Path to the Wasm you plan to publish.
+    required: true
+  manager:
+    description: Contract that owns the CAP-85 executable tag. Members are read from it.
+    required: false
+    default: ""
+  tag:
+    description: Executable tag the fleet follows. Required with `manager`.
+    required: false
+    default: ""
+  members:
+    description: Contracts to rehearse, separated by spaces or new lines. Use instead of, or in addition to, `manager`.
+    required: false
+    default: ""
+  scenarios:
+    description: Scenario file with the calls to make and the results allowed to change.
+    required: false
+    default: ""
+  allow-change:
+    description: Functions whose result may change, separated by spaces (for example `version`).
+    required: false
+    default: ""
+  rpc:
+    description: Stellar RPC endpoint to fork state from.
+    required: false
+    default: https://soroban-testnet.stellar.org
+  fail-on:
+    description: "`block` fails the step only on blocked reports; `never` always passes and leaves the decision to `outputs.verdict`."
+    required: false
+    default: block
+
+outputs:
+  verdict:
+    description: "`pass`, `warn` or `block`."
+    value: ${{ steps.check.outputs.verdict }}
+  report:
+    description: Path of the JSON report. Its SHA-256 is what a checker approves on chain.
+    value: ${{ steps.check.outputs.report }}
+  report-sha256:
+    description: SHA-256 of the JSON report.
+    value: ${{ steps.check.outputs.report-sha256 }}
+
+runs:
+  using: composite
+  steps:
+    - name: Cache the drydock binary
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/drydock-bin
+        key: drydock-${{ runner.os }}-${{ hashFiles(format('{0}/Cargo.lock', github.action_path), format('{0}/crates/drydock/**', github.action_path)) }}
+
+    - name: Build drydock
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        BIN: ${{ runner.temp }}/drydock-bin
+      run: cargo install --locked --path "$ACTION_PATH/crates/drydock" --root "$BIN"
+
+    - name: Rehearse the upgrade
+      id: check
+      shell: bash
+      env:
+        DRYDOCK: ${{ runner.temp }}/drydock-bin/bin/drydock
+        OUT: ${{ runner.temp }}/drydock
+        IN_CANDIDATE: ${{ inputs.candidate }}
+        IN_MANAGER: ${{ inputs.manager }}
+        IN_TAG: ${{ inputs.tag }}
+        IN_MEMBERS: ${{ inputs.members }}
+        IN_SCENARIOS: ${{ inputs.scenarios }}
+        IN_ALLOW: ${{ inputs.allow-change }}
+        IN_RPC: ${{ inputs.rpc }}
+        IN_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        mkdir -p "$OUT"
+        args=(check --candidate "$IN_CANDIDATE" --rpc "$IN_RPC"
+          --report "$OUT/drydock-report.json" --save-fork "$OUT/drydock-fork.json"
+          --summary "$GITHUB_STEP_SUMMARY")
+        if [ -n "$IN_MANAGER" ]; then args+=(--manager "$IN_MANAGER" --tag "$IN_TAG"); fi
+        for m in $IN_MEMBERS; do args+=(--member "$m"); done
+        if [ -n "$IN_SCENARIOS" ]; then args+=(--scenarios "$IN_SCENARIOS"); fi
+        for f in $IN_ALLOW; do args+=(--allow-change "$f"); done
+        set +e
+        "$DRYDOCK" "${args[@]}"
+        code=$?
+        set -e
+        [ "$code" -le 1 ] || exit "$code"
+        verdict=$(jq -r 'if .verdict == "info" then "pass" else .verdict end' "$OUT/drydock-report.json")
+        {
+          echo "artifact=drydock-$GITHUB_JOB-$(basename "$IN_CANDIDATE" .wasm)"
+          echo "verdict=$verdict"
+          echo "report=$OUT/drydock-report.json"
+          echo "report-sha256=$(sha256sum "$OUT/drydock-report.json" | cut -d' ' -f1)"
+        } >> "$GITHUB_OUTPUT"
+        if [ "$verdict" = block ] && [ "$IN_FAIL_ON" = block ]; then
+          echo "::error title=Drydock::the candidate breaks or changes live members; see the job summary"
+          exit 1
+        fi
+
+    - name: Keep the report and the fork
+      if: always() && steps.check.outputs.report != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ steps.check.outputs.artifact }}
+        path: |
+          ${{ runner.temp }}/drydock/drydock-report.json
+          ${{ runner.temp }}/drydock/drydock-fork.json

@@ -17,6 +17,9 @@ pub struct Report {
     /// True when the contractspecv0 sections are byte-for-byte equal: a spec diff sees nothing.
     pub spec_identical: bool,
     pub interface: Vec<Finding>,
+    /// Entries the fleet depends on that are close to being archived.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub lifetime: Vec<Finding>,
     pub calls: Vec<String>,
     pub members: Vec<MemberReport>,
     pub verdict: Severity,
@@ -27,6 +30,7 @@ impl Report {
         self.verdict = self
             .interface
             .iter()
+            .chain(self.lifetime.iter())
             .map(|f| f.severity)
             .chain(self.members.iter().map(|m| m.verdict))
             .max()
@@ -89,6 +93,14 @@ pub fn render_text(r: &Report) -> String {
             format!("{} difference(s)", r.interface.len())
         }
     ));
+    for f in &r.lifetime {
+        line(format!(
+            "Lifetime: {} {}: {}",
+            verdict_word(f.severity),
+            f.call,
+            f.what
+        ));
+    }
     for f in &r.interface {
         line(format!(
             "  {:5} {} {}: {} -> {}",
@@ -137,4 +149,97 @@ pub fn render_text(r: &Report) -> String {
         r.members.len()
     ));
     out
+}
+
+fn cell(s: &str) -> String {
+    s.replace('|', "\\|").replace('\n', " ")
+}
+
+/// GitHub-flavoured Markdown, for a job summary or a pull request comment.
+pub fn render_markdown(r: &Report) -> String {
+    use std::fmt::Write;
+    let mut s = String::new();
+    let blocked = r
+        .members
+        .iter()
+        .filter(|m| m.verdict == Severity::Block)
+        .count();
+    let _ = writeln!(
+        s,
+        "### Drydock: {} ({} of {} members blocked)\n",
+        verdict_word(r.verdict),
+        blocked,
+        r.members.len()
+    );
+    let _ = writeln!(
+        s,
+        "Candidate `{}` rehearsed against `{}` on {} member(s). State {}.",
+        &r.candidate_wasm[..16],
+        &r.current_wasm[..16],
+        r.members.len(),
+        r.state_source
+    );
+    if let Some(t) = &r.fleet.tag {
+        let _ = writeln!(s, "Tag `{}` owned by `{}`.", t.tag, t.owner);
+    }
+    if r.spec_identical {
+        let _ = writeln!(
+            s,
+            "The two contract specs are identical, so a spec diff would report no change."
+        );
+    }
+    let _ = writeln!(s, "Calls: `{}`\n", r.calls.join("`, `"));
+    for f in r.lifetime.iter().chain(r.interface.iter()) {
+        let _ = writeln!(
+            s,
+            "- **{}** `{}`: {}",
+            verdict_word(f.severity),
+            f.call,
+            cell(&f.what)
+        );
+    }
+    let _ = writeln!(s, "\n| Member | Verdict | Findings |\n|---|---|---|");
+    for m in &r.members {
+        let shown: Vec<&Finding> = m
+            .findings
+            .iter()
+            .filter(|f| f.severity != Severity::Info)
+            .collect();
+        let _ = writeln!(
+            s,
+            "| `{}` | {} | {} |",
+            short(&m.address),
+            verdict_word(m.verdict),
+            if shown.is_empty() {
+                "every call matched".to_string()
+            } else {
+                shown.len().to_string()
+            }
+        );
+    }
+    for m in r.members.iter().filter(|m| m.verdict != Severity::Info) {
+        let _ = writeln!(
+            s,
+            "\n<details><summary><code>{}</code> {}</summary>\n\n| | Call | Finding | Current code | Candidate |\n|---|---|---|---|---|",
+            m.address,
+            verdict_word(m.verdict)
+        );
+        for f in m.findings.iter().filter(|f| f.severity != Severity::Info) {
+            let what = match &f.note {
+                Some(n) => format!("{}. {}", f.what, n),
+                None => f.what.clone(),
+            };
+            let _ = writeln!(
+                s,
+                "| {} | `{}` | {} | `{}` | `{}` |",
+                verdict_word(f.severity),
+                cell(&f.call),
+                cell(&what),
+                cell(&f.before),
+                cell(&f.after)
+            );
+        }
+        let _ = writeln!(s, "\n</details>");
+    }
+    s
 }

@@ -8,7 +8,7 @@ use drydock::rehearse::{Candidate, Severity};
 use drydock::report::Report;
 use drydock::scenarios::Scenarios;
 use drydock::source::Fork;
-use soroban_sdk::testutils::{Address as _, EnvTestConfig};
+use soroban_sdk::testutils::{Address as _, EnvTestConfig, Ledger};
 use soroban_sdk::xdr::ScVal;
 use soroban_sdk::{vec, Address, BytesN, Env, IntoVal, String as SString, Symbol, TryFromVal, Val};
 use std::rc::Rc;
@@ -32,11 +32,21 @@ struct DemoFleet {
     members: Vec<String>,
 }
 
-/// Three vaults holding 100, 250 and 1,000 that follow the tag "stable" on v1.
+/// Three vaults holding 100, 250 and 1,000 that follow the tag "stable" on v1, with
+/// entries kept alive for about 30 days, as a maintained fleet would be.
 fn demo_fleet() -> DemoFleet {
+    demo_fleet_with_ttl(Some(518_400))
+}
+
+/// `min_persistent_ttl: None` keeps the local default of a few thousand ledgers, like a
+/// fleet whose entries nobody extended.
+fn demo_fleet_with_ttl(min_persistent_ttl: Option<u32>) -> DemoFleet {
     let env = Env::new_with_config(EnvTestConfig {
         capture_snapshot_at_drop: false,
     });
+    if let Some(ttl) = min_persistent_ttl {
+        env.ledger().with_mut(|l| l.min_persistent_entry_ttl = ttl);
+    }
     env.mock_all_auths();
     let admin = Address::generate(&env);
     let checker = Address::generate(&env);
@@ -106,8 +116,13 @@ fn scenarios() -> Scenarios {
 
 fn rehearse(candidate: &str) -> (DemoFleet, Report) {
     let fleet = demo_fleet();
+    let report = rehearse_on(&fleet, candidate);
+    (fleet, report)
+}
+
+fn rehearse_on(fleet: &DemoFleet, candidate: &str) -> Report {
     let candidate = Candidate::new(artifact(&format!("demo-vault/{candidate}.wasm")));
-    let report = check::run(
+    check::run(
         &fleet.fork,
         &CheckInput {
             manager: Some(&fleet.manager),
@@ -119,8 +134,7 @@ fn rehearse(candidate: &str) -> (DemoFleet, Report) {
         },
         "local test".into(),
     )
-    .unwrap();
-    (fleet, report)
+    .unwrap()
 }
 
 fn verdicts(r: &Report) -> Vec<Severity> {
@@ -209,4 +223,21 @@ fn same_state_and_candidate_give_the_same_report_hash() {
     assert_eq!(a.hash(), b.hash());
     let (_, c) = rehearse("v2-compatible");
     assert_ne!(a.hash(), c.hash());
+}
+
+#[test]
+fn entries_close_to_archival_are_warned() {
+    let fleet = demo_fleet_with_ttl(None);
+    let r = rehearse_on(&fleet, "v2-compatible");
+    // The calls still match; the fleet itself needs attention.
+    assert_eq!(verdicts(&r), [Severity::Info; 3]);
+    assert_eq!(r.verdict, Severity::Warn);
+    for member in &fleet.members {
+        assert!(
+            r.lifetime.iter().any(|f| &f.call == member),
+            "no warning for {member}"
+        );
+    }
+    // The manager extends its tag on every change, so the tag itself is not flagged.
+    assert!(!r.lifetime.iter().any(|f| f.call.starts_with("tag ")));
 }

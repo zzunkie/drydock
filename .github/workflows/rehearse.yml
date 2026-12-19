@@ -1,0 +1,62 @@
+# Uses this repository's action the way a contract team would on its own pull requests:
+# build the candidate Wasm, rehearse it against the live testnet demo fleet, and read the
+# verdict. The fleet recorded in web/public/demo/demo.json runs v2-compatible.
+name: rehearse
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [action.yml, crates/**, contracts/**, .github/workflows/rehearse.yml]
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - candidate: v1
+            expect: pass
+          - candidate: v2-fee-regression
+            expect: block
+          - candidate: v2-auth-regression
+            expect: block
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust and Stellar CLI
+        run: |
+          rustup target add wasm32v1-none
+          curl -fsSL "https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /usr/local/bin stellar
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: contracts -> target
+
+      - name: Build the candidates
+        run: ./scripts/build-contracts.sh
+
+      - name: Read the demo fleet
+        id: fleet
+        run: echo "manager=$(jq -r .manager web/public/demo/demo.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Rehearse ${{ matrix.candidate }}
+        id: drydock
+        uses: ./
+        with:
+          candidate: artifacts/demo-vault/${{ matrix.candidate }}.wasm
+          manager: ${{ steps.fleet.outputs.manager }}
+          tag: stable
+          scenarios: examples/demo-vault.toml
+          fail-on: never
+
+      - name: Verdict is ${{ matrix.expect }}
+        env:
+          GOT: ${{ steps.drydock.outputs.verdict }}
+          WANT: ${{ matrix.expect }}
+        run: |
+          echo "drydock: $GOT, expected: $WANT, report sha256 ${{ steps.drydock.outputs.report-sha256 }}"
+          [ "$GOT" = "$WANT" ]

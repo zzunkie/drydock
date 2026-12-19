@@ -10,6 +10,8 @@ export interface LiveMember {
   executable: string;
   /** Ledger the member's instance was last written, which for these vaults is when it was spawned. */
   since?: number;
+  /** Last ledger before the instance entry is archived. */
+  liveUntil?: number;
   balance?: string;
   withdrawn?: string;
 }
@@ -55,6 +57,7 @@ async function data(contract: string, k: xdr.ScVal) {
 async function member(address: string): Promise<LiveMember> {
   let executable = 'unknown';
   let since: number | undefined;
+  let liveUntil: number | undefined;
   try {
     const res = await server.getLedgerEntries(new Contract(address).getFootprint());
     const entry = res.entries[0];
@@ -62,6 +65,7 @@ async function member(address: string): Promise<LiveMember> {
       throw new Error('no instance');
     }
     since = entry.lastModifiedLedgerSeq;
+    liveUntil = entry.liveUntilLedgerSeq;
     const ex = entry.val.value.val.value.executable;
     if (ex.type === 'contractExecutableExternalRef') {
       const owner = Address.fromScAddress(ex.externalRef.executableOwner).toString();
@@ -80,6 +84,7 @@ async function member(address: string): Promise<LiveMember> {
     address,
     executable,
     since,
+    liveUntil,
     balance: p?.balance?.toString(),
     withdrawn: p?.withdrawn?.toString(),
   };
