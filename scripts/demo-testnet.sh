@@ -84,7 +84,7 @@ for candidate in v2-compatible v2-enum-reorder v2-key-rename v2-required-field v
   set +e
   "$DRYDOCK" check --manager "$MANAGER" --tag stable \
     --candidate "artifacts/demo-vault/$candidate.wasm" \
-    --scenarios examples/demo-vault.toml \
+    --scenarios examples/demo-vault.toml --verify \
     --report "$OUT/$candidate.json" --save-fork "$OUT/$candidate.fork.json" > "$OUT/$candidate.txt"
   code=$?
   set -e

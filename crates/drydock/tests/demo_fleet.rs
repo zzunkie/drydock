@@ -125,6 +125,7 @@ fn rehearse_on(fleet: &DemoFleet, candidate: &str) -> Report {
     check::run(
         &fleet.fork,
         &CheckInput {
+            verify: false,
             manager: Some(&fleet.manager),
             tag: Some("stable"),
             members: &[],

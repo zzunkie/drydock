@@ -1,0 +1,59 @@
+# Working in this repository
+
+Drydock rehearses a Soroban contract upgrade against the live state of every contract that will run it. This file is the short version of the README for people and coding agents who want to build, test or verify it.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `crates/drydock` | The CLI and the rehearsal engine (Rust, soroban-sdk 30 testutils host) |
+| `contracts/fleet-manager` | Owns a CAP-85 executable tag; moves it only with a checker approval bound to a report hash |
+| `contracts/demo-vault` | A vault with six upgrade candidates behind cargo features (`v2-*`) |
+| `examples/demo-vault.toml` | Scenario file: calls to make and results allowed to change |
+| `scripts/` | `build-contracts.sh`, `demo-testnet.sh`, `publish-demo.sh` |
+| `web/` | Static page (Vite, TypeScript, `@stellar/stellar-sdk` 17.5) |
+| `web/public/demo/` | The recorded testnet run: `demo.json`, one report and one saved fork per candidate |
+| `action.yml` | GitHub Action that runs `drydock check` on pull requests |
+
+## Requirements
+
+Rust 1.91 or newer with the `wasm32v1-none` target, Stellar CLI 30.0.1, `jq`. Node 22.12 or newer only for `web/`. No secrets or environment variables are needed; `DRYDOCK_RPC` optionally overrides the RPC endpoint.
+
+## Build and test
+
+```sh
+rustup target add wasm32v1-none
+./scripts/build-contracts.sh        # fleet manager and all seven vault builds into artifacts/
+cargo test                          # engine and end-to-end rehearsals on a local fleet, no network
+(cd contracts && cargo test)        # fleet manager rules
+(cd web && npm ci && npm run build) # the web page
+```
+
+The end-to-end tests in `crates/drydock/tests/demo_fleet.rs` read `artifacts/`, so build the contracts first.
+
+## Run the whole flow on testnet
+
+```sh
+./scripts/demo-testnet.sh
+```
+
+One command: builds everything, creates two testnet identities in `.demo-keys/` funded by friendbot, deploys a fleet manager and three vaults, rehearses the six candidates, shows the manager refusing an unapproved upgrade, approves the passing candidate with `drydock approve`, upgrades all three vaults in one transaction and prints their state. Output goes to `.drydock/demo/`. It takes a few minutes, mostly building.
+
+## Verify the recorded run without building anything
+
+- Contract addresses and transaction hashes: `web/public/demo/demo.json`. Open them on https://stellar.expert/explorer/testnet.
+- The web page https://drydock-nu.vercel.app reads the fleet from testnet in the browser and compares the report hash stored on chain by the manager with the SHA-256 of `web/public/demo/v2-compatible.json`.
+- Any recorded rehearsal replays offline from its saved fork:
+
+```sh
+cargo run --release -p drydock -- check --offline web/public/demo/v2-fee-regression.fork.json \
+  --manager "$(jq -r .manager web/public/demo/demo.json)" --tag stable \
+  --candidate artifacts/demo-vault/v2-fee-regression.wasm --scenarios examples/demo-vault.toml
+```
+
+## Conventions
+
+- Exit codes of `drydock check`: 0 pass (or warnings only), 1 blocked, 2 the check could not run.
+- The JSON report is what a checker approves on chain, so its bytes matter: `drydock approve` hashes the file as written.
+- Keys never go through drydock. Signing happens in Stellar CLI's keystore; `.demo-keys/` holds throwaway testnet keys and is git-ignored.
+- `cargo fmt` before committing; CI runs the contract build, both test suites, the web build and the GitHub Action against the testnet demo fleet.

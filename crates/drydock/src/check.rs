@@ -12,6 +12,8 @@ use std::rc::Rc;
 use stellar_xdr::LedgerEntryData;
 
 pub struct CheckInput<'a> {
+    /// Compare each call on the current code with the network's simulateTransaction.
+    pub verify: bool,
     pub manager: Option<&'a str>,
     pub tag: Option<&'a str>,
     pub members: &'a [String],
@@ -116,6 +118,7 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
     allow.extend(input.allow_change.iter().cloned());
     let policy = Policy {
         allow_changed: allow,
+        verify: input.verify,
     };
 
     let mut members = Vec::new();

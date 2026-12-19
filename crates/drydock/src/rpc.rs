@@ -1,11 +1,14 @@
-//! Minimal Stellar RPC client: the three calls Drydock needs.
+//! Minimal Stellar RPC client: the few calls Drydock needs.
 
 use anyhow::{anyhow, bail, Context, Result};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::time::Duration;
 use stellar_xdr::{
-    LedgerEntry, LedgerEntryData, LedgerEntryExt, LedgerKey, Limits, ReadXdr, WriteXdr,
+    HostFunction, InvokeContractArgs, InvokeHostFunctionOp, LedgerEntry, LedgerEntryData,
+    LedgerEntryExt, LedgerKey, Limits, Memo, MuxedAccount, Operation, OperationBody, Preconditions,
+    ReadXdr, ScAddress, ScSymbol, ScVal, SequenceNumber, Transaction, TransactionEnvelope,
+    TransactionExt, TransactionV1Envelope, Uint256, VecM, WriteXdr,
 };
 
 /// getLedgerEntries accepts at most this many keys per request.
@@ -55,6 +58,29 @@ struct RawEntry {
     last_modified_ledger_seq: u32,
     #[serde(default)]
     live_until_ledger_seq: Option<u32>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawSimulation {
+    #[serde(default)]
+    error: Option<String>,
+    #[serde(default)]
+    results: Option<Vec<RawSimResult>>,
+    latest_ledger: u32,
+}
+
+#[derive(Deserialize)]
+struct RawSimResult {
+    xdr: String,
+}
+
+/// What the network's own simulation of one contract call returned.
+#[derive(Debug, Clone)]
+pub struct Simulated {
+    /// The return value, or the first line of the error.
+    pub outcome: std::result::Result<ScVal, String>,
+    pub ledger: u32,
 }
 
 impl Rpc {
@@ -133,5 +159,58 @@ impl Rpc {
             }
         }
         Ok((out, latest))
+    }
+
+    /// Simulate `contract.function(args)` on the network with `simulateTransaction`, with
+    /// authorization recorded rather than enforced (the same mode the rehearsal uses).
+    /// Nothing is signed or submitted; the source account is a placeholder.
+    pub fn simulate(
+        &self,
+        contract: &ScAddress,
+        function: &str,
+        args: &[ScVal],
+    ) -> Result<Simulated> {
+        let op = Operation {
+            source_account: None,
+            body: OperationBody::InvokeHostFunction(InvokeHostFunctionOp {
+                host_function: HostFunction::InvokeContract(InvokeContractArgs {
+                    contract_address: contract.clone(),
+                    function_name: ScSymbol(function.try_into()?),
+                    args: args.to_vec().try_into()?,
+                }),
+                auth: VecM::default(),
+            }),
+        };
+        let tx = Transaction {
+            source_account: MuxedAccount::Ed25519(Uint256([0; 32])),
+            fee: 100,
+            seq_num: SequenceNumber(1),
+            cond: Preconditions::None,
+            memo: Memo::None,
+            operations: vec![op].try_into()?,
+            ext: TransactionExt::V0,
+        };
+        let envelope = TransactionEnvelope::Tx(TransactionV1Envelope {
+            tx,
+            signatures: VecM::default(),
+        });
+        let raw: RawSimulation = self.call(
+            "simulateTransaction",
+            json!({
+                "transaction": envelope.to_xdr_base64(Limits::none())?,
+                "authMode": "record_allow_nonroot",
+            }),
+        )?;
+        let outcome = match (raw.error, raw.results) {
+            (Some(err), _) => Err(err.lines().next().unwrap_or("").trim().to_string()),
+            (None, Some(results)) if !results.is_empty() => {
+                Ok(ScVal::from_xdr_base64(&results[0].xdr, Limits::none())?)
+            }
+            _ => bail!("simulateTransaction returned neither a result nor an error"),
+        };
+        Ok(Simulated {
+            outcome,
+            ledger: raw.latest_ledger,
+        })
     }
 }

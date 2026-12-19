@@ -102,12 +102,24 @@ pub struct MemberReport {
     pub executable: Executable,
     pub verdict: Severity,
     pub findings: std::vec::Vec<Finding>,
+    /// Calls on the current code checked against the network's own simulation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub verified: Option<Verified>,
     pub calls: std::vec::Vec<CallResult>,
+}
+
+#[derive(Debug, Clone, Copy, Default, Serialize, PartialEq, Eq)]
+pub struct Verified {
+    pub calls: usize,
+    pub matched: usize,
 }
 
 pub struct Policy {
     /// Functions whose result is expected to change (for example `version`).
     pub allow_changed: BTreeSet<String>,
+    /// Also run each call on the current code through the network's simulateTransaction
+    /// and compare it with the fork.
+    pub verify: bool,
 }
 
 fn ledger_info(fork: &Fork) -> LedgerInfo {
@@ -500,14 +512,59 @@ pub fn rehearse_member(
                     after: "-".into(),
                     note: None,
                 }],
+                verified: None,
                 calls: vec![],
             })
         }
     }
     // Archived entry -> first call that read it. Reported once per entry.
     let mut archived: BTreeMap<String, String> = BTreeMap::new();
+    let mut verified: Option<Verified> = None;
     for call in calls {
         let current = observe(fork, fleet, member, call, None)?;
+        if policy.verify {
+            if let Some(sim) = fork.simulate(&member.sc_address, &call.function, &call.args) {
+                let v = verified.get_or_insert_with(Verified::default);
+                v.calls += 1;
+                match sim {
+                    Ok(sim) => {
+                        let network = sim.outcome.as_ref().map(show).map_err(|e| e.clone());
+                        let agree = match (&current.outcome, &network) {
+                            (Ok(a), Ok(b)) => a == b,
+                            (Err(_), Err(_)) => true,
+                            _ => false,
+                        };
+                        if agree {
+                            v.matched += 1;
+                        } else {
+                            let text = |o: &std::result::Result<String, String>| match o {
+                                Ok(v) => v.clone(),
+                                Err(e) => format!("fails: {e}"),
+                            };
+                            findings.push(Finding {
+                                severity: Severity::Warn,
+                                call: call.label(),
+                                what: format!(
+                                    "the fork and the network's own simulation (ledger {}) disagree on the current code",
+                                    sim.ledger
+                                ),
+                                before: text(&current.outcome),
+                                after: text(&network),
+                                note: None,
+                            });
+                        }
+                    }
+                    Err(e) => findings.push(Finding {
+                        severity: Severity::Warn,
+                        call: call.label(),
+                        what: "could not simulate the call on the network".into(),
+                        before: format!("{e:#}"),
+                        after: "-".into(),
+                        note: None,
+                    }),
+                }
+            }
+        }
         let cand = observe(fork, fleet, member, call, Some(candidate))?;
         findings.extend(compare(call, &current, &cand, policy));
         for k in &current.archived_reads {
@@ -539,6 +596,7 @@ pub fn rehearse_member(
         executable: member.executable.clone(),
         verdict,
         findings,
+        verified,
         calls: results,
     })
 }

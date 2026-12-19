@@ -38,7 +38,7 @@ The web page (`web/`) reads a fleet from testnet in the browser: the tag, the Wa
 
 ## Run it
 
-Requirements: Rust 1.85+ with the `wasm32v1-none` target, [Stellar CLI 30.0.1](https://github.com/stellar/stellar-cli/releases/tag/v30.0.1), `jq`.
+Requirements: Rust 1.91+ with the `wasm32v1-none` target, [Stellar CLI 30.0.1](https://github.com/stellar/stellar-cli/releases/tag/v30.0.1), `jq`.
 
 ```sh
 rustup target add wasm32v1-none

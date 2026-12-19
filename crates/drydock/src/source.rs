@@ -4,11 +4,11 @@
 //! a key is asked for and caches the answer, so every rehearsal of the same fork sees
 //! the same state, and the cache can be written out and replayed offline later.
 
-use crate::rpc::{FetchedEntry, Rpc};
+use crate::rpc::{FetchedEntry, Rpc, Simulated};
 use anyhow::{Context, Result};
 use soroban_ledger_snapshot::LedgerSnapshot;
 use soroban_sdk::testutils::{HostError, SnapshotSource};
-use soroban_sdk::xdr::{LedgerEntry, LedgerKey, ScErrorCode, ScErrorType};
+use soroban_sdk::xdr::{LedgerEntry, LedgerKey, ScAddress, ScErrorCode, ScErrorType, ScVal};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -19,11 +19,30 @@ type Cached = Option<(LedgerEntry, Option<u32>)>;
 /// Where a fork reads entries it has not seen yet.
 pub trait Upstream {
     fn fetch(&self, keys: &[LedgerKey]) -> Result<Vec<FetchedEntry>>;
+
+    /// Run one call through the network's own simulation, when the upstream is a network.
+    fn simulate(
+        &self,
+        _contract: &ScAddress,
+        _function: &str,
+        _args: &[ScVal],
+    ) -> Option<Result<Simulated>> {
+        None
+    }
 }
 
 impl Upstream for Rpc {
     fn fetch(&self, keys: &[LedgerKey]) -> Result<Vec<FetchedEntry>> {
         Ok(self.ledger_entries(keys)?.0)
+    }
+
+    fn simulate(
+        &self,
+        contract: &ScAddress,
+        function: &str,
+        args: &[ScVal],
+    ) -> Option<Result<Simulated>> {
+        Some(Rpc::simulate(self, contract, function, args))
     }
 }
 
@@ -161,6 +180,16 @@ impl Fork {
                 network_passphrase,
             },
         }
+    }
+
+    /// The network's own simulation of a call, if this fork reads from a network.
+    pub fn simulate(
+        &self,
+        contract: &ScAddress,
+        function: &str,
+        args: &[ScVal],
+    ) -> Option<Result<Simulated>> {
+        self.upstream.as_ref()?.simulate(contract, function, args)
     }
 
     /// Whether the fork reads from an upstream (and so is worth saving for replay).

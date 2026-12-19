@@ -68,6 +68,10 @@ enum Command {
         /// Append a Markdown summary to this file (for example `$GITHUB_STEP_SUMMARY`).
         #[arg(long)]
         summary: Option<PathBuf>,
+        /// Also run every call on the current code through the RPC's simulateTransaction
+        /// and check that the fork gives the same result. Needs a live fork.
+        #[arg(long, conflicts_with = "offline")]
+        verify: bool,
     },
     /// Show the fleet: tag, current code, members and what each one runs.
     Fleet {
@@ -188,6 +192,7 @@ fn run() -> Result<i32> {
             report,
             save_fork,
             summary,
+            verify,
         } => {
             let (fork, state_source) = open_fork(&target)?;
             let fork = Rc::new(fork);
@@ -202,6 +207,7 @@ fn run() -> Result<i32> {
             let r = check::run(
                 &fork,
                 &CheckInput {
+                    verify,
                     manager: target.manager.as_deref(),
                     tag: target.tag.as_deref(),
                     members: &target.members,

@@ -20,6 +20,7 @@ interface CallResult {
 interface MemberReport {
   address: string;
   verdict: Severity;
+  verified?: { calls: number; matched: number };
   findings: Finding[];
   calls: CallResult[];
 }
@@ -161,6 +162,13 @@ function renderMatrix(demo: Demo, reports: Map<string, Report>) {
         ${verdict}
       </tr>
       <tr class="detail" id="d-${i}" hidden><td colspan="${order.length + 3}">
+        ${(() => {
+          const v = r.members.flatMap((m) => (m.verified ? [m.verified] : []));
+          if (!v.length) return '';
+          const calls = v.reduce((a, x) => a + x.calls, 0);
+          const matched = v.reduce((a, x) => a + x.matched, 0);
+          return `<p class="meta">Fidelity: ${matched} of ${calls} calls on the current code gave the same result in the fork and in the network's own <span class="mono">simulateTransaction</span>.</p>`;
+        })()}
         <p class="meta">Candidate Wasm <span class="mono">${esc(short(r.candidate_wasm, 8))}</span> ·
         ${esc(r.state_source)} · calls: <span class="mono">${esc(r.calls.join(', '))}</span> ·
         <a href="demo/${c.id}.json" target="_blank">report JSON</a> ·

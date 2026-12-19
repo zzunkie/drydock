@@ -112,6 +112,11 @@ pub fn render_text(r: &Report) -> String {
         ));
     }
     line(format!("Calls: {}", r.calls.join(", ")));
+    if let Some((calls, matched)) = fidelity(r) {
+        line(format!(
+            "Fidelity: {matched} of {calls} calls on the current code match the network's own simulateTransaction"
+        ));
+    }
     line(String::new());
     for m in &r.members {
         line(format!(
@@ -151,6 +156,18 @@ pub fn render_text(r: &Report) -> String {
     out
 }
 
+/// (calls, matched) over all members, when the check was run with verification.
+pub fn fidelity(r: &Report) -> Option<(usize, usize)> {
+    let v: Vec<_> = r.members.iter().filter_map(|m| m.verified).collect();
+    if v.is_empty() {
+        return None;
+    }
+    Some((
+        v.iter().map(|x| x.calls).sum(),
+        v.iter().map(|x| x.matched).sum(),
+    ))
+}
+
 fn cell(s: &str) -> String {
     s.replace('|', "\\|").replace('\n', " ")
 }
@@ -188,7 +205,14 @@ pub fn render_markdown(r: &Report) -> String {
             "The two contract specs are identical, so a spec diff would report no change."
         );
     }
-    let _ = writeln!(s, "Calls: `{}`\n", r.calls.join("`, `"));
+    let _ = writeln!(s, "Calls: `{}`", r.calls.join("`, `"));
+    if let Some((calls, matched)) = fidelity(r) {
+        let _ = writeln!(
+            s,
+            "Fidelity: {matched} of {calls} calls on the current code match the network's own `simulateTransaction`."
+        );
+    }
+    let _ = writeln!(s);
     for f in r.lifetime.iter().chain(r.interface.iter()) {
         let _ = writeln!(
             s,

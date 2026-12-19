@@ -32,6 +32,10 @@ inputs:
     description: Stellar RPC endpoint to fork state from.
     required: false
     default: https://soroban-testnet.stellar.org
+  verify:
+    description: "`true` also runs every call on the current code through the RPC's simulateTransaction and checks the fork agrees."
+    required: false
+    default: "true"
   fail-on:
     description: "`block` fails the step only on blocked reports; `never` always passes and leaves the decision to `outputs.verdict`."
     required: false
@@ -89,6 +93,7 @@ runs:
         IN_ALLOW: ${{ inputs.allow-change }}
         IN_RPC: ${{ inputs.rpc }}
         IN_FAIL_ON: ${{ inputs.fail-on }}
+        IN_VERIFY: ${{ inputs.verify }}
       run: |
         mkdir -p "$OUT"
         args=(check --candidate "$IN_CANDIDATE" --rpc "$IN_RPC"
@@ -98,6 +103,7 @@ runs:
         for m in $IN_MEMBERS; do args+=(--member "$m"); done
         if [ -n "$IN_SCENARIOS" ]; then args+=(--scenarios "$IN_SCENARIOS"); fi
         for f in $IN_ALLOW; do args+=(--allow-change "$f"); done
+        if [ "$IN_VERIFY" = true ]; then args+=(--verify); fi
         set +e
         "$DRYDOCK" "${args[@]}"
         code=$?
