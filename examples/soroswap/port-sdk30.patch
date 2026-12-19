@@ -55,7 +55,7 @@ index f418bb2..16e82cf 100644
  
  pub fn get_balance(e: &Env, contract_id: Address) -> i128 {
 diff --git a/contracts/pair/src/lib.rs b/contracts/pair/src/lib.rs
-index 944ad65..a338c72 100644
+index 944ad65..2b41701 100644
 --- a/contracts/pair/src/lib.rs
 +++ b/contracts/pair/src/lib.rs
 @@ -17,8 +17,8 @@ mod strings;
@@ -69,6 +69,15 @@ index 944ad65..a338c72 100644
  }
  
  use storage::*;
+@@ -420,7 +420,7 @@ impl SoroswapPairTrait for SoroswapPair {
+ }
+ 
+ fn transfer(e: &Env, contract_id: Address, to: &Address, amount: i128) {
+-    any_token::TokenClient::new(e, &contract_id).transfer(&e.current_contract_address(), &to, &amount);
++    any_token::TokenClient::new(e, &contract_id).transfer(&e.current_contract_address(), to, &amount);
+ }
+ 
+ fn transfer_token_0_from_pair(e: &Env, to: &Address, amount: i128) {
 diff --git a/contracts/pair/src/soroswap_pair_token/contract.rs b/contracts/pair/src/soroswap_pair_token/contract.rs
 index 1e155dc..1d2fa94 100644
 --- a/contracts/pair/src/soroswap_pair_token/contract.rs
