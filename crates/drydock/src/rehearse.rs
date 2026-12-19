@@ -214,6 +214,15 @@ fn strkey(env: &Env, a: &Address) -> String {
     }
 }
 
+/// The hash of the Wasm a member runs now, when it runs Wasm.
+fn member_code_hash(fleet: &Fleet, member: &Member) -> Option<[u8; 32]> {
+    match (&member.executable, &fleet.tag) {
+        (Executable::FollowsTag, Some(t)) => Some(t.hash_bytes),
+        (Executable::Wasm { hash }, _) => hex::decode(hash).ok()?.try_into().ok(),
+        _ => None,
+    }
+}
+
 fn observe(
     fork: &Rc<Fork>,
     fleet: &Fleet,
@@ -236,9 +245,17 @@ fn observe(
     env.set_config(EnvTestConfig {
         capture_snapshot_at_drop: false,
     });
-    if let Some(c) = candidate {
+    // Both runs install their code the same way, so the metered cost compares the two
+    // Wasm files and not how each code entry got into the ledger.
+    let code = match candidate {
+        Some(c) => Some(c.wasm.clone()),
+        None => member_code_hash(fleet, member)
+            .map(|h| crate::check::code_of(fork, h))
+            .transpose()?,
+    };
+    if let Some(code) = code {
         env.deployer()
-            .upload_contract_wasm(Bytes::from_slice(&env, &c.wasm));
+            .upload_contract_wasm(Bytes::from_slice(&env, &code));
     }
     env.mock_all_auths_allowing_non_root_auth();
 

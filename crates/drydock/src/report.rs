@@ -208,6 +208,12 @@ pub fn cost_change(r: &Report) -> Option<CostChange> {
 }
 
 fn cost_text(c: &CostChange) -> String {
+    if c.min_pct == 0.0 && c.max_pct == 0.0 && c.min_fee == 0 && c.max_fee == 0 {
+        return format!(
+            "Cost: over {} calls that succeed on both, the candidate needs the same CPU instructions and estimated fees",
+            c.calls
+        );
+    }
     let pct = |p: f64| format!("{p:+.1}%");
     let fee = |f: i64| format!("{f:+}");
     let range = |a: String, b: String| if a == b { a } else { format!("{a} to {b}") };
