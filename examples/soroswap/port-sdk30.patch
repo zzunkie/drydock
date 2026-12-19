@@ -36,6 +36,19 @@ index 8d0dd4d..74095eb 100644
  soroswap-factory-interface={path="../factory-interface"}
  
  [profile.release]
+diff --git a/contracts/pair/src/balances.rs b/contracts/pair/src/balances.rs
+index f418bb2..16e82cf 100644
+--- a/contracts/pair/src/balances.rs
++++ b/contracts/pair/src/balances.rs
+@@ -1,7 +1,7 @@
+ use soroban_sdk::{Address, Env}; 
+ use crate::{soroswap_pair_token::{SoroswapPairToken}, any_token};
+ use crate::storage::*;
+-use soroban_sdk::token::Interface;
++use soroban_sdk::token::TokenInterface;
+ 
+ 
+ pub fn get_balance(e: &Env, contract_id: Address) -> i128 {
 diff --git a/contracts/pair/src/lib.rs b/contracts/pair/src/lib.rs
 index 944ad65..a338c72 100644
 --- a/contracts/pair/src/lib.rs
@@ -52,19 +65,23 @@ index 944ad65..a338c72 100644
  
  use storage::*;
 diff --git a/contracts/pair/src/soroswap_pair_token/contract.rs b/contracts/pair/src/soroswap_pair_token/contract.rs
-index 1e155dc..f0de054 100644
+index 1e155dc..1d2fa94 100644
 --- a/contracts/pair/src/soroswap_pair_token/contract.rs
 +++ b/contracts/pair/src/soroswap_pair_token/contract.rs
-@@ -10,7 +10,14 @@ use crate::soroswap_pair_token::storage_types::{AllowanceDataKey, AllowanceValue
+@@ -8,9 +8,16 @@ use crate::soroswap_pair_token::total_supply::{read_total_supply, increase_total
+ #[cfg(test)]
+ use crate::soroswap_pair_token::storage_types::{AllowanceDataKey, AllowanceValue, DataKey};
  use crate::soroswap_pair_token::storage_types::{INSTANCE_BUMP_AMOUNT, INSTANCE_LIFETIME_THRESHOLD};
- use soroban_sdk::token::{self, Interface as _};
- use soroban_sdk::{contract, contractimpl, Address, Env, String};
+-use soroban_sdk::token::{self, Interface as _};
+-use soroban_sdk::{contract, contractimpl, Address, Env, String};
 -use soroban_token_sdk::TokenUtils;
-+use soroban_sdk::{symbol_short, IntoVal, Val};
++use soroban_sdk::token::{self, TokenInterface as _};
++use soroban_sdk::{contract, contractimpl, Address, Env, MuxedAddress, String};
++use soroban_sdk::{symbol_short, IntoVal, Topics, Val};
 +
 +// soroban-token-sdk 30 dropped `TokenUtils::events()`. These publish the same topics and
 +// data the v20 helpers did, so indexers see identical events.
-+fn publish<T: IntoVal<Env, Val>>(e: &Env, topics: T, data: impl IntoVal<Env, Val>) {
++fn publish<T: Topics, D: IntoVal<Env, Val>>(e: &Env, topics: T, data: D) {
 +    #[allow(deprecated)]
 +    e.events().publish(topics, data);
 +}
@@ -89,6 +106,15 @@ index 1e155dc..f0de054 100644
  }
  
  
+@@ -64,7 +71,7 @@ impl SoroswapPairToken {
+ }
+ 
+ #[contractimpl]
+-impl token::Interface for SoroswapPairToken { 
++impl token::TokenInterface for SoroswapPairToken { 
+     fn allowance(e: Env, from: Address, spender: Address) -> i128 {
+         e.storage()
+             .instance()
 @@ -82,9 +89,7 @@ impl token::Interface for SoroswapPairToken {
              .extend_ttl(INSTANCE_LIFETIME_THRESHOLD, INSTANCE_BUMP_AMOUNT);
  
@@ -100,7 +126,19 @@ index 1e155dc..f0de054 100644
      }
  
      fn balance(e: Env, id: Address) -> i128 {
-@@ -105,7 +110,7 @@ impl token::Interface for SoroswapPairToken {
+@@ -94,7 +99,10 @@ impl token::Interface for SoroswapPairToken {
+         read_balance(&e, id)
+     }
+ 
+-    fn transfer(e: Env, from: Address, to: Address, amount: i128) {
++    // soroban-sdk 30's TokenInterface takes the receiver as a MuxedAddress (CAP-67); the pair
++    // keeps its v20 behaviour and events by using the underlying address.
++    fn transfer(e: Env, from: Address, to: MuxedAddress, amount: i128) {
++        let to = to.address();
+         from.require_auth();
+ 
+         check_nonnegative_amount(amount);
+@@ -105,7 +113,7 @@ impl token::Interface for SoroswapPairToken {
  
          spend_balance(&e, from.clone(), amount);
          receive_balance(&e, to.clone(), amount);
@@ -109,7 +147,7 @@ index 1e155dc..f0de054 100644
      }
  
      fn transfer_from(e: Env, spender: Address, from: Address, to: Address, amount: i128) {
-@@ -120,7 +125,7 @@ impl token::Interface for SoroswapPairToken {
+@@ -120,7 +128,7 @@ impl token::Interface for SoroswapPairToken {
          spend_allowance(&e, from.clone(), spender, amount);
          spend_balance(&e, from.clone(), amount);
          receive_balance(&e, to.clone(), amount);
@@ -118,7 +156,7 @@ index 1e155dc..f0de054 100644
      }
  
      fn burn(e: Env, from: Address, amount: i128) {
-@@ -141,7 +146,7 @@ impl token::Interface for SoroswapPairToken {
+@@ -141,7 +149,7 @@ impl token::Interface for SoroswapPairToken {
          spend_balance(&e, from.clone(), amount);
          decrease_total_supply(&e, amount);
  

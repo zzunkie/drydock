@@ -31,12 +31,15 @@ To see whether the fork holds up on contracts we did not write, Drydock rehearse
 
 `drydock check` reads the fleet, forks its state and runs the same calls twice on every member: once on the code the member runs now and once on the candidate.
 
-- **Members.** With `--manager` and `--tag`, the members are the contracts the fleet manager has spawned on that tag. With `--member`, any contract: one that follows a tag (`ExternalRef`) or one that runs its own Wasm.
-- **Fork.** State is read lazily from Stellar RPC: the first time the Soroban host asks for a ledger entry, Drydock fetches it with `getLedgerEntries` and caches it. Both runs see identical state. The cache is saved, so any rehearsal replays later with `--offline`; a file from `stellar snapshot create` works there as well.
-- **Comparison.** Per call, Drydock compares the result or error, the addresses that had to authorize it, the events the member emitted, and the storage entries the call wrote. A call that fails only on the candidate, a changed result, a dropped authorization or different stored data blocks the upgrade. Results you expect to change, such as `version`, are allowed in the scenario file.
-- **Calls.** Every public function without arguments is called, plus the calls listed in a scenario file (`examples/demo-vault.toml`). Drydock runs the Soroban host from soroban-sdk 30 at the forked ledger's sequence, timestamp, protocol version and network ID, and reports reads of archived entries.
-- **Fidelity.** With `--verify`, every call on the current code is also sent to the RPC's `simulateTransaction`. A mismatch between the fork and the network becomes a warning in the report.
-- **Lifetime.** The report warns when the tag, the code it points at, or a member instance will be archived within about seven days, or already is.
+With `--manager` and `--tag`, the members are the contracts the fleet manager has spawned on that tag. With `--member`, any contract can be rehearsed: one that follows a tag (`ExternalRef`) or one that runs its own Wasm.
+
+State is read lazily from Stellar RPC. The first time the Soroban host asks for a ledger entry, Drydock fetches it with `getLedgerEntries` and caches it, so both runs see identical state. The cache is saved and any rehearsal replays later with `--offline`; a file from `stellar snapshot create` works there as well. Drydock runs the Soroban host from soroban-sdk 30 at the forked ledger's sequence, timestamp, protocol version and network ID.
+
+Every public function without arguments is called, plus the calls listed in a scenario file (`examples/demo-vault.toml`). Per call, Drydock compares the result or error, the addresses that had to authorize it, the events the member emitted, and the storage entries it wrote. A call that fails only on the candidate, a changed result, a dropped authorization or different stored data blocks the upgrade. Results you expect to change, such as `version`, are allowed in the scenario file.
+
+With `--verify`, every call on the current code is also sent to the RPC's `simulateTransaction`, so the report says how far the fork can be trusted. When the two disagree, Drydock reads the entries the call used again: if they changed on the network after the fork (a pool that traded in the meantime, for example), the call is counted as moved; otherwise the mismatch is a warning.
+
+The report also warns about lifetime: the tag, the code it points at, or a member instance that will be archived within about seven days or already is, and any archived entry a call reads, which the network restores first for a fee.
 
 The fleet manager contract (`contracts/fleet-manager`) owns the tag. It moves the tag only when a separate checker key has approved that exact move: the current code hash, the candidate hash, the SHA-256 of the Drydock report and a hash of the member list. An approval expires after at most one day, is used once, and is void if a member joins or the tag moves in the meantime. After an upgrade the manager keeps a release record (from, to, report hash, ledger) in contract storage, so anyone can check later which report approved the code a fleet runs. The web page does that check: it reads the release record from testnet and compares the stored hash with the SHA-256 of the report file it serves.
 
@@ -74,6 +77,8 @@ cargo run --release -p drydock -- check --offline web/public/demo/v2-fee-regress
 The recorded run behind the web page is in `web/public/demo/`: `demo.json` with the addresses and transaction hashes, and one report and one saved fork per candidate. Open them on [stellar.expert](https://stellar.expert/explorer/testnet). TODO-DEMO-TABLE
 
 ## Use it on your own contracts
+
+Install the CLI with `cargo install --locked --path crates/drydock` from a clone (or `cargo install --locked --git https://github.com/zzunkie/drydock drydock`).
 
 ```sh
 drydock check --manager <fleet manager> --tag stable --candidate target/new.wasm --scenarios drydock.toml --verify

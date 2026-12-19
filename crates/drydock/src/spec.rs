@@ -3,7 +3,7 @@
 use crate::rehearse::{Call, Finding, Severity};
 use anyhow::{Context, Result};
 use std::collections::BTreeMap;
-use stellar_xdr::{ScSpecEntry, ScSpecFunctionV0};
+use stellar_xdr::{ScSpecEntry, ScSpecFunctionV0, ScSpecTypeDef};
 
 pub struct Interface {
     pub functions: BTreeMap<String, ScSpecFunctionV0>,
@@ -44,6 +44,39 @@ fn type_text(t: &stellar_xdr::ScSpecTypeDef) -> String {
     format!("{t:?}")
 }
 
+enum SignatureChange {
+    None,
+    /// Only Address parameters that became MuxedAddress (CAP-67, soroban-sdk 23+); their names.
+    Widened(Vec<String>),
+    Breaking,
+}
+
+/// Compares names and types only: documentation comments are part of the spec too, and
+/// changing them changes nothing for callers.
+fn signature_change(old: &ScSpecFunctionV0, new: &ScSpecFunctionV0) -> SignatureChange {
+    if old.outputs != new.outputs || old.inputs.len() != new.inputs.len() {
+        return SignatureChange::Breaking;
+    }
+    let mut widened = Vec::new();
+    for (a, b) in old.inputs.iter().zip(new.inputs.iter()) {
+        if a.name != b.name {
+            return SignatureChange::Breaking;
+        }
+        match (&a.type_, &b.type_) {
+            (x, y) if x == y => {}
+            (ScSpecTypeDef::Address, ScSpecTypeDef::MuxedAddress) => {
+                widened.push(format!("`{}`", a.name.to_utf8_string_lossy()))
+            }
+            _ => return SignatureChange::Breaking,
+        }
+    }
+    if widened.is_empty() {
+        SignatureChange::None
+    } else {
+        SignatureChange::Widened(widened)
+    }
+}
+
 /// Removed or re-typed public functions block the upgrade; new ones are noted.
 pub fn compare(current: &Interface, candidate: &Interface) -> Vec<Finding> {
     let mut out = Vec::new();
@@ -57,15 +90,29 @@ pub fn compare(current: &Interface, candidate: &Interface) -> Vec<Finding> {
                 after: "-".into(),
                 note: None,
             }),
-            Some(g) if g.inputs != f.inputs || g.outputs != f.outputs => out.push(Finding {
-                severity: Severity::Block,
-                call: name.clone(),
-                what: "public function signature changed".into(),
-                before: signature(f),
-                after: signature(g),
-                note: None,
-            }),
-            _ => {}
+            Some(g) => match signature_change(f, g) {
+                SignatureChange::None => {}
+                SignatureChange::Widened(params) => out.push(Finding {
+                    severity: Severity::Info,
+                    call: name.clone(),
+                    what: format!(
+                        "{} now take{} a MuxedAddress, which accepts every Address, so existing callers are unaffected",
+                        params.join(", "),
+                        if params.len() == 1 { "s" } else { "" }
+                    ),
+                    before: signature(f),
+                    after: signature(g),
+                    note: None,
+                }),
+                SignatureChange::Breaking => out.push(Finding {
+                    severity: Severity::Block,
+                    call: name.clone(),
+                    what: "public function signature changed".into(),
+                    before: signature(f),
+                    after: signature(g),
+                    note: None,
+                }),
+            },
         }
     }
     for (name, g) in &candidate.functions {

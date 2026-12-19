@@ -1,0 +1,57 @@
+# Rehearses three builds of Soroswap's pair contract against all 232 Soroswap pairs on
+# mainnet, read-only, and keeps the reports and saved forks as an artifact:
+#   current             the Wasm the pairs run now
+#   sdk30               Soroswap's source ported to soroban-sdk 30 (examples/soroswap/port-sdk30.patch)
+#   sdk30-contracttype  the port with DataKey as a #[contracttype] enum (contracttype-keys.patch)
+name: soroswap
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OUT: ${{ github.workspace }}/.drydock/soroswap
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust and Stellar CLI
+        run: |
+          rustup target add wasm32v1-none
+          curl -fsSL "https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /usr/local/bin stellar
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build drydock
+        run: cargo build --release --locked -p drydock
+
+      - name: Build the candidates from Soroswap's source
+        run: ./examples/soroswap/build-candidates.sh
+
+      - name: Rehearse the current code
+        run: NAME=current ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
+
+      - name: Rehearse the port to soroban-sdk 30
+        run: NAME=sdk30 CANDIDATE="$OUT/pair-sdk30.wasm" ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
+
+      - name: Rehearse the port with contracttype keys
+        run: NAME=sdk30-contracttype CANDIDATE="$OUT/pair-sdk30-contracttype.wasm" ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
+
+      - name: Summary
+        if: always()
+        run: |
+          for n in current sdk30 sdk30-contracttype; do
+            [ -f "$OUT/$n.md" ] && { echo "## $n"; cat "$OUT/$n.md"; } >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soroswap-rehearsals
+          path: |
+            ${{ env.OUT }}/*.json
+            ${{ env.OUT }}/*.md
+            ${{ env.OUT }}/*.wasm

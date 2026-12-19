@@ -2,7 +2,10 @@
 # Rehearse a Soroswap pair build against every Soroswap pair on mainnet, read-only.
 #
 #   ./examples/soroswap/rehearse.sh                    # the code the pairs run now
-#   CANDIDATE=path/to/pair.wasm ./examples/soroswap/rehearse.sh
+#   CANDIDATE=path/to/pair.wasm NAME=mine ./examples/soroswap/rehearse.sh
+#
+# Writes $OUT/$NAME.json (report), $NAME.fork.json (saved fork) and $NAME.md (summary).
+# Exits like drydock check: 0 pass or warnings only, 1 blocked, 2 could not run.
 #
 # Without CANDIDATE the candidate is the Wasm the first pair runs, fetched from mainnet,
 # so every call should match and the report shows how faithful the fork is (--verify)
@@ -13,6 +16,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 HERE="$ROOT/examples/soroswap"
 RPC=${RPC:-https://mainnet.sorobanrpc.com}
 OUT=${OUT:-$ROOT/.drydock/soroswap}
+NAME=${NAME:-current}
 mkdir -p "$OUT"
 
 members=()
@@ -27,4 +31,4 @@ fi
 cd "$ROOT"
 cargo build --release --quiet -p drydock
 time ./target/release/drydock check --rpc "$RPC" "${members[@]}" --candidate "$CANDIDATE" \
-  --verify --report "$OUT/report.json" --save-fork "$OUT/fork.json" --summary "$OUT/summary.md"
+  --verify --report "$OUT/$NAME.json" --save-fork "$OUT/$NAME.fork.json" --summary "$OUT/$NAME.md"

@@ -122,15 +122,21 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
     };
 
     let mut members = Vec::new();
-    for m in &fleet.members {
-        members.push(rehearse::rehearse_member(
-            fork,
-            &fleet,
-            m,
-            &calls,
-            input.candidate,
-            &policy,
-        )?);
+    let total = fleet.members.len();
+    for (i, m) in fleet.members.iter().enumerate() {
+        let report = rehearse::rehearse_member(fork, &fleet, m, &calls, input.candidate, &policy)?;
+        // A large fleet takes minutes against a public RPC; say where the check is.
+        eprintln!(
+            "[{}/{total}] {} {}",
+            i + 1,
+            m.address,
+            match report.verdict {
+                Severity::Info => "pass",
+                Severity::Warn => "warn",
+                Severity::Block => "block",
+            }
+        );
+        members.push(report);
     }
     let errors = fork.rpc_errors();
     if !errors.is_empty() {
