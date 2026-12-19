@@ -12,10 +12,14 @@ interface Finding {
   after: string;
   note?: string;
 }
+interface Cost {
+  instructions: number;
+  fee: number;
+}
 interface CallResult {
   call: string;
-  current: { outcome: Outcome };
-  candidate: { outcome: Outcome };
+  current: { outcome: Outcome; cost?: Cost };
+  candidate: { outcome: Outcome; cost?: Cost };
 }
 interface MemberReport {
   address: string;
@@ -56,6 +60,15 @@ interface PairFinding {
   b: string;
   x: string;
 }
+interface Spread {
+  min: number;
+  median: number;
+  max: number;
+}
+
+const signed = (n: number, digits = 0) =>
+  (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: digits });
+
 interface MainnetRun {
   id: string;
   label: string;
@@ -68,6 +81,7 @@ interface MainnetRun {
   verdict: Severity;
   counts: { pass: number; warn: number; block: number };
   fidelity: { calls: number | null; matched: number | null; moved: number | null };
+  cost: { calls: number; pct: Spread; fee: Spread } | null;
   members: { a: string; v: Severity; f: PairFinding[]; n: number }[];
 }
 
@@ -191,6 +205,7 @@ function renderMatrix(demo: Demo, reports: Map<string, Report>) {
           const matched = v.reduce((a, x) => a + x.matched, 0);
           return `<p class="meta">${fidelityText({ calls, matched, moved: v.reduce((a, x) => a + (x.moved ?? 0), 0) })}</p>`;
         })()}
+        ${costText(r)}
         <p class="meta">Candidate Wasm <span class="mono">${esc(short(r.candidate_wasm, 8))}</span> ·
         ${esc(r.state_source)} · calls: <span class="mono">${esc(r.calls.join(', '))}</span> ·
         <a href="demo/${c.id}.json" target="_blank">report JSON</a> ·
@@ -342,6 +357,28 @@ async function renderFleet(
        that window. The release record above is contract storage, so it stays readable.</p>`;
 }
 
+/** The candidate's metered cost against the current code, over calls that succeed on both. */
+function costText(r: Report): string {
+  const pairs = r.members
+    .flatMap((m) => m.calls)
+    .filter((c) => 'Ok' in c.current.outcome && 'Ok' in c.candidate.outcome && c.current.cost && c.candidate.cost)
+    .map((c) => ({ a: c.current.cost!, b: c.candidate.cost! }))
+    .filter((p) => p.a.instructions > 0);
+  if (!pairs.length) return '';
+  const pct = pairs.map((p) => ((p.b.instructions - p.a.instructions) * 100) / p.a.instructions);
+  const fee = pairs.map((p) => p.b.fee - p.a.fee);
+  const range = (xs: number[], digits: number, unit: string) => {
+    const lo = signed(Math.min(...xs), digits) + unit;
+    const hi = signed(Math.max(...xs), digits) + unit;
+    return lo === hi ? lo : `${lo} to ${hi}`;
+  };
+  return `<p class="meta">Metered cost over ${pairs.length} calls that succeed on both: CPU instructions ${range(
+    pct,
+    1,
+    '%',
+  )} per call, estimated fee without rent ${range(fee, 0, ' stroops')}</p>`;
+}
+
 function fidelityText(v: { calls: number; matched: number; moved: number }): string {
   let s = `Fidelity: ${v.matched} of ${v.calls} calls on the current code gave the same result in the fork and in the network's own <span class="mono">simulateTransaction</span>`;
   if (v.moved) s += `; ${v.moved} more read entries that changed on the network after the fork`;
@@ -387,6 +424,15 @@ async function renderMainnet() {
             f.moved ? `, ${f.moved} more read state that changed on mainnet after the fork` : ''
           }`
         : '';
+      const k = run.cost;
+      const cost = k
+        ? `<p class="meta">Metered cost over ${k.calls.toLocaleString('en-US')} calls that succeed on both: CPU instructions ${signed(
+            k.pct.median,
+            1,
+          )}% per call at the median (${signed(k.pct.min, 1)}% to ${signed(k.pct.max, 1)}%), estimated fee without rent ${signed(
+            k.fee.median,
+          )} stroops</p>`
+        : '';
       const dots = run.members
         .map(
           (m, i) =>
@@ -400,7 +446,7 @@ async function renderMainnet() {
         <p class="meta">${esc(run.change)} · candidate <span class="mono">${esc(short(run.candidate_wasm, 8))}</span> ·
           spec diff: ${run.spec_identical ? 'no change' : 'changed'}</p>
         <p class="tally"><span class="key key-info"></span>${c.pass} pass <span class="key key-warn"></span>${c.warn} warn
-          <span class="key key-block"></span>${c.block} block${fid}</p>
+          <span class="key key-block"></span>${c.block} block${fid}</p>${cost}
         <div class="dots">${dots}</div>
         <div class="dot-detail" id="dd-${r}" hidden></div>
       </div>`;

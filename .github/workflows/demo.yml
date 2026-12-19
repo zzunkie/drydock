@@ -1,0 +1,53 @@
+# Runs the whole testnet demo (scripts/demo-testnet.sh) on a clean runner: fresh
+# friendbot identities, a new fleet manager and three vaults, six rehearsals with
+# --verify, the refused upgrade, the approval and the fleet upgrade. The reports, saved
+# forks and demo.json with every transaction hash are kept as an artifact; the keys are
+# not.
+name: demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  testnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust and Stellar CLI
+        run: |
+          rustup target add wasm32v1-none
+          curl -fsSL "https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /usr/local/bin stellar
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Run the testnet demo
+        run: ./scripts/demo-testnet.sh
+
+      - name: Summary
+        if: always()
+        run: |
+          OUT=.drydock/demo
+          [ -f "$OUT/demo.json" ] || exit 0
+          {
+            echo "### Testnet demo"
+            echo
+            echo "| Candidate | Verdict |"
+            echo "|---|---|"
+            for f in "$OUT"/v2-*.txt; do
+              echo "| \`$(basename "$f" .txt)\` | $(grep '^Verdict' "$f" | cut -d' ' -f2-) |"
+            done
+            echo
+            jq -r '"Fleet manager `\(.manager)`, vaults " + (.vaults | map("`" + . + "`") | join(", ")),
+              "Refused upgrade: `\(.refused.error)`",
+              "Approval tx `\(.approve_tx)`, upgrade tx `\(.upgrade_tx)`"' "$OUT/demo.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testnet-demo
+          path: .drydock/demo/
+          if-no-files-found: ignore
