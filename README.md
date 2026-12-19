@@ -57,6 +57,22 @@ The fleet manager contract (`contracts/fleet-manager`) owns the tag. It moves th
 
 ## How to run
 
+### In a minute, without Rust
+
+The [latest release](https://github.com/zzunkie/drydock/releases/latest) has the CLI for Linux x86_64 and macOS on Apple silicon, and the six demo candidates. This rehearses one of them against the three vaults live on testnet:
+
+```sh
+base=https://github.com/zzunkie/drydock/releases/latest/download
+curl -fsSL "$base/drydock-$(uname -s)-$(uname -m).tar.gz" | tar -xz
+curl -fsSL "$base/demo-vault-candidates.tar.gz" | tar -xz
+./drydock check --manager CCIMLKLCQ7RQRVAMCFLRGERBMEDSS4XY42QROINZRVORWB32U63WEOOP --tag stable \
+  --candidate demo-vault/v2-fee-regression.wasm --scenarios demo-vault/demo-vault.toml --verify
+```
+
+It exits 1 with a BLOCK on the vault holding 1,000. Swap in any other file from `demo-vault/` to see the table above.
+
+### The whole flow from source
+
 Requirements: Rust 1.91 or newer with the `wasm32v1-none` target, [Stellar CLI 30.0.1](https://github.com/stellar/stellar-cli/releases/tag/v30.0.1), `jq` and `curl`. No environment variables or secrets are needed. `DRYDOCK_RPC` optionally sets the RPC endpoint.
 
 The whole flow on testnet, in one command:
@@ -130,6 +146,8 @@ The same check runs on pull requests as a GitHub Action. It writes the verdict a
 
 ## Status
 
+Everything in this repository was written for Stellar Hacks: Full Orbit, starting with the first commit on 2026-12-19.
+
 Working now and covered by CI:
 
 - rehearsal of fleet members and standalone contracts against state forked from RPC, offline replay
@@ -142,7 +160,7 @@ Limits to know about:
 - Drydock only exercises the calls it makes: zero-argument functions and the calls in the scenario file. A break in a code path no call reaches is not found.
 - Authorizations are mocked and recorded. The report compares which addresses had to sign, but signatures and custom account checks (`__check_auth`) are not run.
 - Fees are estimated with the fee settings soroban-sdk 30 ships with (a mainnet snapshot), not read from the forked ledger, so they are approximate.
-- The fleet manager is demo code and has not been audited. It runs on testnet only; Drydock reads mainnet but sends nothing there.
+- The fleet manager runs on testnet only. Drydock reads mainnet and sends nothing there.
 
 ## Layout
 

@@ -1,0 +1,73 @@
+# Builds the drydock CLI for Linux x86_64 and macOS on Apple silicon, plus the demo vault
+# candidates and scenario file, and attaches them to a GitHub release for the pushed tag.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  cli:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset: drydock-Linux-x86_64
+          - os: macos-14
+            asset: drydock-Darwin-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release --locked -p drydock
+      - name: Package
+        run: |
+          mkdir -p dist
+          tar -czf "dist/${{ matrix.asset }}.tar.gz" -C target/release drydock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/
+
+  candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust and Stellar CLI
+        run: |
+          rustup target add wasm32v1-none
+          curl -fsSL "https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /usr/local/bin stellar
+      - name: Build the contracts
+        run: ./scripts/build-contracts.sh
+      - name: Package
+        run: |
+          mkdir -p dist demo-vault
+          cp artifacts/demo-vault/*.wasm examples/demo-vault.toml demo-vault/
+          tar -czf dist/demo-vault-candidates.tar.gz demo-vault
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-vault-candidates
+          path: dist/
+
+  publish:
+    needs: [cli, candidates]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: cd dist && sha256sum *.tar.gz > SHA256SUMS
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Drydock $GITHUB_REF_NAME" \
+            --notes "Prebuilt drydock CLI for Linux x86_64 and macOS (Apple silicon), and the six demo vault candidates with their scenario file. See the README for a one-minute rehearsal against the testnet demo fleet."
