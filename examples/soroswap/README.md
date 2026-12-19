@@ -8,7 +8,7 @@ Soroswap's factory on mainnet (`CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYH
 | `list-pairs.sh` | asks the factory for `all_pairs_length` and every `all_pairs(n)`, simulated |
 | `rehearse.sh` | rehearses a candidate (default: the Wasm the pairs run now) against all 232 pairs with `--verify` |
 | `build-candidates.sh` | builds two candidates from Soroswap's public source with the two patches below |
-| `port-sdk30.patch` | the pair ported from soroban-sdk 20.2 to 30.1 with its storage layout unchanged |
+| `port-sdk30.patch` | the pair ported from soroban-sdk 20.2 to 30.1 with its storage layout unchanged, plus `overflow-checks = true` in the release profile, which Stellar CLI 30 requires |
 | `contracttype-keys.patch` | on top of the port, the pair's `DataKey` rewritten as a `#[contracttype]` enum |
 
 TODO-RESULTS

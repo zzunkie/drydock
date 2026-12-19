@@ -15,10 +15,10 @@ index f02ba9c..09b7176 100644
 +soroban-sdk = { version = "30.1.0", features = ["testutils"] }
 \ No newline at end of file
 diff --git a/contracts/pair/Cargo.toml b/contracts/pair/Cargo.toml
-index 8d0dd4d..74095eb 100644
+index 8d0dd4d..73aaba3 100644
 --- a/contracts/pair/Cargo.toml
 +++ b/contracts/pair/Cargo.toml
-@@ -9,14 +9,14 @@ publish = false
+@@ -9,18 +9,19 @@ publish = false
  crate-type = ["cdylib"]
  
  [dependencies]
@@ -36,6 +36,11 @@ index 8d0dd4d..74095eb 100644
  soroswap-factory-interface={path="../factory-interface"}
  
  [profile.release]
+ opt-level = "z"
++overflow-checks = true
+ debug = 0
+ strip = "symbols"
+ debug-assertions = false
 diff --git a/contracts/pair/src/balances.rs b/contracts/pair/src/balances.rs
 index f418bb2..16e82cf 100644
 --- a/contracts/pair/src/balances.rs
