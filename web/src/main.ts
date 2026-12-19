@@ -154,10 +154,10 @@ async function loadDemo(): Promise<{ demo: Demo; reports: Map<string, Report> }>
 
 function renderFacts(demo: Demo, any: Report) {
   $('facts').innerHTML = [
-    'Stellar testnet',
+    'Stellar testnet and mainnet',
     'soroban-sdk 30',
     'CAP-85 shared executables',
-    `recorded ${esc(demo.at.slice(0, 10))} at ledger ${any.ledger.toLocaleString('en-US')}`,
+    `testnet run recorded ${esc(demo.at.slice(0, 10))} at ledger ${any.ledger.toLocaleString('en-US')}`,
     ...(demo.run ? [`<a href="${esc(demo.run)}">by GitHub Actions</a>`] : []),
   ]
     .map((f) => `<span>${f}</span>`)

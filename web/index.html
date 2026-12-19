@@ -32,8 +32,10 @@
           Since Protocol 28, contracts can share one executable through a CAP-85 tag, so a single
           transaction moves a whole fleet to new code. Drydock forks each member's live state from
           Stellar RPC, runs the same calls on the current code and on the candidate, and blocks the
-          upgrade when results, required authorizations, events or stored data differ. On chain, a fleet
-          manager contract moves the tag only after a checker has approved a passing report.
+          upgrade when results, required authorizations, events or stored data differ. It also replays the
+          fleet's recent transactions, each on the ledger state it saw and with the signatures it carried.
+          On chain, a fleet manager contract moves the tag only after a checker has approved a passing
+          report.
         </p>
         <p class="facts" id="facts"></p>
       </section>
@@ -58,8 +60,8 @@
           source ported from soroban-sdk 20.2 to 30.1, and the same port with its storage keys rewritten
           as a <span class="mono">#[contracttype]</span> enum. Under Pairs, each square is one pair. Under
           Transactions, each square is one of the pairs' recent mainnet transactions, replayed on the ledger state it
-          saw, once on the current code and once with the pairs it touched on the candidate. Select a square to see its
-          results.
+          saw with the signatures it carried, once on the current code and once with the pairs it touched on the
+          candidate. Select a square to see its results.
         </p>
         <div id="mainnet-out"><p class="muted">Loading the recorded runs…</p></div>
       </section>
