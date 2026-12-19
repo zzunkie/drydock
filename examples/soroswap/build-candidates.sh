@@ -7,7 +7,8 @@
 #                                 #[contracttype] enum, the way current examples write storage keys
 #
 # The two patches in this directory are the whole change. Output goes to .drydock/soroswap/.
-# Needs: git, Rust 1.91+ with the wasm32v1-none target.
+# Needs: git, Rust 1.91+ with the wasm32v1-none target, Stellar CLI 30 (soroban-sdk 30 only
+# builds through `stellar contract build`).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 HERE="$ROOT/examples/soroswap"
@@ -24,9 +25,13 @@ git -C "$SRC" checkout --quiet --force "$COMMIT"
 git -C "$SRC" clean --quiet -fdx contracts/pair contracts/factory-interface
 
 build() {
-  cargo build --quiet --release --target wasm32v1-none \
-    --manifest-path "$SRC/contracts/pair/Cargo.toml" --target-dir "$OUT/target"
-  cp "$OUT/target/wasm32v1-none/release/soroswap_pair.wasm" "$OUT/$1"
+  if ! CARGO_TARGET_DIR="$OUT/target" stellar contract build \
+    --manifest-path "$SRC/contracts/pair/Cargo.toml" --package soroswap-pair \
+    --out-dir "$OUT/build" > "$OUT/build.log" 2>&1; then
+    cat "$OUT/build.log" >&2
+    exit 1
+  fi
+  mv "$OUT/build/soroswap_pair.wasm" "$OUT/$1"
   echo "$1 $(shasum -a 256 "$OUT/$1" | cut -d' ' -f1)"
 }
 
