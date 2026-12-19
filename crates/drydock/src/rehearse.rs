@@ -288,10 +288,50 @@ fn invoke(
             Err(e) => Ok(format!("<unconvertible {e:?}>")),
         },
         Ok(Ok(Err(e))) => Err(format!("result conversion failed: {e:?}")),
-        Ok(Err(Ok(e))) => Err(format!("{e:?}")),
-        Ok(Err(Err(e))) => Err(format!("{e:?}")),
+        Ok(Err(Ok(e))) => Err(with_cause(host, format!("{e:?}"))),
+        Ok(Err(Err(e))) => Err(with_cause(host, format!("{e:?}"))),
         Err(_) => Err("host panic".to_string()),
     })
+}
+
+/// A failure that surfaced through other frames (a host error, a trap) loses where it
+/// started; the host's first diagnostic error says, for example "VM call trapped:
+/// UnreachableCodeReached, get_reserves". A contract's own error code is kept as it is.
+fn with_cause(host: &Env, error: String) -> String {
+    if error.starts_with("Error(Contract,") {
+        return error;
+    }
+    let Ok(events) = host.host().get_events() else {
+        return error;
+    };
+    let cause = events.0.iter().find_map(|he| {
+        let e = &he.event;
+        if e.type_ != ContractEventType::Diagnostic {
+            return None;
+        }
+        let ContractEventBody::V0(b) = &e.body;
+        if !matches!(b.topics.first(), Some(ScVal::Symbol(s)) if s.0.as_slice() == b"error") {
+            return None;
+        }
+        let text = |v: &ScVal| match v {
+            ScVal::String(s) => s.to_utf8_string_lossy(),
+            ScVal::Symbol(s) => s.to_utf8_string_lossy(),
+            other => show(other),
+        };
+        Some(match &b.data {
+            ScVal::Vec(Some(items)) => items
+                .iter()
+                .take(2)
+                .map(text)
+                .collect::<std::vec::Vec<_>>()
+                .join(", "),
+            other => text(other),
+        })
+    });
+    match cause {
+        Some(c) => format!("{error} ({c})"),
+        None => error,
+    }
 }
 
 /// What the last invocation cost, as the host metered it.
@@ -852,9 +892,8 @@ fn state_before(fork: &Fork, replay: &Replay) -> (Overrides, BTreeSet<LedgerKey>
     (overrides, absent)
 }
 
-/// Entries a replay compares: contract data other than authorization nonces (a replay
-/// records authorization instead of checking signatures, so it never spends a nonce),
-/// accounts and trustlines.
+/// Entries a replay compares: contract data other than authorization nonces, accounts and
+/// trustlines. Both runs spend the same nonces, which only say an authorization was used.
 fn replay_compares(key: &LedgerKey) -> bool {
     match key {
         LedgerKey::ContractData(d) => !matches!(d.key, ScVal::LedgerKeyNonce(_)),
@@ -900,6 +939,15 @@ fn run_replay(
     info.timestamp = replay.close_time;
     let code = candidate.map(|c| c.wasm.as_slice()).unwrap_or(current_code);
     let host = new_host(&source, info, Some(code));
+    // Authorization runs for real here: the signatures the transaction carried are checked
+    // again, nonces included, and smart accounts run their own `__check_auth`. A candidate
+    // that asks for a different authorization fails the call.
+    // Source-account authorizations are bound to the source when they are set, so it
+    // comes first.
+    host.host()
+        .set_source_account(replay.source.clone())
+        .map_err(|e| anyhow!("set the source account: {e:?}"))?;
+    host.set_auths(&replay.auth);
     // The test host also meters its own bookkeeping (debug events, the record of
     // authorizations) against a shadow budget the size of the real one, and a transaction
     // with a deep call tree uses it up. Room for that bookkeeping; mainnet's limits are

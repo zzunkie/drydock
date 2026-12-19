@@ -11,10 +11,11 @@ use crate::rpc::FetchedTx;
 use anyhow::{bail, Result};
 use std::collections::BTreeMap;
 use stellar_xdr::{
-    ContractEvent, ContractEventType, FeeBumpTransactionInnerTx, HostFunction, LedgerEntry,
-    LedgerEntryChange, LedgerEntryData, LedgerKey, LedgerKeyAccount, LedgerKeyContractCode,
-    LedgerKeyContractData, LedgerKeyTrustLine, Limits, OperationBody, ReadXdr, ScAddress, ScVal,
-    Transaction, TransactionEnvelope, TransactionExt, TransactionMeta,
+    AccountId, ContractEvent, ContractEventType, FeeBumpTransactionInnerTx, HostFunction,
+    LedgerEntry, LedgerEntryChange, LedgerEntryData, LedgerKey, LedgerKeyAccount,
+    LedgerKeyContractCode, LedgerKeyContractData, LedgerKeyTrustLine, Limits, MuxedAccount,
+    OperationBody, PublicKey, ReadXdr, ScAddress, ScVal, SorobanAuthorizationEntry, Transaction,
+    TransactionEnvelope, TransactionExt, TransactionMeta,
 };
 
 /// One transaction, ready to run again.
@@ -26,6 +27,11 @@ pub struct Replay {
     pub contract: ScAddress,
     pub function: String,
     pub args: Vec<ScVal>,
+    /// The signed authorizations the transaction carried, checked again on every replay.
+    pub auth: Vec<SorobanAuthorizationEntry>,
+    /// The account that sent it (the inner transaction's source for a fee bump), which
+    /// source-account authorizations stand for.
+    pub source: AccountId,
     /// Every entry the transaction declared it would read or write.
     pub footprint: Vec<LedgerKey>,
     /// Entries the transaction changed, as they were before it (None: it created them).
@@ -59,6 +65,13 @@ pub fn entry_key(e: &LedgerEntry) -> Option<LedgerKey> {
         }),
         _ => return None,
     })
+}
+
+fn account_of(m: &MuxedAccount) -> AccountId {
+    AccountId(PublicKey::PublicKeyTypeEd25519(match m {
+        MuxedAccount::Ed25519(k) => k.clone(),
+        MuxedAccount::MuxedEd25519(m) => m.ed25519.clone(),
+    }))
 }
 
 fn inner_tx(env: &TransactionEnvelope) -> Option<&Transaction> {
@@ -162,6 +175,8 @@ impl Replay {
             contract: call.contract_address.clone(),
             function: call.function_name.to_utf8_string_lossy(),
             args: call.args.to_vec(),
+            auth: invoke.auth.to_vec(),
+            source: account_of(&tx.source_account),
             footprint,
             before,
             after,

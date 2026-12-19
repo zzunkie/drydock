@@ -3,7 +3,8 @@
 //! (`tests/fixtures/soroswap-traffic.fork.json`, written by `drydock check --tx ...`).
 //!
 //! The pools traded again after these transactions, so a replay reproduces what the chain
-//! recorded only if it runs on the state each transaction saw.
+//! recorded only if it runs on the state each transaction saw, and the authorizations they
+//! carried are checked again.
 
 use drydock::check::{self, CheckInput};
 use drydock::rehearse::{Candidate, Severity};
@@ -67,5 +68,11 @@ fn soroswap_traffic_replays_as_recorded_on_chain() {
         assert_eq!(t.current.outcome, t.candidate.outcome);
         assert_eq!(t.current.writes, t.candidate.writes);
         assert!(!t.current.writes.is_empty(), "{} wrote nothing", t.hash);
+        // Authorization ran for real on the signatures the transaction carried.
+        assert!(
+            !t.current.signers.is_empty(),
+            "{} authorized nothing",
+            t.hash
+        );
     }
 }
