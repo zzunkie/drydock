@@ -51,12 +51,21 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Fingerprint the drydock sources
+      id: source
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        cd "$ACTION_PATH"
+        echo "hash=$(find Cargo.lock crates/drydock -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+
     - name: Cache the drydock binary
       id: cache
       uses: actions/cache@v4
       with:
         path: ${{ runner.temp }}/drydock-bin
-        key: drydock-${{ runner.os }}-${{ hashFiles(format('{0}/Cargo.lock', github.action_path), format('{0}/crates/drydock/**', github.action_path)) }}
+        key: drydock-${{ runner.os }}-${{ steps.source.outputs.hash }}
 
     - name: Build drydock
       if: steps.cache.outputs.cache-hit != 'true'

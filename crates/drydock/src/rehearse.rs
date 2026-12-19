@@ -266,7 +266,7 @@ fn observe(
         .archived
         .borrow()
         .iter()
-        .map(|k| format!("{k:?}"))
+        .map(ledger_key_text)
         .collect();
     Ok(Observation {
         outcome,
@@ -276,6 +276,18 @@ fn observe(
         archived_reads,
         touched,
     })
+}
+
+/// A ledger key as people read it: `C... Persistent:[Position]`, `C... instance`, `code <hash>`.
+pub fn ledger_key_text(key: &LedgerKey) -> String {
+    match key {
+        LedgerKey::ContractData(d) => match &d.key {
+            ScVal::LedgerKeyContractInstance => format!("{} instance", d.contract),
+            other => format!("{} {:?}:{}", d.contract, d.durability, show(other)),
+        },
+        LedgerKey::ContractCode(c) => format!("code {}", hex::encode(c.hash.0)),
+        other => format!("{other:?}"),
+    }
 }
 
 /// `member`'s contract data entry as (key, value) text, or None for anything else.
@@ -492,24 +504,29 @@ pub fn rehearse_member(
             })
         }
     }
+    // Archived entry -> first call that read it. Reported once per entry.
+    let mut archived: BTreeMap<String, String> = BTreeMap::new();
     for call in calls {
         let current = observe(fork, fleet, member, call, None)?;
         let cand = observe(fork, fleet, member, call, Some(candidate))?;
         findings.extend(compare(call, &current, &cand, policy));
         for k in &current.archived_reads {
-            findings.push(Finding {
-                severity: Severity::Warn,
-                call: call.label(),
-                what: "reads an archived entry (the network restores it, for a fee)".into(),
-                before: k.clone(),
-                after: "-".into(),
-                note: None,
-            });
+            archived.entry(k.clone()).or_insert_with(|| call.label());
         }
         results.push(CallResult {
             call: call.label(),
             current,
             candidate: cand,
+        });
+    }
+    for (key, call) in archived {
+        findings.push(Finding {
+            severity: Severity::Warn,
+            call,
+            what: "reads an archived entry; the network restores it first, for a fee".into(),
+            before: key,
+            after: "-".into(),
+            note: None,
         });
     }
     let verdict = findings
