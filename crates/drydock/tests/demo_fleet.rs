@@ -242,3 +242,47 @@ fn entries_close_to_archival_are_warned() {
     // The manager extends its tag on every change, so the tag itself is not flagged.
     assert!(!r.lifetime.iter().any(|f| f.call.starts_with("tag ")));
 }
+
+/// Contracts that run their own Wasm (no tag) are rehearsed the same way: the candidate
+/// replaces each instance's executable, as `update_current_contract_wasm` would.
+#[test]
+fn standalone_contracts_are_rehearsed_without_a_tag() {
+    let env = Env::new_with_config(EnvTestConfig {
+        capture_snapshot_at_drop: false,
+    });
+    env.ledger()
+        .with_mut(|l| l.min_persistent_entry_ttl = 518_400);
+    let owner = Address::generate(&env);
+    let members: Vec<String> = [100i128, 1_000]
+        .into_iter()
+        .map(|balance| {
+            let id = env.register(
+                artifact("demo-vault/v1.wasm").as_slice(),
+                (owner.clone(), balance, 100u32),
+            );
+            strkey(&env, &id)
+        })
+        .collect();
+    let fork = Rc::new(Fork::lazy_from_snapshot(
+        env.to_ledger_snapshot(),
+        "local test".into(),
+    ));
+    let candidate = Candidate::new(artifact("demo-vault/v2-fee-regression.wasm"));
+    let r = check::run(
+        &fork,
+        &CheckInput {
+            verify: false,
+            manager: None,
+            tag: None,
+            members: &members,
+            candidate: &candidate,
+            scenarios: &scenarios(),
+            allow_change: &[],
+        },
+        "local test".into(),
+    )
+    .unwrap();
+    assert!(r.fleet.tag.is_none());
+    assert_eq!(verdicts(&r), [Severity::Info, Severity::Block]);
+    assert!(has(&r, 1, "result changed"));
+}
