@@ -6,7 +6,7 @@
     <title>Drydock · rehearse Soroban upgrades on live state</title>
     <meta
       name="description"
-      content="Drydock replays real calls on every contract a Soroban upgrade will reach, on live testnet state, and a fleet manager publishes only what a passing report approved."
+      content="Drydock rehearses a Soroban upgrade against the live state of every contract that will run it, and an on-chain fleet manager publishes only code whose rehearsal report a checker approved."
     />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111418'/><path d='M7 20h18l-3 5H10z M9 8h2v10H9z M15 11h2v7h-2z M21 6h2v12h-2z' fill='%23fff'/></svg>" />
   </head>
@@ -27,13 +27,13 @@
 
     <main>
       <section class="wrap hero">
-        <h1>Rehearse a Soroban upgrade on every contract it will reach, before it ships.</h1>
+        <h1>Rehearse a Soroban upgrade against the live state of every contract that will run it.</h1>
         <p class="lede">
           Since Protocol 28, contracts can share one executable through a CAP-85 tag, so a single
           transaction moves a whole fleet to new code. Drydock forks each member's live state from
           Stellar RPC, runs the same calls on the current code and on the candidate, and blocks the
-          upgrade when results, required signatures, events or stored state differ. A fleet manager
-          contract publishes only an upgrade that a passing report approved.
+          upgrade when results, required authorizations, events or stored data differ. On chain, a fleet
+          manager contract moves the tag only after a checker has approved a passing report.
         </p>
         <p class="facts" id="facts"></p>
       </section>
@@ -42,9 +42,10 @@
         <h2>Six candidates with one contract spec</h2>
         <p class="section-lede">
           Each candidate below is a v2 of the same demo vault. Built with soroban-sdk 30, all six have a
-          byte-identical contract spec, because the build drops storage types that no public function
-          uses. A spec diff therefore reports no change for any of them. Drydock ran each one against
-          the three vaults deployed on testnet; select a row to see what it found.
+          byte-identical contract spec, because the build leaves out every
+          <span class="mono">#[contracttype]</span> that no public function takes or returns, storage
+          keys included. A spec diff therefore reports no change for any of them. Drydock ran each one
+          against the three vaults deployed on testnet. Select a row to see what it found.
         </p>
         <div id="matrix" class="matrix-wrap"><p class="muted">Loading reports…</p></div>
       </section>
@@ -54,19 +55,19 @@
         <p class="section-lede">
           Soroswap runs 232 pair contracts on one Wasm. Drydock forked every pair from a public mainnet
           RPC, read-only, and rehearsed three candidates: the code the pairs run now, Soroswap's own
-          source ported from soroban-sdk 20 to 30, and the same port with its storage keys rewritten as a
-          <span class="mono">#[contracttype]</span> enum. Each square is one pair; select one to see what
-          Drydock found there.
+          source ported from soroban-sdk 20.2 to 30.1, and the same port with its storage keys rewritten
+          as a <span class="mono">#[contracttype]</span> enum. Each square is one pair. Select one to see
+          its results.
         </p>
         <div id="mainnet-out"><p class="muted">Loading the recorded runs…</p></div>
       </section>
 
       <section class="wrap" id="fleet">
-        <h2>The fleet on testnet, read live</h2>
+        <h2>Live testnet fleet</h2>
         <p class="section-lede">
-          This reads Stellar testnet directly from your browser: the tag the manager owns, the Wasm it
-          points at, each member's executable and stored balance, and the release record the manager
-          wrote when it published the current code. The report hash in that record is checked against
+          This section reads Stellar testnet directly from your browser. It shows the tag the manager
+          owns, the Wasm it points at, each member's executable and stored balance, and the release record
+          the manager wrote when it published the current code. The report hash in that record is checked against
           the report file served with this page.
         </p>
         <form id="fleet-form" class="fleet-form">
@@ -78,12 +79,12 @@
       </section>
 
       <section class="wrap" id="gate">
-        <h2>The gate on chain</h2>
+        <h2>On-chain upgrade gate</h2>
         <p class="section-lede">
-          The manager moves the tag only with an approval from a separate checker key. The approval
-          names the current Wasm, the candidate, the SHA-256 of the Drydock report and a hash of the
-          member list. It expires within a day, is used once, and is void if a member joins or the tag
-          moves first. This is what happened in the recorded testnet run:
+          The manager moves the tag only after a separate checker key has approved the move. The
+          approval covers the current Wasm hash, the candidate hash, the SHA-256 of the Drydock report
+          and a hash of the member list. It expires within a day, can be used once, and becomes void if a
+          member joins or the tag moves first. The steps below are from the recorded testnet run.
         </p>
         <div id="gate-out"></div>
       </section>
@@ -91,11 +92,22 @@
       <section class="wrap" id="run">
         <h2>Run it</h2>
         <p class="section-lede">
-          Needs Rust with the <code>wasm32v1-none</code> target, Stellar CLI 30.0.1 and <code>jq</code>.
-          The demo script uses fresh testnet keys funded by friendbot.
+          The GitHub release has the CLI for Linux x86_64 and macOS on Apple silicon. This rehearses
+          one candidate against the three testnet vaults without a Rust toolchain, and exits 1 with a
+          BLOCK on the vault holding 1,000.
+        </p>
+<pre><code>base=https://github.com/zzunkie/drydock/releases/latest/download
+curl -fsSL "$base/drydock-$(uname -s)-$(uname -m).tar.gz" | tar -xz
+curl -fsSL "$base/demo-vault-candidates.tar.gz" | tar -xz
+./drydock check --manager CCIMLKLCQ7RQRVAMCFLRGERBMEDSS4XY42QROINZRVORWB32U63WEOOP --tag stable \
+  --candidate demo-vault/v2-fee-regression.wasm --scenarios demo-vault/demo-vault.toml --verify</code></pre>
+        <p class="section-lede">
+          Building from source needs Rust 1.91 or newer with the <code>wasm32v1-none</code> target,
+          Stellar CLI 30.0.1, <code>jq</code> and <code>curl</code>. The demo script creates fresh testnet
+          keys funded by friendbot.
         </p>
 <pre><code>git clone https://github.com/zzunkie/drydock && cd drydock
-./scripts/build-contracts.sh     # fleet manager and the six candidates
+./scripts/build-contracts.sh     # fleet manager, vault v1 and the six candidates
 cargo test                       # rehearsal engine end to end, no network
 ./scripts/demo-testnet.sh        # deploy, rehearse, refuse, approve, upgrade
 

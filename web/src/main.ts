@@ -96,7 +96,7 @@ const CANDIDATES: { id: string; change: string }[] = [
   { id: 'v2-key-rename', change: 'Storage key Position renamed to Account' },
   { id: 'v2-required-field', change: 'Required field added to the stored Position' },
   { id: 'v2-fee-regression', change: '3% fee for vaults holding 1,000 or more' },
-  { id: 'v2-auth-regression', change: 'Owner signature skipped below 100' },
+  { id: 'v2-auth-regression', change: 'Owner check skipped below 100' },
 ];
 
 const EXPLORER = 'https://stellar.expert/explorer/testnet';
