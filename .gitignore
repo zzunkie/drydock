@@ -10,3 +10,4 @@ node_modules/
 test_snapshots/
 dist/
 .vercel/
+/drydock-report.json

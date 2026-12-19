@@ -402,22 +402,21 @@ impl SnapshotSource for RunSource {
                 requested.push(key.as_ref().clone());
             }
         }
-        if let Some((e, live)) = self.overrides.get(key.as_ref()) {
-            return Ok(Some((Rc::new(e.clone()), *live)));
+        // The network restores archived entries automatically (Protocol 23+), so the
+        // rehearsal treats them as live but reports them. An entry the candidate run
+        // overrides keeps the archival state of the entry it replaces.
+        let live = |live_until: Option<u32>| match live_until {
+            Some(l) if l < self.fork.ledger.sequence_number => {
+                self.archived.borrow_mut().push(key.as_ref().clone());
+                Some(self.fork.ledger.sequence_number + 1)
+            }
+            other => other,
+        };
+        if let Some((e, live_until)) = self.overrides.get(key.as_ref()) {
+            return Ok(Some((Rc::new(e.clone()), live(*live_until))));
         }
         match self.fork.get(key) {
-            Ok(Some((entry, live_until))) => {
-                // The network restores archived entries automatically (Protocol 23+), so the
-                // rehearsal treats them as live but reports them.
-                let live_until = match live_until {
-                    Some(l) if l < self.fork.ledger.sequence_number => {
-                        self.archived.borrow_mut().push(key.as_ref().clone());
-                        Some(self.fork.ledger.sequence_number + 1)
-                    }
-                    other => other,
-                };
-                Ok(Some((Rc::new(entry), live_until)))
-            }
+            Ok(Some((entry, live_until))) => Ok(Some((Rc::new(entry), live(live_until)))),
             Ok(None) => Ok(None),
             Err(msg) => {
                 self.fork.rpc_errors.borrow_mut().push(msg);
