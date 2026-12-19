@@ -4,13 +4,13 @@
 //! a key is asked for and caches the answer, so every rehearsal of the same fork sees
 //! the same state, and the cache can be written out and replayed offline later.
 
-use crate::rpc::{FetchedEntry, Rpc, Simulated};
+use crate::rpc::{FetchedEntry, FetchedTx, Rpc, Simulated};
 use anyhow::{Context, Result};
 use soroban_ledger_snapshot::LedgerSnapshot;
 use soroban_sdk::testutils::{HostError, SnapshotSource};
 use soroban_sdk::xdr::{LedgerEntry, LedgerKey, ScAddress, ScErrorCode, ScErrorType, ScVal};
 use std::cell::RefCell;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::rc::Rc;
 
@@ -27,6 +27,22 @@ pub trait Upstream {
         _function: &str,
         _args: &[ScVal],
     ) -> Option<Result<Simulated>> {
+        None
+    }
+
+    /// Up to `max` of the latest successful transactions from the last `window` ledgers in
+    /// which any of `contracts` emitted an event, oldest first, when the upstream is a network.
+    fn recent_transactions(
+        &self,
+        _contracts: &[String],
+        _window: u32,
+        _max: usize,
+    ) -> Option<Result<Vec<FetchedTx>>> {
+        None
+    }
+
+    /// The successful transactions among `hashes`, when the upstream is a network.
+    fn transactions(&self, _hashes: &[String]) -> Option<Result<Vec<FetchedTx>>> {
         None
     }
 
@@ -60,6 +76,31 @@ impl Upstream for Rpc {
         Some(Rpc::simulate(self, contract, function, args))
     }
 
+    fn recent_transactions(
+        &self,
+        contracts: &[String],
+        window: u32,
+        max: usize,
+    ) -> Option<Result<Vec<FetchedTx>>> {
+        Some((|| {
+            let health = self.health()?;
+            let start = health
+                .latest_ledger
+                .saturating_sub(window)
+                .max(health.oldest_ledger + 1);
+            let found = self.event_transactions(contracts, start)?;
+            let wanted: Vec<String> = found[found.len().saturating_sub(max)..]
+                .iter()
+                .map(|(_, hash)| hash.clone())
+                .collect();
+            fetch_transactions(self, &wanted)
+        })())
+    }
+
+    fn transactions(&self, hashes: &[String]) -> Option<Result<Vec<FetchedTx>>> {
+        Some(fetch_transactions(self, hashes))
+    }
+
     /// Simulations are independent requests, so they go out together; a fleet check spends
     /// most of its time waiting on them.
     fn simulate_all(&self, calls: &[SimCall]) -> Vec<Option<Result<Simulated>>> {
@@ -81,6 +122,30 @@ impl Upstream for Rpc {
         }
         out
     }
+}
+
+/// `hashes` from RPC, several at a time, keeping the ones that succeeded, in order.
+fn fetch_transactions(rpc: &Rpc, hashes: &[String]) -> Result<Vec<FetchedTx>> {
+    let mut out = Vec::with_capacity(hashes.len());
+    for chunk in hashes.chunks(PARALLEL_SIMULATIONS) {
+        let fetched: Vec<Result<Option<FetchedTx>>> = std::thread::scope(|s| {
+            let running: Vec<_> = chunk
+                .iter()
+                .map(|hash| s.spawn(move || rpc.transaction(hash)))
+                .collect();
+            running
+                .into_iter()
+                .map(|h| {
+                    h.join()
+                        .unwrap_or_else(|_| Err(anyhow::anyhow!("fetch thread panicked")))
+                })
+                .collect()
+        });
+        for t in fetched {
+            out.extend(t?);
+        }
+    }
+    Ok(out)
 }
 
 /// A ledger snapshot served one key at a time, the way RPC serves the network. Tests use
@@ -107,6 +172,8 @@ pub struct Fork {
     upstream: Option<Box<dyn Upstream>>,
     cache: RefCell<BTreeMap<LedgerKey, Cached>>,
     rpc_errors: RefCell<Vec<String>>,
+    /// Transactions read from the network for a replay, saved with the fork.
+    transactions: RefCell<Vec<FetchedTx>>,
     pub ledger: LedgerMeta,
 }
 
@@ -155,6 +222,7 @@ impl Fork {
             upstream: Some(upstream),
             cache: RefCell::new(BTreeMap::new()),
             rpc_errors: RefCell::new(Vec::new()),
+            transactions: RefCell::new(Vec::new()),
             ledger,
         }
     }
@@ -186,6 +254,7 @@ impl Fork {
             for k in file.absent {
                 fork.cache.get_mut().insert(k, None);
             }
+            *fork.transactions.get_mut() = file.transactions;
             return Ok(fork);
         }
         let snapshot: LedgerSnapshot = serde_json::from_str(&text).with_context(|| {
@@ -210,6 +279,7 @@ impl Fork {
             upstream: None,
             cache: RefCell::new(cache),
             rpc_errors: RefCell::new(Vec::new()),
+            transactions: RefCell::new(Vec::new()),
             ledger: LedgerMeta {
                 protocol_version: snapshot.protocol_version,
                 sequence_number: snapshot.sequence_number,
@@ -236,6 +306,56 @@ impl Fork {
             Some(upstream) => upstream.simulate_all(calls),
             None => calls.iter().map(|_| None).collect(),
         }
+    }
+
+    /// Up to `max` recent successful transactions in which any of `contracts` emitted an
+    /// event, oldest first: read from the network for a live fork (and kept for saving),
+    /// or the ones saved with an offline fork.
+    pub fn recent_transactions(
+        &self,
+        contracts: &[String],
+        window: u32,
+        max: usize,
+    ) -> Result<Vec<FetchedTx>> {
+        if let Some(found) = self
+            .upstream
+            .as_ref()
+            .and_then(|u| u.recent_transactions(contracts, window, max))
+        {
+            let found = found?;
+            self.keep(&found);
+            return Ok(found);
+        }
+        // Offline: the saved transactions in which a member emitted an event are not marked
+        // as such, so take the latest saved ones.
+        let saved = self.transactions.borrow();
+        Ok(saved[saved.len().saturating_sub(max)..].to_vec())
+    }
+
+    /// The successful transactions among `hashes`: from the network for a live fork, or
+    /// from the ones saved with an offline fork.
+    pub fn transactions(&self, hashes: &[String]) -> Result<Vec<FetchedTx>> {
+        if let Some(found) = self.upstream.as_ref().and_then(|u| u.transactions(hashes)) {
+            let found = found?;
+            self.keep(&found);
+            return Ok(found);
+        }
+        let saved = self.transactions.borrow();
+        Ok(hashes
+            .iter()
+            .filter_map(|h| saved.iter().find(|t| &t.hash == h).cloned())
+            .collect())
+    }
+
+    /// Remember fetched transactions for [`Fork::save`], each once.
+    fn keep(&self, found: &[FetchedTx]) {
+        let mut saved = self.transactions.borrow_mut();
+        for t in found {
+            if !saved.iter().any(|s| s.hash == t.hash) {
+                saved.push(t.clone());
+            }
+        }
+        saved.sort_by_key(|t| t.ledger);
     }
 
     /// The keys among `keys` whose entry on the network now differs from the fork's copy.
@@ -344,6 +464,7 @@ impl Fork {
             ledger: self.ledger.clone(),
             snapshot,
             absent,
+            transactions: self.transactions.borrow().clone(),
         };
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir)?;
@@ -358,6 +479,8 @@ struct ForkFile {
     ledger: LedgerMeta,
     snapshot: LedgerSnapshot,
     absent: Vec<LedgerKey>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    transactions: Vec<FetchedTx>,
 }
 
 /// The view of a [`Fork`] one rehearsal run gets: shared cache plus per-run overrides
@@ -365,6 +488,11 @@ struct ForkFile {
 pub struct RunSource {
     pub fork: Rc<Fork>,
     pub overrides: BTreeMap<LedgerKey, (LedgerEntry, Option<u32>)>,
+    /// Entries that do not exist for this run, whatever the fork holds: what a replayed
+    /// transaction created had not been there before it.
+    pub absent: BTreeSet<LedgerKey>,
+    /// The ledger the run executes at, against which TTLs are checked.
+    pub sequence: u32,
     /// Entries the run read that were past their TTL on the network.
     pub archived: RefCell<Vec<LedgerKey>>,
     /// Every key the host asked for, in order of first access. Storage is lazy, so this
@@ -374,9 +502,12 @@ pub struct RunSource {
 
 impl RunSource {
     pub fn new(fork: Rc<Fork>, overrides: BTreeMap<LedgerKey, (LedgerEntry, Option<u32>)>) -> Self {
+        let sequence = fork.ledger.sequence_number;
         RunSource {
             fork,
             overrides,
+            absent: BTreeSet::new(),
+            sequence,
             archived: Default::default(),
             requested: Default::default(),
         }
@@ -384,6 +515,9 @@ impl RunSource {
 
     /// The entry as this run saw it before anything was written: override, else fork.
     pub fn original(&self, key: &LedgerKey) -> Option<LedgerEntry> {
+        if self.absent.contains(key) {
+            return None;
+        }
         if let Some((e, _)) = self.overrides.get(key) {
             return Some(e.clone());
         }
@@ -406,12 +540,15 @@ impl SnapshotSource for RunSource {
         // rehearsal treats them as live but reports them. An entry the candidate run
         // overrides keeps the archival state of the entry it replaces.
         let live = |live_until: Option<u32>| match live_until {
-            Some(l) if l < self.fork.ledger.sequence_number => {
+            Some(l) if l < self.sequence => {
                 self.archived.borrow_mut().push(key.as_ref().clone());
-                Some(self.fork.ledger.sequence_number + 1)
+                Some(self.sequence + 1)
             }
             other => other,
         };
+        if self.absent.contains(key.as_ref()) {
+            return Ok(None);
+        }
         if let Some((e, live_until)) = self.overrides.get(key.as_ref()) {
             return Ok(Some((Rc::new(e.clone()), live(*live_until))));
         }

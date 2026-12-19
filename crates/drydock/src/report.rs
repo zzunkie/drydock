@@ -1,7 +1,7 @@
 //! The rehearsal report: JSON for machines and approvals, text for people.
 
 use crate::fleet::Fleet;
-use crate::rehearse::{Finding, MemberReport, Severity, Verified};
+use crate::rehearse::{Finding, MemberReport, Observation, Severity, TxReport, Verified};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 
@@ -22,6 +22,9 @@ pub struct Report {
     pub lifetime: Vec<Finding>,
     pub calls: Vec<String>,
     pub members: Vec<MemberReport>,
+    /// The fleet's recent transactions, each replayed on the state it saw.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub transactions: Vec<TxReport>,
     pub verdict: Severity,
 }
 
@@ -33,6 +36,7 @@ impl Report {
             .chain(self.lifetime.iter())
             .map(|f| f.severity)
             .chain(self.members.iter().map(|m| m.verdict))
+            .chain(self.transactions.iter().map(|t| t.verdict))
             .max()
             .unwrap_or(Severity::Info);
         self
@@ -116,7 +120,13 @@ pub fn render_text(r: &Report) -> String {
         line(fidelity_text(&v, ""));
     }
     if let Some(c) = cost_change(r) {
-        line(cost_text(&c));
+        line(cost_text(&c, "calls"));
+    }
+    if !r.transactions.is_empty() {
+        line(replay_text(r));
+        if let Some(c) = tx_cost_change(r) {
+            line(cost_text(&c, "replayed transactions"));
+        }
     }
     line(String::new());
     for m in &r.members {
@@ -142,19 +152,90 @@ pub fn render_text(r: &Report) -> String {
             }
         }
     }
+    let shown: Vec<&TxReport> = r
+        .transactions
+        .iter()
+        .filter(|t| t.verdict != Severity::Info || !t.reproduced)
+        .collect();
+    if !shown.is_empty() {
+        line(String::new());
+    }
+    for t in shown.iter().take(TX_SHOWN) {
+        line(format!(
+            "tx {}  {}  {} {}, ledger {}",
+            short(&t.hash),
+            verdict_word(t.verdict),
+            short(&t.contract),
+            t.function,
+            t.ledger
+        ));
+        if !t.reproduced {
+            line(format!(
+                "  the current code differs from the chain: {}",
+                t.differs_from_chain.join("; ")
+            ));
+        }
+        for f in &t.findings {
+            line(format!(
+                "  {:5} {}: {} -> {}",
+                verdict_word(f.severity),
+                f.what,
+                f.before,
+                f.after
+            ));
+            if let Some(note) = &f.note {
+                line(format!("{:8}{note}", ""));
+            }
+        }
+    }
+    if shown.len() > TX_SHOWN {
+        line(format!(
+            "{} more transactions in the report",
+            shown.len() - TX_SHOWN
+        ));
+    }
     line(String::new());
+    line(format!(
+        "Verdict: {} ({})",
+        verdict_word(r.verdict),
+        tally(r)
+    ));
+    out
+}
+
+/// Transactions listed in the text and Markdown summaries; the rest are in the report.
+const TX_SHOWN: usize = 20;
+
+/// "1 of 3 members blocked", plus the replayed transactions when there are any.
+fn tally(r: &Report) -> String {
     let blocked = r
         .members
         .iter()
         .filter(|m| m.verdict == Severity::Block)
         .count();
-    line(format!(
-        "Verdict: {} ({} of {} members blocked)",
-        verdict_word(r.verdict),
-        blocked,
-        r.members.len()
-    ));
-    out
+    let mut s = format!("{} of {} members blocked", blocked, r.members.len());
+    if !r.transactions.is_empty() {
+        let tx_blocked = r
+            .transactions
+            .iter()
+            .filter(|t| t.verdict == Severity::Block)
+            .count();
+        s += &format!(
+            ", {} of {} replayed transactions blocked",
+            tx_blocked,
+            r.transactions.len()
+        );
+    }
+    s
+}
+
+/// One sentence on the replayed transactions.
+fn replay_text(r: &Report) -> String {
+    let n = r.transactions.len();
+    let reproduced = r.transactions.iter().filter(|t| t.reproduced).count();
+    format!(
+        "Transactions: {n} transaction(s) from the fleet's traffic, each replayed on the ledger state it saw; on the current code {reproduced} of {n} give the result, events and ledger entries the chain recorded"
+    )
 }
 
 /// The fidelity check summed over all members, when the check was run with verification.
@@ -181,12 +262,28 @@ pub struct CostChange {
 }
 
 pub fn cost_change(r: &Report) -> Option<CostChange> {
+    cost_change_of(
+        r.members
+            .iter()
+            .flat_map(|m| m.calls.iter())
+            .map(|c| (&c.current, &c.candidate)),
+    )
+}
+
+/// The same over the replayed transactions.
+pub fn tx_cost_change(r: &Report) -> Option<CostChange> {
+    cost_change_of(r.transactions.iter().map(|t| (&t.current, &t.candidate)))
+}
+
+fn cost_change_of<'a>(
+    pairs: impl Iterator<Item = (&'a Observation, &'a Observation)>,
+) -> Option<CostChange> {
     let mut out: Option<CostChange> = None;
-    for c in r.members.iter().flat_map(|m| m.calls.iter()) {
-        let (Some(a), Some(b)) = (c.current.cost, c.candidate.cost) else {
+    for (cur, cand) in pairs {
+        let (Some(a), Some(b)) = (cur.cost, cand.cost) else {
             continue;
         };
-        if a.instructions <= 0 || c.current.outcome.is_err() || c.candidate.outcome.is_err() {
+        if a.instructions <= 0 || cur.outcome.is_err() || cand.outcome.is_err() {
             continue;
         }
         let pct = (b.instructions - a.instructions) as f64 * 100.0 / a.instructions as f64;
@@ -207,18 +304,28 @@ pub fn cost_change(r: &Report) -> Option<CostChange> {
     out
 }
 
-fn cost_text(c: &CostChange) -> String {
+/// The cost line, over `what` ("calls" or "replayed transactions").
+fn cost_text(c: &CostChange, what: &str) -> String {
     if c.min_pct == 0.0 && c.max_pct == 0.0 && c.min_fee == 0 && c.max_fee == 0 {
         return format!(
-            "Cost: over {} calls that succeed on both, the candidate needs the same CPU instructions and estimated fees",
+            "Cost: over {} {what} that succeed on both, the candidate needs the same CPU instructions and estimated fees",
             c.calls
         );
     }
-    let pct = |p: f64| format!("{p:+.1}%");
-    let fee = |f: i64| format!("{f:+}");
+    let pct = |p: f64| match format!("{p:+.1}%").as_str() {
+        "+0.0%" | "-0.0%" => "0.0%".to_string(),
+        s => s.to_string(),
+    };
+    let fee = |f: i64| {
+        if f == 0 {
+            "0".to_string()
+        } else {
+            format!("{f:+}")
+        }
+    };
     let range = |a: String, b: String| if a == b { a } else { format!("{a} to {b}") };
     format!(
-        "Cost: over {} calls that succeed on both, the candidate needs {} CPU instructions and {} stroops in estimated fees without rent per call",
+        "Cost: over {} {what} that succeed on both, the candidate's CPU instructions change by {} each and its estimated fee without rent by {} stroops",
         c.calls,
         range(pct(c.min_pct), pct(c.max_pct)),
         range(fee(c.min_fee), fee(c.max_fee)),
@@ -252,17 +359,11 @@ fn cell(s: &str) -> String {
 pub fn render_markdown(r: &Report) -> String {
     use std::fmt::Write;
     let mut s = String::new();
-    let blocked = r
-        .members
-        .iter()
-        .filter(|m| m.verdict == Severity::Block)
-        .count();
     let _ = writeln!(
         s,
-        "### Drydock: {} ({} of {} members blocked)\n",
+        "### Drydock: {} ({})\n",
         verdict_word(r.verdict),
-        blocked,
-        r.members.len()
+        tally(r)
     );
     let _ = writeln!(
         s,
@@ -286,7 +387,13 @@ pub fn render_markdown(r: &Report) -> String {
         let _ = writeln!(s, "{}.", fidelity_text(&v, "`"));
     }
     if let Some(c) = cost_change(r) {
-        let _ = writeln!(s, "{}.", cost_text(&c));
+        let _ = writeln!(s, "{}.", cost_text(&c, "calls"));
+    }
+    if !r.transactions.is_empty() {
+        let _ = writeln!(s, "{}.", replay_text(r));
+        if let Some(c) = tx_cost_change(r) {
+            let _ = writeln!(s, "{}.", cost_text(&c, "replayed transactions"));
+        }
     }
     let _ = writeln!(s);
     for f in r.lifetime.iter().chain(r.interface.iter()) {
@@ -340,6 +447,51 @@ pub fn render_markdown(r: &Report) -> String {
             );
         }
         let _ = writeln!(s, "\n</details>");
+    }
+    let shown: Vec<&TxReport> = r
+        .transactions
+        .iter()
+        .filter(|t| t.verdict != Severity::Info || !t.reproduced)
+        .collect();
+    if !shown.is_empty() {
+        let _ = writeln!(
+            s,
+            "\n| Transaction | Ledger | Call | Verdict | Findings |\n|---|---|---|---|---|"
+        );
+    }
+    for t in shown.iter().take(TX_SHOWN) {
+        let mut what: Vec<String> = t
+            .findings
+            .iter()
+            .filter(|f| f.severity != Severity::Info)
+            .map(|f| cell(&format!("{}: `{}` -> `{}`", f.what, f.before, f.after)))
+            .collect();
+        if !t.reproduced {
+            what.insert(
+                0,
+                cell(&format!(
+                    "current code differs from the chain: {}",
+                    t.differs_from_chain.join("; ")
+                )),
+            );
+        }
+        let _ = writeln!(
+            s,
+            "| `{}` | {} | `{}` {} | {} | {} |",
+            short(&t.hash),
+            t.ledger,
+            short(&t.contract),
+            t.function,
+            verdict_word(t.verdict),
+            what.join("<br>")
+        );
+    }
+    if shown.len() > TX_SHOWN {
+        let _ = writeln!(
+            s,
+            "\n{} more transactions in the report.",
+            shown.len() - TX_SHOWN
+        );
     }
     s
 }

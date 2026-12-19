@@ -1,6 +1,7 @@
 //! A whole check: resolve the fleet, compare interfaces, rehearse every member, report.
 
 use crate::fleet::{self, Executable, Fleet};
+use crate::history::Replay;
 use crate::rehearse::{self, Candidate, Finding, Policy, Severity};
 use crate::report::Report;
 use crate::scenarios::Scenarios;
@@ -9,7 +10,7 @@ use crate::spec;
 use anyhow::{anyhow, bail, Result};
 use std::collections::BTreeSet;
 use std::rc::Rc;
-use stellar_xdr::LedgerEntryData;
+use stellar_xdr::{LedgerEntryData, LedgerKey};
 
 pub struct CheckInput<'a> {
     /// Compare each call on the current code with the network's simulateTransaction.
@@ -20,6 +21,12 @@ pub struct CheckInput<'a> {
     pub candidate: &'a Candidate,
     pub scenarios: &'a Scenarios,
     pub allow_change: &'a [String],
+    /// Also replay up to this many of the fleet's latest transactions (0: none).
+    pub replay: usize,
+    /// How many ledgers back to look for them.
+    pub replay_window: u32,
+    /// Transactions to replay, by hash, as well.
+    pub txs: &'a [String],
 }
 
 /// Entries closer than this to being archived get a warning: about seven days of ledgers.
@@ -63,7 +70,7 @@ fn lifetime(fork: &Fork, fleet: &Fleet, current: [u8; 32]) -> Vec<Finding> {
         }
         let days = u64::from(until.saturating_sub(now)) * 5 / 86_400;
         let what = if until < now {
-            format!("{what} is already archived; it has to be restored before anyone can call it")
+            format!("{what} is already archived; the network restores it, for a fee, in the first transaction that uses it")
         } else {
             format!("{what} is archived after ledger {until}, about {days} day(s) from now; extend it before then")
         };
@@ -138,6 +145,59 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
         );
         members.push(report);
     }
+
+    let mut transactions = Vec::new();
+    if input.replay > 0 || !input.txs.is_empty() {
+        let mut fetched = fork.transactions(input.txs)?;
+        if input.replay > 0 {
+            let addresses: Vec<String> = fleet.members.iter().map(|m| m.address.clone()).collect();
+            for t in fork.recent_transactions(&addresses, input.replay_window, input.replay)? {
+                if !fetched.iter().any(|f| f.hash == t.hash) {
+                    fetched.push(t);
+                }
+            }
+        }
+        fetched.sort_by_key(|t| t.ledger);
+        let replays: Vec<Replay> = fetched
+            .iter()
+            .filter_map(|t| Replay::decode(t).transpose())
+            .collect::<Result<_>>()?;
+        // One batch for every entry the transactions declared, instead of one request each.
+        let keys: BTreeSet<LedgerKey> = replays
+            .iter()
+            .flat_map(|r| r.footprint.iter().cloned())
+            .collect();
+        fork.prefetch(&keys.into_iter().collect::<Vec<_>>())?;
+        let current_code = code_of(fork, current)?;
+        for (i, r) in replays.iter().enumerate() {
+            let t = rehearse::replay_transaction(
+                fork,
+                &fleet,
+                r,
+                &current_code,
+                input.candidate,
+                &policy,
+            )?;
+            eprintln!(
+                "[tx {}/{}] {} {}{}",
+                i + 1,
+                replays.len(),
+                &t.hash[..12],
+                match t.verdict {
+                    Severity::Info => "pass",
+                    Severity::Warn => "warn",
+                    Severity::Block => "block",
+                },
+                if t.reproduced {
+                    ""
+                } else {
+                    " (differs from the chain)"
+                }
+            );
+            transactions.push(t);
+        }
+    }
+
     let errors = fork.rpc_errors();
     if !errors.is_empty() {
         bail!(
@@ -157,6 +217,7 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
         lifetime: lifetime(fork, &fleet, current),
         calls: calls.iter().map(|c| c.label()).collect(),
         members,
+        transactions,
         fleet,
         verdict: Severity::Info,
     }

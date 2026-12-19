@@ -36,6 +36,10 @@ inputs:
     description: "`true` also runs every call on the current code through the RPC's simulateTransaction and checks the fork agrees."
     required: false
     default: "true"
+  replay:
+    description: "How many of the fleet's latest transactions (from the last day) to replay as well, each on the ledger state it saw. `0` turns it off."
+    required: false
+    default: "0"
   fail-on:
     description: "`block` fails the step only on blocked reports; `never` always passes and leaves the decision to `outputs.verdict`."
     required: false
@@ -94,6 +98,7 @@ runs:
         IN_RPC: ${{ inputs.rpc }}
         IN_FAIL_ON: ${{ inputs.fail-on }}
         IN_VERIFY: ${{ inputs.verify }}
+        IN_REPLAY: ${{ inputs.replay }}
       run: |
         mkdir -p "$OUT"
         args=(check --candidate "$IN_CANDIDATE" --rpc "$IN_RPC"
@@ -104,6 +109,7 @@ runs:
         if [ -n "$IN_SCENARIOS" ]; then args+=(--scenarios "$IN_SCENARIOS"); fi
         for f in $IN_ALLOW; do args+=(--allow-change "$f"); done
         if [ "$IN_VERIFY" = true ]; then args+=(--verify); fi
+        if [ "$IN_REPLAY" != 0 ]; then args+=(--replay "$IN_REPLAY"); fi
         set +e
         "$DRYDOCK" "${args[@]}"
         code=$?

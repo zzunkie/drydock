@@ -72,6 +72,18 @@ enum Command {
         /// and check that the fork gives the same result. Needs a live fork.
         #[arg(long, conflicts_with = "offline")]
         verify: bool,
+        /// Also replay up to this many of the fleet's latest successful transactions, found
+        /// through the events its members emitted. Each runs on the ledger state it saw, at
+        /// its own ledger, once on the current code and once with the members it touched on
+        /// the candidate. Offline, the transactions saved with the fork are used.
+        #[arg(long, default_value_t = 0)]
+        replay: usize,
+        /// How many ledgers back to look for transactions to replay (17280 is about a day).
+        #[arg(long, default_value_t = 17_280)]
+        replay_window: u32,
+        /// Also replay this transaction, by hash, the same way. Repeat for several.
+        #[arg(long = "tx")]
+        txs: Vec<String>,
     },
     /// Show the fleet: tag, current code, members and what each one runs.
     Fleet {
@@ -193,6 +205,9 @@ fn run() -> Result<i32> {
             save_fork,
             summary,
             verify,
+            replay,
+            replay_window,
+            txs,
         } => {
             let (fork, state_source) = open_fork(&target)?;
             let fork = Rc::new(fork);
@@ -214,6 +229,9 @@ fn run() -> Result<i32> {
                     candidate: &candidate,
                     scenarios: &scenarios,
                     allow_change: &allow_change,
+                    replay,
+                    replay_window,
+                    txs: &txs,
                 },
                 state_source,
             )?;

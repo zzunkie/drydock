@@ -3,6 +3,8 @@
 #   current             the Wasm the pairs run now
 #   sdk30               Soroswap's source ported to soroban-sdk 30 (examples/soroswap/port-sdk30.patch)
 #   sdk30-contracttype  the port with DataKey as a #[contracttype] enum (contracttype-keys.patch)
+# Each run also replays every transaction that touched a pair in the last day, the same
+# ones for all three: the first run finds them, the other two replay its list.
 name: soroswap
 
 on:
@@ -32,13 +34,16 @@ jobs:
         run: cargo build --release --locked -p drydock
 
       - name: Rehearse the current code
-        run: NAME=current ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
+        run: |
+          NAME=current ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
+          jq -r '.transactions[]?.hash' "$OUT/current.json" > "$OUT/txs.txt"
+          wc -l < "$OUT/txs.txt"
 
       - name: Rehearse the port to soroban-sdk 30
-        run: NAME=sdk30 CANDIDATE="$OUT/pair-sdk30.wasm" ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
+        run: NAME=sdk30 TX_FILE="$OUT/txs.txt" CANDIDATE="$OUT/pair-sdk30.wasm" ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
 
       - name: Rehearse the port with contracttype keys
-        run: NAME=sdk30-contracttype CANDIDATE="$OUT/pair-sdk30-contracttype.wasm" ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
+        run: NAME=sdk30-contracttype TX_FILE="$OUT/txs.txt" CANDIDATE="$OUT/pair-sdk30-contracttype.wasm" ./examples/soroswap/rehearse.sh || [ $? -eq 1 ]
 
       - name: Summary
         if: always()
@@ -54,4 +59,5 @@ jobs:
           path: |
             ${{ env.OUT }}/*.json
             ${{ env.OUT }}/*.md
+            ${{ env.OUT }}/*.txt
             ${{ env.OUT }}/*.wasm

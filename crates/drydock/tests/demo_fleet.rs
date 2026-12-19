@@ -132,6 +132,9 @@ fn rehearse_on(fleet: &DemoFleet, candidate: &str) -> Report {
             candidate: &candidate,
             scenarios: &scenarios(),
             allow_change: &[],
+            replay: 0,
+            replay_window: 0,
+            txs: &[],
         },
         "local test".into(),
     )
@@ -278,6 +281,9 @@ fn standalone_contracts_are_rehearsed_without_a_tag() {
             candidate: &candidate,
             scenarios: &scenarios(),
             allow_change: &[],
+            replay: 0,
+            replay_window: 0,
+            txs: &[],
         },
         "local test".into(),
     )

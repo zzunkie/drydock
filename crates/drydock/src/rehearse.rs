@@ -2,18 +2,22 @@
 //! on the candidate, both on the same forked ledger state, and compare what happened.
 
 use crate::fleet::{self, Executable, Fleet, Member};
+use crate::history::Replay;
 use crate::scval::show;
 use crate::source::{Fork, RunSource};
 use anyhow::{anyhow, Result};
 use serde::Serialize;
+use soroban_sdk::testutils::cost_estimate::{
+    InvocationResourceLimits, NetworkInvocationResourceLimits,
+};
 use soroban_sdk::testutils::{EnvTestConfig, Events, LedgerInfo, SnapshotSourceInput};
 use soroban_sdk::{Address, Bytes, Env, String as SString, Symbol, TryFromVal, Val, Vec as SVec};
 use std::collections::{BTreeMap, BTreeSet};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::rc::Rc;
 use stellar_xdr::{
-    ContractDataEntry, ContractEventBody, ContractExecutable, Hash, LedgerEntry, LedgerEntryData,
-    LedgerKey, ScVal,
+    ContractDataEntry, ContractEvent, ContractEventBody, ContractEventType, ContractExecutable,
+    Hash, LedgerEntry, LedgerEntryData, LedgerKey, ScAddress, ScVal,
 };
 
 /// One call to make against every member.
@@ -159,52 +163,66 @@ fn ledger_info(fork: &Fork) -> LedgerInfo {
     }
 }
 
+type Overrides = BTreeMap<LedgerKey, (LedgerEntry, Option<u32>)>;
+
 /// Ledger overrides that make `member` run `candidate` instead of its current code.
 fn candidate_overrides(
     fork: &Fork,
     fleet: &Fleet,
     member: &Member,
     candidate: &Candidate,
-) -> Result<BTreeMap<LedgerKey, (LedgerEntry, Option<u32>)>> {
+) -> Result<Overrides> {
     let mut out = BTreeMap::new();
-    let (key, live) = match (&member.executable, &fleet.tag) {
+    point_at_candidate(fork, fleet, member, candidate, &mut out)?;
+    Ok(out)
+}
+
+/// Add to `overrides` what makes `member` run `candidate`, starting from the entry
+/// `overrides` already holds for it, if any, and otherwise from the fork.
+fn point_at_candidate(
+    fork: &Fork,
+    fleet: &Fleet,
+    member: &Member,
+    candidate: &Candidate,
+    overrides: &mut Overrides,
+) -> Result<()> {
+    let current = |overrides: &Overrides, key: &LedgerKey, what: &str| {
+        if let Some(hit) = overrides.get(key) {
+            return Ok(hit.clone());
+        }
+        fork.get(key)
+            .map_err(|e| anyhow!(e))?
+            .ok_or_else(|| anyhow!("{what} entry vanished"))
+    };
+    match (&member.executable, &fleet.tag) {
         (Executable::FollowsTag, Some(tag)) => {
             // Point the tag at the candidate. This is exactly what the on-chain upgrade does.
             let key = fleet::tag_key(&tag.owner_sc, &tag.tag)?;
-            let (mut entry, live) = fork
-                .get(&key)
-                .map_err(|e| anyhow!(e))?
-                .ok_or_else(|| anyhow!("tag entry vanished"))?;
+            let (mut entry, live) = current(overrides, &key, "tag")?;
             if let LedgerEntryData::ContractData(ContractDataEntry { val, .. }) = &mut entry.data {
                 *val = ScVal::Bytes(candidate.hash.to_vec().try_into()?);
             }
-            out.insert(key.clone(), (entry, live));
-            return Ok(out);
+            overrides.insert(key, (entry, live));
         }
         (Executable::Wasm { .. }, _) => {
             let key = fleet::instance_key(&member.sc_address);
-            let (entry, live) = fork
-                .get(&key)
-                .map_err(|e| anyhow!(e))?
-                .ok_or_else(|| anyhow!("instance entry vanished"))?;
-            (key, (entry, live))
+            let (mut entry, live) = current(overrides, &key, "instance")?;
+            if let LedgerEntryData::ContractData(ContractDataEntry {
+                val: ScVal::ContractInstance(inst),
+                ..
+            }) = &mut entry.data
+            {
+                inst.executable = ContractExecutable::Wasm(Hash(candidate.hash));
+            }
+            overrides.insert(key, (entry, live));
         }
         (other, _) => {
             return Err(anyhow!(
                 "cannot rehearse a member whose executable is {other:?}"
             ))
         }
-    };
-    let (mut entry, live_until) = live;
-    if let LedgerEntryData::ContractData(ContractDataEntry {
-        val: ScVal::ContractInstance(inst),
-        ..
-    }) = &mut entry.data
-    {
-        inst.executable = ContractExecutable::Wasm(Hash(candidate.hash));
     }
-    out.insert(key, (entry, live_until));
-    Ok(out)
+    Ok(())
 }
 
 fn strkey(env: &Env, a: &Address) -> String {
@@ -223,6 +241,95 @@ fn member_code_hash(fleet: &Fleet, member: &Member) -> Option<[u8; 32]> {
     }
 }
 
+/// A fresh host over `source` at `info`, with `code` uploaded and authorization recorded
+/// instead of enforced.
+fn new_host(source: &Rc<RunSource>, info: LedgerInfo, code: Option<&[u8]>) -> Env {
+    let mut host = Env::from_ledger_snapshot(SnapshotSourceInput {
+        source: source.clone(),
+        ledger_info: Some(info),
+        snapshot: None,
+    });
+    // The SDK writes a test snapshot file when an env is dropped inside a test; a
+    // rehearsal is not a test of ours, so keep the disk clean.
+    host.set_config(EnvTestConfig {
+        capture_snapshot_at_drop: false,
+    });
+    // Both runs install their code the same way, so the metered cost compares the two
+    // Wasm files and not how each code entry got into the ledger.
+    if let Some(code) = code {
+        host.deployer()
+            .upload_contract_wasm(Bytes::from_slice(&host, code));
+    }
+    host.mock_all_auths_allowing_non_root_auth();
+    host
+}
+
+/// Call `function(args)` on `contract` and return the result or the error as text.
+fn invoke(
+    host: &Env,
+    contract: &str,
+    function: &str,
+    call_args: &[ScVal],
+) -> Result<std::result::Result<String, String>> {
+    let contract = Address::from_string(&SString::from_str(host, contract));
+    let mut args: SVec<Val> = SVec::new(host);
+    for a in call_args {
+        args.push_back(
+            Val::try_from_val(host, a).map_err(|e| anyhow!("argument {}: {e:?}", show(a)))?,
+        );
+    }
+    let function = Symbol::new(host, function);
+    let result = catch_unwind(AssertUnwindSafe(|| {
+        host.try_invoke_contract::<Val, soroban_sdk::Error>(&contract, &function, args)
+    }));
+    Ok(match result {
+        Ok(Ok(Ok(v))) => match ScVal::try_from_val(host, &v) {
+            Ok(sc) => Ok(show(&sc)),
+            Err(e) => Ok(format!("<unconvertible {e:?}>")),
+        },
+        Ok(Ok(Err(e))) => Err(format!("result conversion failed: {e:?}")),
+        Ok(Err(Ok(e))) => Err(format!("{e:?}")),
+        Ok(Err(Err(e))) => Err(format!("{e:?}")),
+        Err(_) => Err("host panic".to_string()),
+    })
+}
+
+/// What the last invocation cost, as the host metered it.
+fn metered(host: &Env) -> Option<Cost> {
+    catch_unwind(AssertUnwindSafe(|| {
+        let estimate = host.cost_estimate();
+        Cost {
+            instructions: estimate.resources().instructions,
+            fee: {
+                let f = estimate.fee();
+                f.total - f.persistent_entry_rent - f.temporary_entry_rent
+            },
+        }
+    }))
+    .ok()
+}
+
+fn signers_of(host: &Env) -> BTreeSet<String> {
+    host.auths()
+        .iter()
+        .map(|(addr, _)| strkey(host, addr))
+        .collect()
+}
+
+/// An event as text, `[topics] data`, after the contract that emitted it when `with_contract`.
+fn event_text(e: &ContractEvent, with_contract: bool) -> String {
+    let ContractEventBody::V0(b) = &e.body;
+    let body = format!(
+        "[{}] {}",
+        b.topics.iter().map(show).collect::<Vec<_>>().join(", "),
+        show(&b.data)
+    );
+    match (&e.contract_id, with_contract) {
+        (Some(id), true) => format!("{} {body}", ScAddress::Contract(id.clone())),
+        _ => body,
+    }
+}
+
 fn observe(
     fork: &Rc<Fork>,
     fleet: &Fleet,
@@ -235,89 +342,29 @@ fn observe(
         None => BTreeMap::new(),
     };
     let source = Rc::new(RunSource::new(fork.clone(), overrides));
-    let mut env = Env::from_ledger_snapshot(SnapshotSourceInput {
-        source: source.clone(),
-        ledger_info: Some(ledger_info(fork)),
-        snapshot: None,
-    });
-    // The SDK writes a test snapshot file when an env is dropped inside a test; a
-    // rehearsal is not a test of ours, so keep the disk clean.
-    env.set_config(EnvTestConfig {
-        capture_snapshot_at_drop: false,
-    });
-    // Both runs install their code the same way, so the metered cost compares the two
-    // Wasm files and not how each code entry got into the ledger.
     let code = match candidate {
         Some(c) => Some(c.wasm.clone()),
         None => member_code_hash(fleet, member)
             .map(|h| crate::check::code_of(fork, h))
             .transpose()?,
     };
-    if let Some(code) = code {
-        env.deployer()
-            .upload_contract_wasm(Bytes::from_slice(&env, &code));
-    }
-    env.mock_all_auths_allowing_non_root_auth();
-
-    let contract = Address::from_string(&SString::from_str(&env, &member.address));
-    let mut args: SVec<Val> = SVec::new(&env);
-    for a in &call.args {
-        args.push_back(
-            Val::try_from_val(&env, a).map_err(|e| anyhow!("argument {}: {e:?}", show(a)))?,
-        );
-    }
-    let function = Symbol::new(&env, &call.function);
-
-    let result = catch_unwind(AssertUnwindSafe(|| {
-        env.try_invoke_contract::<Val, soroban_sdk::Error>(&contract, &function, args)
-    }));
-    let outcome = match result {
-        Ok(Ok(Ok(v))) => match ScVal::try_from_val(&env, &v) {
-            Ok(sc) => Ok(show(&sc)),
-            Err(e) => Ok(format!("<unconvertible {e:?}>")),
-        },
-        Ok(Ok(Err(e))) => Err(format!("result conversion failed: {e:?}")),
-        Ok(Err(Ok(e))) => Err(format!("{e:?}")),
-        Ok(Err(Err(e))) => Err(format!("{e:?}")),
-        Err(_) => Err("host panic".to_string()),
-    };
-
-    let cost = catch_unwind(AssertUnwindSafe(|| {
-        let estimate = env.cost_estimate();
-        Cost {
-            instructions: estimate.resources().instructions,
-            fee: {
-                let f = estimate.fee();
-                f.total - f.persistent_entry_rent - f.temporary_entry_rent
-            },
-        }
-    }))
-    .ok();
-
-    let signers = env
-        .auths()
-        .iter()
-        .map(|(addr, _)| strkey(&env, addr))
-        .collect();
+    let host = new_host(&source, ledger_info(fork), code.as_deref());
+    let outcome = invoke(&host, &member.address, &call.function, &call.args)?;
+    let cost = metered(&host);
+    let signers = signers_of(&host);
     let member_id = match &member.sc_address {
         stellar_xdr::ScAddress::Contract(id) => Some(id.clone()),
         _ => None,
     };
-    let events = env
+    let events = host
         .events()
         .all()
         .events()
         .iter()
         .filter(|e| e.contract_id == member_id)
-        .map(|e| match &e.body {
-            ContractEventBody::V0(b) => format!(
-                "[{}] {}",
-                b.topics.iter().map(show).collect::<Vec<_>>().join(", "),
-                show(&b.data)
-            ),
-        })
+        .map(|e| event_text(e, false))
         .collect();
-    let writes = member_writes(&source, &env, member);
+    let writes = member_writes(&source, &host, member);
     let touched = source
         .requested
         .borrow()
@@ -353,7 +400,36 @@ pub fn ledger_key_text(key: &LedgerKey) -> String {
             other => format!("{} {:?}:{}", d.contract, d.durability, show(other)),
         },
         LedgerKey::ContractCode(c) => format!("code {}", hex::encode(c.hash.0)),
+        LedgerKey::Account(a) => format!("{} account", ScAddress::Account(a.account_id.clone())),
+        LedgerKey::Trustline(t) => format!(
+            "{} trustline {}",
+            ScAddress::Account(t.account_id.clone()),
+            asset_text(&t.asset)
+        ),
         other => format!("{other:?}"),
+    }
+}
+
+fn asset_text(a: &stellar_xdr::TrustLineAsset) -> String {
+    use stellar_xdr::TrustLineAsset as A;
+    let code = |c: &[u8]| {
+        String::from_utf8_lossy(c)
+            .trim_end_matches('\0')
+            .to_string()
+    };
+    match a {
+        A::Native => "XLM".into(),
+        A::CreditAlphanum4(x) => format!(
+            "{}:{}",
+            code(&x.asset_code.0),
+            ScAddress::Account(x.issuer.clone())
+        ),
+        A::CreditAlphanum12(x) => format!(
+            "{}:{}",
+            code(&x.asset_code.0),
+            ScAddress::Account(x.issuer.clone())
+        ),
+        A::PoolShare(h) => format!("pool {}", hex::encode(h.0 .0)),
     }
 }
 
@@ -373,8 +449,11 @@ fn member_entry_text(member: &Member, key: &LedgerKey) -> Option<String> {
 }
 
 fn value_text(entry: &LedgerEntry) -> String {
-    let LedgerEntryData::ContractData(d) = &entry.data else {
-        return "<not contract data>".into();
+    let d = match &entry.data {
+        LedgerEntryData::ContractData(d) => d,
+        LedgerEntryData::Account(a) => return format!("balance {}", a.balance),
+        LedgerEntryData::Trustline(t) => return format!("balance {}", t.balance),
+        _ => return "<not contract data>".into(),
     };
     match &d.val {
         // Instance entries carry the executable; compare their storage only.
@@ -693,7 +772,7 @@ pub fn rehearse_member(
         findings.push(Finding {
             severity: Severity::Warn,
             call,
-            what: "reads an archived entry; the network restores it first, for a fee".into(),
+            what: "reads an archived entry, which the network restores as part of the transaction for an extra fee".into(),
             before: key,
             after: "-".into(),
             note: None,
@@ -711,5 +790,267 @@ pub fn rehearse_member(
         findings,
         verified,
         calls: results,
+    })
+}
+
+/// One transaction from the fleet's recent traffic, run again on the ledger state it saw:
+/// once on the current code and once with the fleet members it touched on the candidate.
+#[derive(Debug, Clone, Serialize)]
+pub struct TxReport {
+    pub hash: String,
+    pub ledger: u32,
+    /// The contract the transaction called, and the call.
+    pub contract: String,
+    pub function: String,
+    pub args: std::vec::Vec<String>,
+    /// Fleet members the transaction touched. These run the candidate in its second run.
+    pub members: std::vec::Vec<String>,
+    /// Whether the run on the current code returned what the chain recorded, emitted the
+    /// same events and left the same ledger entries.
+    pub reproduced: bool,
+    /// What differed from the chain when it did not.
+    #[serde(skip_serializing_if = "std::vec::Vec::is_empty")]
+    pub differs_from_chain: std::vec::Vec<String>,
+    pub verdict: Severity,
+    pub findings: std::vec::Vec<Finding>,
+    pub current: Observation,
+    pub candidate: Observation,
+}
+
+/// A replayed entry that is no longer in the fork still needs a TTL. This many ledgers past
+/// the transaction keeps it live for the replay.
+const REPLAY_TTL: u32 = 17_280;
+
+/// How many times mainnet's memory limit the test host may spend, bookkeeping included.
+const SHADOW_ROOM: u64 = 10;
+
+/// The fork as `replay` found it: the entries it changed set back to their earlier values,
+/// the ones it created taken away. Entries it only read stay as the fork has them.
+fn state_before(fork: &Fork, replay: &Replay) -> (Overrides, BTreeSet<LedgerKey>) {
+    let mut overrides = BTreeMap::new();
+    let mut absent = BTreeSet::new();
+    for (key, entry) in &replay.before {
+        match entry {
+            Some(e) => {
+                let live = match key {
+                    LedgerKey::ContractData(_) | LedgerKey::ContractCode(_) => Some(
+                        fork.get(key)
+                            .ok()
+                            .flatten()
+                            .and_then(|(_, l)| l)
+                            .unwrap_or(replay.ledger + REPLAY_TTL),
+                    ),
+                    _ => None,
+                };
+                overrides.insert(key.clone(), (e.clone(), live));
+            }
+            None => {
+                absent.insert(key.clone());
+            }
+        }
+    }
+    (overrides, absent)
+}
+
+/// Entries a replay compares: contract data other than authorization nonces (a replay
+/// records authorization instead of checking signatures, so it never spends a nonce),
+/// accounts and trustlines.
+fn replay_compares(key: &LedgerKey) -> bool {
+    match key {
+        LedgerKey::ContractData(d) => !matches!(d.key, ScVal::LedgerKeyNonce(_)),
+        LedgerKey::Account(_) | LedgerKey::Trustline(_) => true,
+        _ => false,
+    }
+}
+
+/// Fleet members whose instance the transaction declared in its footprint.
+fn touched_members<'a>(fleet: &'a Fleet, replay: &Replay) -> std::vec::Vec<&'a Member> {
+    let footprint: BTreeSet<&LedgerKey> = replay.footprint.iter().collect();
+    fleet
+        .members
+        .iter()
+        .filter(|m| footprint.contains(&fleet::instance_key(&m.sc_address)))
+        .collect()
+}
+
+type EndState = BTreeMap<LedgerKey, Option<LedgerEntryData>>;
+
+/// Run `replay` once, on the current code or with `members` on `candidate`. Also returns
+/// how the entries the chain recorded as changed ended up.
+fn run_replay(
+    fork: &Rc<Fork>,
+    fleet: &Fleet,
+    replay: &Replay,
+    members: &[&Member],
+    current_code: &[u8],
+    candidate: Option<&Candidate>,
+) -> Result<(Observation, EndState)> {
+    let (mut overrides, absent) = state_before(fork, replay);
+    if let Some(c) = candidate {
+        for m in members {
+            point_at_candidate(fork, fleet, m, c, &mut overrides)?;
+        }
+    }
+    let mut source = RunSource::new(fork.clone(), overrides);
+    source.absent = absent;
+    source.sequence = replay.ledger;
+    let source = Rc::new(source);
+    let mut info = ledger_info(fork);
+    info.sequence_number = replay.ledger;
+    info.timestamp = replay.close_time;
+    let code = candidate.map(|c| c.wasm.as_slice()).unwrap_or(current_code);
+    let host = new_host(&source, info, Some(code));
+    // The test host also meters its own bookkeeping (debug events, the record of
+    // authorizations) against a shadow budget the size of the real one, and a transaction
+    // with a deep call tree uses it up. Room for that bookkeeping; mainnet's limits are
+    // still checked on what the transaction itself used.
+    let limits = InvocationResourceLimits::mainnet();
+    host.cost_estimate().budget().reset_limits(
+        limits.instructions as u64,
+        limits.mem_bytes as u64 * SHADOW_ROOM,
+    );
+    let outcome = invoke(
+        &host,
+        &replay.contract.to_string(),
+        &replay.function,
+        &replay.args,
+    )?;
+    let cost = metered(&host);
+    let signers = signers_of(&host);
+    let events = host
+        .events()
+        .all()
+        .events()
+        .iter()
+        .filter(|e| e.type_ == ContractEventType::Contract)
+        .map(|e| event_text(e, true))
+        .collect();
+    let after: BTreeMap<LedgerKey, LedgerEntry> = host
+        .to_ledger_snapshot()
+        .ledger_entries
+        .into_iter()
+        .map(|(k, (e, _))| (*k, *e))
+        .collect();
+    let requested = source.requested.borrow().clone();
+    let mut writes = BTreeMap::new();
+    for key in requested.iter().filter(|k| replay_compares(k)) {
+        let before = source.original(key).map(|e| value_text(&e));
+        let now = after.get(key).map(value_text);
+        if before != now {
+            writes.insert(
+                ledger_key_text(key),
+                now.unwrap_or_else(|| "<removed>".into()),
+            );
+        }
+    }
+    let touched = requested
+        .iter()
+        .filter_map(|k| {
+            members
+                .iter()
+                .find_map(|m| member_entry_text(m, k))
+                .map(|name| (name, source.original(k).is_some()))
+        })
+        .collect();
+    let archived_reads = source
+        .archived
+        .borrow()
+        .iter()
+        .map(ledger_key_text)
+        .collect();
+    let end = replay
+        .after
+        .keys()
+        .map(|k| (k.clone(), after.get(k).map(|e| e.data.clone())))
+        .collect();
+    Ok((
+        Observation {
+            outcome,
+            signers,
+            events,
+            writes,
+            archived_reads,
+            touched,
+            reads: requested,
+            cost,
+        },
+        end,
+    ))
+}
+
+/// How the run on the current code differs from what the chain recorded.
+fn chain_differences(replay: &Replay, cur: &Observation, end: &EndState) -> std::vec::Vec<String> {
+    let mut out = std::vec::Vec::new();
+    match (&cur.outcome, &replay.return_value) {
+        (Err(e), _) => out.push(format!("fails on the current code: {e}")),
+        (Ok(a), Some(b)) if *a != show(b) => {
+            out.push(format!("returns {a}; the chain recorded {}", show(b)))
+        }
+        _ => {}
+    }
+    let chain: std::vec::Vec<String> = replay.events.iter().map(|e| event_text(e, true)).collect();
+    if chain != cur.events {
+        out.push(format!(
+            "emits {} event(s) that differ from the {} the chain recorded",
+            cur.events.len(),
+            chain.len()
+        ));
+    }
+    let differing = replay
+        .after
+        .iter()
+        .filter(|(k, v)| {
+            replay_compares(k)
+                && end.get(*k).cloned().flatten() != v.as_ref().map(|e| e.data.clone())
+        })
+        .count();
+    if differing > 0 {
+        out.push(format!(
+            "leaves {differing} ledger entr{} different from the chain's",
+            if differing == 1 { "y" } else { "ies" }
+        ));
+    }
+    out
+}
+
+pub fn replay_transaction(
+    fork: &Rc<Fork>,
+    fleet: &Fleet,
+    replay: &Replay,
+    current_code: &[u8],
+    candidate: &Candidate,
+    policy: &Policy,
+) -> Result<TxReport> {
+    let members = touched_members(fleet, replay);
+    let (current, end) = run_replay(fork, fleet, replay, &members, current_code, None)?;
+    let differs = chain_differences(replay, &current, &end);
+    let (cand, _) = run_replay(fork, fleet, replay, &members, current_code, Some(candidate))?;
+    let call = Call {
+        function: replay.function.clone(),
+        args: replay.args.clone(),
+    };
+    let label = format!("tx {}", &replay.hash[..12]);
+    let mut findings = compare(&call, &current, &cand, policy);
+    for f in &mut findings {
+        f.call = label.clone();
+    }
+    let verdict = findings
+        .iter()
+        .map(|f| f.severity)
+        .max()
+        .unwrap_or(Severity::Info);
+    Ok(TxReport {
+        hash: replay.hash.clone(),
+        ledger: replay.ledger,
+        contract: replay.contract.to_string(),
+        function: replay.function.clone(),
+        args: replay.args.iter().map(show).collect(),
+        members: members.iter().map(|m| m.address.clone()).collect(),
+        reproduced: differs.is_empty(),
+        differs_from_chain: differs,
+        verdict,
+        findings,
+        current,
+        candidate: cand,
     })
 }

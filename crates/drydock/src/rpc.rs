@@ -81,6 +81,62 @@ struct RawSimResult {
     xdr: String,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawEvents {
+    #[serde(default)]
+    events: Vec<RawEvent>,
+    #[serde(default)]
+    cursor: Option<String>,
+    latest_ledger: u32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawEvent {
+    ledger: u32,
+    tx_hash: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Health {
+    pub oldest_ledger: u32,
+    pub latest_ledger: u32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RawTransaction {
+    status: String,
+    #[serde(default)]
+    ledger: Option<u32>,
+    #[serde(default)]
+    created_at: Option<Value>,
+    #[serde(default)]
+    envelope_xdr: Option<String>,
+    #[serde(default)]
+    result_meta_xdr: Option<String>,
+}
+
+/// getEvents takes at most this many filters, each with at most this many contracts.
+const EVENT_FILTERS: usize = 5;
+const CONTRACTS_PER_FILTER: usize = 5;
+
+/// A successful transaction as RPC returned it. Saved with the fork, so a replay of real
+/// traffic runs offline too.
+#[derive(Debug, Clone, serde::Serialize, Deserialize)]
+pub struct FetchedTx {
+    pub hash: String,
+    pub ledger: u32,
+    /// Close time of the transaction's ledger, in seconds since the epoch.
+    pub close_time: u64,
+    /// `TransactionEnvelope`, base64 XDR.
+    pub envelope: String,
+    /// `TransactionMeta`, base64 XDR.
+    pub meta: String,
+}
+
 /// What the network's own simulation of one contract call returned.
 #[derive(Debug, Clone)]
 pub struct Simulated {
@@ -151,6 +207,82 @@ impl Rpc {
 
     pub fn latest_ledger(&self) -> Result<LatestLedger> {
         self.call("getLatestLedger", json!({}))
+    }
+
+    pub fn health(&self) -> Result<Health> {
+        self.call("getHealth", json!({}))
+    }
+
+    /// Transactions from ledger `start` on in which any of `contracts` emitted an event,
+    /// as (ledger, hash), oldest first, each once.
+    pub fn event_transactions(
+        &self,
+        contracts: &[String],
+        start: u32,
+    ) -> Result<Vec<(u32, String)>> {
+        let mut out = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        for chunk in contracts.chunks(EVENT_FILTERS * CONTRACTS_PER_FILTER) {
+            let filters: Vec<Value> = chunk
+                .chunks(CONTRACTS_PER_FILTER)
+                .map(|ids| json!({"type": "contract", "contractIds": ids}))
+                .collect();
+            let mut page =
+                json!({"startLedger": start, "filters": filters, "pagination": {"limit": 1000}});
+            let mut last_cursor = None;
+            loop {
+                let raw: RawEvents = self.call("getEvents", page)?;
+                for e in &raw.events {
+                    if seen.insert(e.tx_hash.clone()) {
+                        out.push((e.ledger, e.tx_hash.clone()));
+                    }
+                }
+                // Each response scans a bounded range of ledgers. The cursor is a TOID whose
+                // high 32 bits are the ledger it stopped at.
+                let Some(cursor) = raw.cursor else { break };
+                let at = cursor
+                    .split('-')
+                    .next()
+                    .and_then(|t| t.parse::<u64>().ok())
+                    .map(|t| (t >> 32) as u32)
+                    .unwrap_or(raw.latest_ledger);
+                if at + 1 >= raw.latest_ledger || last_cursor.as_ref() == Some(&cursor) {
+                    break;
+                }
+                page = json!({"filters": filters, "pagination": {"cursor": cursor, "limit": 1000}});
+                last_cursor = Some(cursor);
+            }
+        }
+        out.sort();
+        Ok(out)
+    }
+
+    /// A transaction by hash, if RPC still has it and it succeeded.
+    pub fn transaction(&self, hash: &str) -> Result<Option<FetchedTx>> {
+        let raw: RawTransaction = self.call("getTransaction", json!({ "hash": hash }))?;
+        if raw.status != "SUCCESS" {
+            return Ok(None);
+        }
+        let close_time = match &raw.created_at {
+            Some(Value::String(s)) => s.parse().ok(),
+            Some(Value::Number(n)) => n.as_u64(),
+            _ => None,
+        };
+        match (
+            raw.ledger,
+            close_time,
+            raw.envelope_xdr,
+            raw.result_meta_xdr,
+        ) {
+            (Some(ledger), Some(close_time), Some(envelope), Some(meta)) => Ok(Some(FetchedTx {
+                hash: hash.to_string(),
+                ledger,
+                close_time,
+                envelope,
+                meta,
+            })),
+            _ => bail!("getTransaction {hash} returned an incomplete transaction"),
+        }
     }
 
     /// Fetch entries for `keys`. Keys that do not exist (or were evicted) are simply absent.
