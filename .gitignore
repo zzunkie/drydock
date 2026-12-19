@@ -1,0 +1,10 @@
+target/
+/artifacts/
+/.demo-keys/
+/.drydock/
+*.log
+node_modules/
+.env
+.env.*
+.DS_Store
+test_snapshots/

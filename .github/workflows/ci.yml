@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      STELLAR_CLI_VERSION: 30.0.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add wasm32v1-none
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            contracts -> target
+
+      - name: Stellar CLI
+        run: |
+          curl -fsSL "https://github.com/stellar/stellar-cli/releases/download/v${STELLAR_CLI_VERSION}/stellar-cli-${STELLAR_CLI_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /usr/local/bin stellar
+          stellar --version
+
+      - name: Build contracts and every candidate
+        run: ./scripts/build-contracts.sh
+
+      - name: Fleet manager tests
+        run: cd contracts && cargo test
+
+      - name: Drydock tests
+        run: cargo test
+
+      - name: Every demo candidate has the same contract spec as v1
+        run: |
+          base=$(stellar contract info interface --wasm artifacts/demo-vault/v1.wasm --output json | sha256sum)
+          for w in artifacts/demo-vault/v2-*.wasm; do
+            [ "$(stellar contract info interface --wasm "$w" --output json | sha256sum)" = "$base" ] || { echo "$w spec differs"; exit 1; }
+          done
+          echo "all candidates share v1's spec"

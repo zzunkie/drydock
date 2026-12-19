@@ -1,0 +1,525 @@
+//! Run the same calls against each member twice, once on the code it runs today and once
+//! on the candidate, both on the same forked ledger state, and compare what happened.
+
+use crate::fleet::{self, Executable, Fleet, Member};
+use crate::scval::show;
+use crate::source::{Fork, RunSource};
+use anyhow::{anyhow, Result};
+use serde::Serialize;
+use soroban_sdk::testutils::{EnvTestConfig, Events, LedgerInfo, SnapshotSourceInput};
+use soroban_sdk::{Address, Bytes, Env, String as SString, Symbol, TryFromVal, Val, Vec as SVec};
+use std::collections::{BTreeMap, BTreeSet};
+use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::rc::Rc;
+use stellar_xdr::{
+    ContractDataEntry, ContractEventBody, ContractExecutable, Hash, LedgerEntry, LedgerEntryData,
+    LedgerKey, ScVal,
+};
+
+/// One call to make against every member.
+#[derive(Debug, Clone, Serialize)]
+pub struct Call {
+    pub function: String,
+    #[serde(serialize_with = "ser_args")]
+    pub args: Vec<ScVal>,
+}
+
+fn ser_args<S: serde::Serializer>(args: &[ScVal], s: S) -> Result<S::Ok, S::Error> {
+    s.collect_seq(args.iter().map(show))
+}
+
+impl Call {
+    pub fn label(&self) -> String {
+        format!(
+            "{}({})",
+            self.function,
+            self.args.iter().map(show).collect::<Vec<_>>().join(", ")
+        )
+    }
+}
+
+pub struct Candidate {
+    pub wasm: std::vec::Vec<u8>,
+    pub hash: [u8; 32],
+}
+
+impl Candidate {
+    pub fn new(wasm: std::vec::Vec<u8>) -> Self {
+        use sha2::{Digest, Sha256};
+        let hash = Sha256::digest(&wasm).into();
+        Self { wasm, hash }
+    }
+}
+
+/// What one call did on one version of the code.
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+pub struct Observation {
+    /// `Ok(result)` or `Err(error)`, both as short text.
+    pub outcome: std::result::Result<String, String>,
+    /// Addresses whose authorization the call required.
+    pub signers: BTreeSet<String>,
+    /// Events the member emitted, as text.
+    pub events: std::vec::Vec<String>,
+    /// Storage entries of the member the call changed: key -> new value (or "<removed>").
+    pub writes: BTreeMap<String, String>,
+    /// Entries the call read that are archived on the network.
+    #[serde(skip_serializing_if = "std::vec::Vec::is_empty")]
+    pub archived_reads: std::vec::Vec<String>,
+    /// Storage keys of the member the call touched -> whether the entry existed before it.
+    pub touched: BTreeMap<String, bool>,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq, PartialOrd, Ord)]
+#[serde(rename_all = "lowercase")]
+pub enum Severity {
+    Info,
+    Warn,
+    Block,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Finding {
+    pub severity: Severity,
+    pub call: String,
+    pub what: String,
+    pub before: String,
+    pub after: String,
+    /// Evidence that helps explain the finding, when there is some.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct CallResult {
+    pub call: String,
+    pub current: Observation,
+    pub candidate: Observation,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct MemberReport {
+    pub address: String,
+    pub executable: Executable,
+    pub verdict: Severity,
+    pub findings: std::vec::Vec<Finding>,
+    pub calls: std::vec::Vec<CallResult>,
+}
+
+pub struct Policy {
+    /// Functions whose result is expected to change (for example `version`).
+    pub allow_changed: BTreeSet<String>,
+}
+
+fn ledger_info(fork: &Fork) -> LedgerInfo {
+    let d = soroban_ledger_snapshot::LedgerSnapshot::default();
+    LedgerInfo {
+        protocol_version: fork.ledger.protocol_version,
+        sequence_number: fork.ledger.sequence_number,
+        timestamp: fork.ledger.timestamp,
+        network_id: fork.ledger.network_id(),
+        base_reserve: 100,
+        min_temp_entry_ttl: d.min_temp_entry_ttl,
+        min_persistent_entry_ttl: d.min_persistent_entry_ttl,
+        max_entry_ttl: d.max_entry_ttl,
+    }
+}
+
+/// Ledger overrides that make `member` run `candidate` instead of its current code.
+fn candidate_overrides(
+    fork: &Fork,
+    fleet: &Fleet,
+    member: &Member,
+    candidate: &Candidate,
+) -> Result<BTreeMap<LedgerKey, (LedgerEntry, Option<u32>)>> {
+    let mut out = BTreeMap::new();
+    let (key, live) = match (&member.executable, &fleet.tag) {
+        (Executable::FollowsTag, Some(tag)) => {
+            // Point the tag at the candidate. This is exactly what the on-chain upgrade does.
+            let key = fleet::tag_key(&tag.owner_sc, &tag.tag)?;
+            let (mut entry, live) = fork
+                .get(&key)
+                .map_err(|e| anyhow!(e))?
+                .ok_or_else(|| anyhow!("tag entry vanished"))?;
+            if let LedgerEntryData::ContractData(ContractDataEntry { val, .. }) = &mut entry.data {
+                *val = ScVal::Bytes(candidate.hash.to_vec().try_into()?);
+            }
+            out.insert(key.clone(), (entry, live));
+            return Ok(out);
+        }
+        (Executable::Wasm { .. }, _) => {
+            let key = fleet::instance_key(&member.sc_address);
+            let (entry, live) = fork
+                .get(&key)
+                .map_err(|e| anyhow!(e))?
+                .ok_or_else(|| anyhow!("instance entry vanished"))?;
+            (key, (entry, live))
+        }
+        (other, _) => {
+            return Err(anyhow!(
+                "cannot rehearse a member whose executable is {other:?}"
+            ))
+        }
+    };
+    let (mut entry, live_until) = live;
+    if let LedgerEntryData::ContractData(ContractDataEntry {
+        val: ScVal::ContractInstance(inst),
+        ..
+    }) = &mut entry.data
+    {
+        inst.executable = ContractExecutable::Wasm(Hash(candidate.hash));
+    }
+    out.insert(key, (entry, live_until));
+    Ok(out)
+}
+
+fn strkey(env: &Env, a: &Address) -> String {
+    match ScVal::try_from_val(env, &a.to_val()) {
+        Ok(ScVal::Address(sc)) => sc.to_string(),
+        _ => "<address>".into(),
+    }
+}
+
+fn observe(
+    fork: &Rc<Fork>,
+    fleet: &Fleet,
+    member: &Member,
+    call: &Call,
+    candidate: Option<&Candidate>,
+) -> Result<Observation> {
+    let overrides = match candidate {
+        Some(c) => candidate_overrides(fork, fleet, member, c)?,
+        None => BTreeMap::new(),
+    };
+    let source = Rc::new(RunSource::new(fork.clone(), overrides));
+    let mut env = Env::from_ledger_snapshot(SnapshotSourceInput {
+        source: source.clone(),
+        ledger_info: Some(ledger_info(fork)),
+        snapshot: None,
+    });
+    // The SDK writes a test snapshot file when an env is dropped inside a test; a
+    // rehearsal is not a test of ours, so keep the disk clean.
+    env.set_config(EnvTestConfig {
+        capture_snapshot_at_drop: false,
+    });
+    if let Some(c) = candidate {
+        env.deployer()
+            .upload_contract_wasm(Bytes::from_slice(&env, &c.wasm));
+    }
+    env.mock_all_auths_allowing_non_root_auth();
+
+    let contract = Address::from_string(&SString::from_str(&env, &member.address));
+    let mut args: SVec<Val> = SVec::new(&env);
+    for a in &call.args {
+        args.push_back(
+            Val::try_from_val(&env, a).map_err(|e| anyhow!("argument {}: {e:?}", show(a)))?,
+        );
+    }
+    let function = Symbol::new(&env, &call.function);
+
+    let result = catch_unwind(AssertUnwindSafe(|| {
+        env.try_invoke_contract::<Val, soroban_sdk::Error>(&contract, &function, args)
+    }));
+    let outcome = match result {
+        Ok(Ok(Ok(v))) => match ScVal::try_from_val(&env, &v) {
+            Ok(sc) => Ok(show(&sc)),
+            Err(e) => Ok(format!("<unconvertible {e:?}>")),
+        },
+        Ok(Ok(Err(e))) => Err(format!("result conversion failed: {e:?}")),
+        Ok(Err(Ok(e))) => Err(format!("{e:?}")),
+        Ok(Err(Err(e))) => Err(format!("{e:?}")),
+        Err(_) => Err("host panic".to_string()),
+    };
+
+    let signers = env
+        .auths()
+        .iter()
+        .map(|(addr, _)| strkey(&env, addr))
+        .collect();
+    let member_id = match &member.sc_address {
+        stellar_xdr::ScAddress::Contract(id) => Some(id.clone()),
+        _ => None,
+    };
+    let events = env
+        .events()
+        .all()
+        .events()
+        .iter()
+        .filter(|e| e.contract_id == member_id)
+        .map(|e| match &e.body {
+            ContractEventBody::V0(b) => format!(
+                "[{}] {}",
+                b.topics.iter().map(show).collect::<Vec<_>>().join(", "),
+                show(&b.data)
+            ),
+        })
+        .collect();
+    let writes = member_writes(&source, &env, member);
+    let touched = source
+        .requested
+        .borrow()
+        .iter()
+        .filter_map(|k| {
+            member_entry_text(member, k).map(|name| (name, source.original(k).is_some()))
+        })
+        .collect();
+    let archived_reads = source
+        .archived
+        .borrow()
+        .iter()
+        .map(|k| format!("{k:?}"))
+        .collect();
+    Ok(Observation {
+        outcome,
+        signers,
+        events,
+        writes,
+        archived_reads,
+        touched,
+    })
+}
+
+/// `member`'s contract data entry as (key, value) text, or None for anything else.
+fn member_entry_text(member: &Member, key: &LedgerKey) -> Option<String> {
+    let LedgerKey::ContractData(kd) = key else {
+        return None;
+    };
+    if kd.contract != member.sc_address {
+        return None;
+    }
+    let key_text = match &kd.key {
+        ScVal::LedgerKeyContractInstance => "<instance>".to_string(),
+        other => show(other),
+    };
+    Some(format!("{:?}:{key_text}", kd.durability))
+}
+
+fn value_text(entry: &LedgerEntry) -> String {
+    let LedgerEntryData::ContractData(d) = &entry.data else {
+        return "<not contract data>".into();
+    };
+    match &d.val {
+        // Instance entries carry the executable; compare their storage only.
+        ScVal::ContractInstance(inst) => match &inst.storage {
+            Some(m) => show(&ScVal::Map(Some(m.clone()))),
+            None => "{}".into(),
+        },
+        other => show(other),
+    }
+}
+
+/// What the call changed in `member`'s storage: every key the host touched whose value
+/// after the call differs from what the run started with.
+fn member_writes(source: &RunSource, env: &Env, member: &Member) -> BTreeMap<String, String> {
+    let after: BTreeMap<LedgerKey, LedgerEntry> = env
+        .to_ledger_snapshot()
+        .ledger_entries
+        .into_iter()
+        .map(|(k, (e, _))| (*k, *e))
+        .collect();
+    let mut writes = BTreeMap::new();
+    for key in source.requested.borrow().iter() {
+        let Some(name) = member_entry_text(member, key) else {
+            continue;
+        };
+        let before = source.original(key).map(|e| value_text(&e));
+        let now = after.get(key).map(value_text);
+        if before != now {
+            writes.insert(name, now.unwrap_or_else(|| "<removed>".into()));
+        }
+    }
+    writes
+}
+
+/// Which of the member's storage keys the failing candidate run went for, so a renamed
+/// key or a value that no longer decodes is visible instead of only a host error.
+fn failure_note(cur: &Observation, cand: &Observation) -> Option<String> {
+    let list = |keys: std::vec::Vec<&String>| {
+        keys.iter()
+            .map(|k| k.as_str())
+            .collect::<std::vec::Vec<_>>()
+            .join(", ")
+    };
+    let missing: std::vec::Vec<&String> = cand
+        .touched
+        .iter()
+        .filter(|(k, existed)| !**existed && !cur.touched.contains_key(*k))
+        .map(|(k, _)| k)
+        .collect();
+    if !missing.is_empty() {
+        return Some(format!(
+            "the candidate looked up {}, which this member does not have",
+            list(missing)
+        ));
+    }
+    let read: std::vec::Vec<&String> = cand
+        .touched
+        .iter()
+        .filter(|(k, existed)| **existed && k.as_str() != "Persistent:<instance>")
+        .map(|(k, _)| k)
+        .collect();
+    (!read.is_empty()).then(|| format!("the candidate read {} and then failed", list(read)))
+}
+
+fn compare(
+    call: &Call,
+    cur: &Observation,
+    cand: &Observation,
+    policy: &Policy,
+) -> std::vec::Vec<Finding> {
+    let label = call.label();
+    let finding = |severity, what: &str, before: String, after: String| Finding {
+        severity,
+        call: label.clone(),
+        what: what.to_string(),
+        before,
+        after,
+        note: None,
+    };
+    if let (Ok(a), Err(b)) = (&cur.outcome, &cand.outcome) {
+        // Nothing else the failed call did (or skipped) is worth reporting.
+        let mut f = finding(
+            Severity::Block,
+            "call fails on the candidate",
+            a.clone(),
+            b.clone(),
+        );
+        f.note = failure_note(cur, cand);
+        return vec![f];
+    }
+    let mut f = std::vec::Vec::new();
+    let mut add = |severity, what: &str, before: String, after: String| {
+        f.push(finding(severity, what, before, after))
+    };
+    let allowed = policy.allow_changed.contains(&call.function);
+    match (&cur.outcome, &cand.outcome) {
+        (Err(a), Ok(b)) => add(
+            Severity::Warn,
+            "call that failed now succeeds",
+            a.clone(),
+            b.clone(),
+        ),
+        (Err(a), Err(b)) if a != b => add(
+            Severity::Warn,
+            "call fails differently",
+            a.clone(),
+            b.clone(),
+        ),
+        (Ok(a), Ok(b)) if a != b => add(
+            if allowed {
+                Severity::Info
+            } else {
+                Severity::Block
+            },
+            if allowed {
+                "result changed (allowed)"
+            } else {
+                "result changed"
+            },
+            a.clone(),
+            b.clone(),
+        ),
+        _ => {}
+    }
+    for s in cur.signers.difference(&cand.signers) {
+        add(
+            Severity::Block,
+            "authorization no longer required",
+            s.clone(),
+            "-".into(),
+        );
+    }
+    for s in cand.signers.difference(&cur.signers) {
+        add(
+            Severity::Warn,
+            "new authorization required",
+            "-".into(),
+            s.clone(),
+        );
+    }
+    if cur.events != cand.events && !allowed {
+        add(
+            Severity::Warn,
+            "events changed",
+            cur.events.join("; "),
+            cand.events.join("; "),
+        );
+    }
+    if cur.writes != cand.writes && !allowed && cur.outcome.is_ok() && cand.outcome.is_ok() {
+        let fmt = |w: &BTreeMap<String, String>| {
+            w.iter()
+                .map(|(k, v)| format!("{k} = {v}"))
+                .collect::<Vec<_>>()
+                .join("; ")
+        };
+        add(
+            Severity::Block,
+            "stored state differs",
+            fmt(&cur.writes),
+            fmt(&cand.writes),
+        );
+    }
+    f
+}
+
+pub fn rehearse_member(
+    fork: &Rc<Fork>,
+    fleet: &Fleet,
+    member: &Member,
+    calls: &[Call],
+    candidate: &Candidate,
+    policy: &Policy,
+) -> Result<MemberReport> {
+    let mut findings = std::vec::Vec::new();
+    let mut results = std::vec::Vec::new();
+    match &member.executable {
+        Executable::FollowsTag | Executable::Wasm { .. } => {}
+        other => {
+            return Ok(MemberReport {
+                address: member.address.clone(),
+                executable: other.clone(),
+                verdict: Severity::Block,
+                findings: vec![Finding {
+                    severity: Severity::Block,
+                    call: "-".into(),
+                    what: "member does not run the tag's code, so this upgrade would not reach it as expected".into(),
+                    before: format!("{other:?}"),
+                    after: "-".into(),
+                    note: None,
+                }],
+                calls: vec![],
+            })
+        }
+    }
+    for call in calls {
+        let current = observe(fork, fleet, member, call, None)?;
+        let cand = observe(fork, fleet, member, call, Some(candidate))?;
+        findings.extend(compare(call, &current, &cand, policy));
+        for k in &current.archived_reads {
+            findings.push(Finding {
+                severity: Severity::Warn,
+                call: call.label(),
+                what: "reads an archived entry (the network restores it, for a fee)".into(),
+                before: k.clone(),
+                after: "-".into(),
+                note: None,
+            });
+        }
+        results.push(CallResult {
+            call: call.label(),
+            current,
+            candidate: cand,
+        });
+    }
+    let verdict = findings
+        .iter()
+        .map(|f| f.severity)
+        .max()
+        .unwrap_or(Severity::Info);
+    Ok(MemberReport {
+        address: member.address.clone(),
+        executable: member.executable.clone(),
+        verdict,
+        findings,
+        calls: results,
+    })
+}

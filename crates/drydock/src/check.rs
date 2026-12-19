@@ -1,0 +1,99 @@
+//! A whole check: resolve the fleet, compare interfaces, rehearse every member, report.
+
+use crate::fleet::{self, Executable, Fleet};
+use crate::rehearse::{self, Candidate, Policy, Severity};
+use crate::report::Report;
+use crate::scenarios::Scenarios;
+use crate::source::Fork;
+use crate::spec;
+use anyhow::{anyhow, bail, Result};
+use std::collections::BTreeSet;
+use std::rc::Rc;
+use stellar_xdr::LedgerEntryData;
+
+pub struct CheckInput<'a> {
+    pub manager: Option<&'a str>,
+    pub tag: Option<&'a str>,
+    pub members: &'a [String],
+    pub candidate: &'a Candidate,
+    pub scenarios: &'a Scenarios,
+    pub allow_change: &'a [String],
+}
+
+pub fn code_of(fork: &Fork, hash: [u8; 32]) -> Result<Vec<u8>> {
+    let (entry, _) = fork
+        .get(&fleet::code_key(hash))
+        .map_err(|e| anyhow!(e))?
+        .ok_or_else(|| anyhow!("Wasm {} is not on the ledger", hex::encode(hash)))?;
+    match entry.data {
+        LedgerEntryData::ContractCode(c) => Ok(c.code.to_vec()),
+        _ => bail!("code entry is not contract code"),
+    }
+}
+
+/// The code the fleet runs today: the tag's hash, or the first member's own Wasm.
+pub fn current_hash(f: &Fleet) -> Result<[u8; 32]> {
+    if let Some(t) = &f.tag {
+        return Ok(t.hash_bytes);
+    }
+    for m in &f.members {
+        if let Executable::Wasm { hash } = &m.executable {
+            let mut out = [0u8; 32];
+            hex::decode_to_slice(hash, &mut out)?;
+            return Ok(out);
+        }
+    }
+    bail!("none of the members runs plain Wasm, and no tag was given")
+}
+
+pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<Report> {
+    let fleet = fleet::resolve(fork, input.manager, input.tag, input.members)?;
+    let current = current_hash(&fleet)?;
+    let current_iface = spec::read(&code_of(fork, current)?)?;
+    let candidate_iface = spec::read(&input.candidate.wasm)?;
+
+    let mut calls = Vec::new();
+    if input.scenarios.include_getters {
+        calls.extend(spec::default_calls(&current_iface, &candidate_iface));
+    }
+    calls.extend(input.scenarios.calls()?);
+    let mut allow: BTreeSet<String> = input.scenarios.allow_changed.iter().cloned().collect();
+    allow.extend(input.allow_change.iter().cloned());
+    let policy = Policy {
+        allow_changed: allow,
+    };
+
+    let mut members = Vec::new();
+    for m in &fleet.members {
+        members.push(rehearse::rehearse_member(
+            fork,
+            &fleet,
+            m,
+            &calls,
+            input.candidate,
+            &policy,
+        )?);
+    }
+    let errors = fork.rpc_errors();
+    if !errors.is_empty() {
+        bail!(
+            "RPC failed during the rehearsal, results would be incomplete: {}",
+            errors[0]
+        );
+    }
+    Ok(Report {
+        drydock_version: env!("CARGO_PKG_VERSION"),
+        network_passphrase: fork.ledger.network_passphrase.clone(),
+        ledger: fork.ledger.sequence_number,
+        state_source,
+        current_wasm: hex::encode(current),
+        candidate_wasm: hex::encode(input.candidate.hash),
+        spec_identical: current_iface.raw == candidate_iface.raw,
+        interface: spec::compare(&current_iface, &candidate_iface),
+        calls: calls.iter().map(|c| c.label()).collect(),
+        members,
+        fleet,
+        verdict: Severity::Info,
+    }
+    .finish())
+}

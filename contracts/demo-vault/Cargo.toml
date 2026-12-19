@@ -1,0 +1,25 @@
+[package]
+name = "demo-vault"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Small fee vault used to demonstrate upgrade candidates. Each feature builds one candidate."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+# Candidates for the v1 -> v2 upgrade. Build at most one at a time.
+v2-compatible = []
+v2-enum-reorder = []
+v2-key-rename = []
+v2-required-field = []
+v2-fee-regression = []
+v2-auth-regression = []
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

@@ -1,0 +1,15 @@
+[package]
+name = "fleet-manager"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Owns a CAP-85 executable tag and only moves it after a checker approves the exact upgrade."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

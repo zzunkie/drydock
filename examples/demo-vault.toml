@@ -1,0 +1,18 @@
+# Calls Drydock makes against every demo vault, on the current code and on the candidate.
+# Every zero-argument function (balance, owner, version, ...) is called as well.
+
+# The candidate is expected to report a new version number.
+allow_changed = ["version"]
+
+[[call]]
+fn = "quote"
+args = [{ i128 = "100" }]
+
+# Small withdrawal: the owner must still have to sign.
+[[call]]
+fn = "withdraw"
+args = [{ i128 = "50" }]
+
+[[call]]
+fn = "withdraw"
+args = [{ i128 = "100" }]

@@ -1,0 +1,333 @@
+//! Ledger state for local rehearsals.
+//!
+//! The host asks for ledger entries as it runs. [`Fork`] answers from RPC the first time
+//! a key is asked for and caches the answer, so every rehearsal of the same fork sees
+//! the same state, and the cache can be written out and replayed offline later.
+
+use crate::rpc::{FetchedEntry, Rpc};
+use anyhow::{Context, Result};
+use soroban_ledger_snapshot::LedgerSnapshot;
+use soroban_sdk::testutils::{HostError, SnapshotSource};
+use soroban_sdk::xdr::{LedgerEntry, LedgerKey, ScErrorCode, ScErrorType};
+use std::cell::RefCell;
+use std::collections::BTreeMap;
+use std::path::Path;
+use std::rc::Rc;
+
+type Cached = Option<(LedgerEntry, Option<u32>)>;
+
+/// Where a fork reads entries it has not seen yet.
+pub trait Upstream {
+    fn fetch(&self, keys: &[LedgerKey]) -> Result<Vec<FetchedEntry>>;
+}
+
+impl Upstream for Rpc {
+    fn fetch(&self, keys: &[LedgerKey]) -> Result<Vec<FetchedEntry>> {
+        Ok(self.ledger_entries(keys)?.0)
+    }
+}
+
+/// A ledger snapshot served one key at a time, the way RPC serves the network. Tests use
+/// it so a local fleet goes through the same lazy path as a live fork.
+pub struct SnapshotUpstream(BTreeMap<LedgerKey, (LedgerEntry, Option<u32>)>);
+
+impl Upstream for SnapshotUpstream {
+    fn fetch(&self, keys: &[LedgerKey]) -> Result<Vec<FetchedEntry>> {
+        Ok(keys
+            .iter()
+            .filter_map(|k| {
+                self.0.get(k).map(|(e, live)| FetchedEntry {
+                    key: k.clone(),
+                    entry: e.clone(),
+                    live_until: *live,
+                })
+            })
+            .collect())
+    }
+}
+
+/// Shared state cache for one fork, filled lazily from its upstream.
+pub struct Fork {
+    upstream: Option<Box<dyn Upstream>>,
+    cache: RefCell<BTreeMap<LedgerKey, Cached>>,
+    rpc_errors: RefCell<Vec<String>>,
+    pub ledger: LedgerMeta,
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct LedgerMeta {
+    pub protocol_version: u32,
+    pub sequence_number: u32,
+    pub timestamp: u64,
+    pub network_passphrase: String,
+}
+
+impl LedgerMeta {
+    pub fn network_id(&self) -> [u8; 32] {
+        use sha2::{Digest, Sha256};
+        Sha256::digest(self.network_passphrase.as_bytes()).into()
+    }
+}
+
+impl Fork {
+    /// A fork that reads through to RPC, pinned to the ledger RPC reports now.
+    pub fn live(rpc: Rpc) -> Result<Self> {
+        let network = rpc.network()?;
+        let latest = rpc.latest_ledger()?;
+        let timestamp = latest
+            .close_time
+            .as_deref()
+            .and_then(|t| t.parse::<u64>().ok())
+            .unwrap_or_else(|| {
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|d| d.as_secs())
+                    .unwrap_or(0)
+            });
+        let ledger = LedgerMeta {
+            protocol_version: latest.protocol_version,
+            sequence_number: latest.sequence,
+            timestamp,
+            network_passphrase: network.passphrase,
+        };
+        Ok(Self::lazy(Box::new(rpc), ledger))
+    }
+
+    /// A fork that starts empty and reads every entry from `upstream` on first use.
+    pub fn lazy(upstream: Box<dyn Upstream>, ledger: LedgerMeta) -> Self {
+        Self {
+            upstream: Some(upstream),
+            cache: RefCell::new(BTreeMap::new()),
+            rpc_errors: RefCell::new(Vec::new()),
+            ledger,
+        }
+    }
+
+    /// A lazy fork over `snapshot`: same entries as [`Fork::from_snapshot`], but read on
+    /// demand like a live fork.
+    pub fn lazy_from_snapshot(snapshot: LedgerSnapshot, network_passphrase: String) -> Self {
+        let ledger = LedgerMeta {
+            protocol_version: snapshot.protocol_version,
+            sequence_number: snapshot.sequence_number,
+            timestamp: snapshot.timestamp,
+            network_passphrase,
+        };
+        let entries = snapshot
+            .ledger_entries
+            .into_iter()
+            .map(|(k, (e, live))| (*k, (*e, live)))
+            .collect();
+        Self::lazy(Box::new(SnapshotUpstream(entries)), ledger)
+    }
+
+    /// A fork replayed from a file written by [`Fork::save`], or a plain ledger snapshot
+    /// (for example from `stellar snapshot create`). Never touches the network.
+    pub fn offline(path: &Path) -> Result<Self> {
+        let text =
+            std::fs::read_to_string(path).with_context(|| format!("open {}", path.display()))?;
+        if let Ok(file) = serde_json::from_str::<ForkFile>(&text) {
+            let mut fork = Self::from_snapshot(file.snapshot, file.ledger.network_passphrase);
+            for k in file.absent {
+                fork.cache.get_mut().insert(k, None);
+            }
+            return Ok(fork);
+        }
+        let snapshot: LedgerSnapshot = serde_json::from_str(&text).with_context(|| {
+            format!(
+                "{} is neither a Drydock fork nor a ledger snapshot",
+                path.display()
+            )
+        })?;
+        Ok(Self::from_snapshot(
+            snapshot,
+            "unknown network (ledger snapshot file)".into(),
+        ))
+    }
+
+    /// A fork holding exactly the entries of `snapshot`.
+    pub fn from_snapshot(snapshot: LedgerSnapshot, network_passphrase: String) -> Self {
+        let mut cache = BTreeMap::new();
+        for (k, (e, live)) in snapshot.ledger_entries {
+            cache.insert(*k, Some((*e, live)));
+        }
+        Self {
+            upstream: None,
+            cache: RefCell::new(cache),
+            rpc_errors: RefCell::new(Vec::new()),
+            ledger: LedgerMeta {
+                protocol_version: snapshot.protocol_version,
+                sequence_number: snapshot.sequence_number,
+                timestamp: snapshot.timestamp,
+                network_passphrase,
+            },
+        }
+    }
+
+    /// Whether the fork reads from an upstream (and so is worth saving for replay).
+    pub fn is_live(&self) -> bool {
+        self.upstream.is_some()
+    }
+
+    /// Prefetch keys in one batch so rehearsals do not pay one round trip per key.
+    pub fn prefetch(&self, keys: &[LedgerKey]) -> Result<()> {
+        let Some(upstream) = &self.upstream else {
+            return Ok(());
+        };
+        let missing: Vec<LedgerKey> = {
+            let cache = self.cache.borrow();
+            keys.iter()
+                .filter(|k| !cache.contains_key(k))
+                .cloned()
+                .collect()
+        };
+        if missing.is_empty() {
+            return Ok(());
+        }
+        let found = upstream.fetch(&missing)?;
+        let mut cache = self.cache.borrow_mut();
+        for k in &missing {
+            cache.insert(k.clone(), None);
+        }
+        for f in found {
+            cache.insert(f.key, Some((f.entry, f.live_until)));
+        }
+        Ok(())
+    }
+
+    pub fn get(&self, key: &LedgerKey) -> Result<Cached, String> {
+        if let Some(hit) = self.cache.borrow().get(key) {
+            return Ok(hit.clone());
+        }
+        let Some(upstream) = &self.upstream else {
+            return Ok(None);
+        };
+        let fetched = upstream
+            .fetch(std::slice::from_ref(key))
+            .map_err(|e| format!("{e:#}"))?;
+        let value = fetched
+            .into_iter()
+            .find(|f| &f.key == key)
+            .map(|f| (f.entry, f.live_until));
+        self.cache.borrow_mut().insert(key.clone(), value.clone());
+        Ok(value)
+    }
+
+    pub fn rpc_errors(&self) -> Vec<String> {
+        self.rpc_errors.borrow().clone()
+    }
+
+    pub fn entries(&self) -> Vec<(LedgerKey, Cached)> {
+        self.cache
+            .borrow()
+            .iter()
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect()
+    }
+
+    /// Write every entry this fork has seen, so the rehearsal can be replayed offline.
+    pub fn save(&self, path: &Path) -> Result<()> {
+        let mut snapshot = LedgerSnapshot {
+            protocol_version: self.ledger.protocol_version,
+            sequence_number: self.ledger.sequence_number,
+            timestamp: self.ledger.timestamp,
+            network_id: self.ledger.network_id(),
+            ..LedgerSnapshot::default()
+        };
+        let mut absent = Vec::new();
+        for (k, v) in self.cache.borrow().iter() {
+            match v {
+                Some((e, live)) => snapshot
+                    .ledger_entries
+                    .push((Box::new(k.clone()), (Box::new(e.clone()), *live))),
+                None => absent.push(k.clone()),
+            }
+        }
+        let file = ForkFile {
+            ledger: self.ledger.clone(),
+            snapshot,
+            absent,
+        };
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        serde_json::to_writer_pretty(std::fs::File::create(path)?, &file)?;
+        Ok(())
+    }
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
+struct ForkFile {
+    ledger: LedgerMeta,
+    snapshot: LedgerSnapshot,
+    absent: Vec<LedgerKey>,
+}
+
+/// The view of a [`Fork`] one rehearsal run gets: shared cache plus per-run overrides
+/// (for example the tag entry pointing at the candidate Wasm).
+pub struct RunSource {
+    pub fork: Rc<Fork>,
+    pub overrides: BTreeMap<LedgerKey, (LedgerEntry, Option<u32>)>,
+    /// Entries the run read that were past their TTL on the network.
+    pub archived: RefCell<Vec<LedgerKey>>,
+    /// Every key the host asked for, in order of first access. Storage is lazy, so this
+    /// is the run's footprint: what it read, wrote or deleted.
+    pub requested: RefCell<Vec<LedgerKey>>,
+}
+
+impl RunSource {
+    pub fn new(fork: Rc<Fork>, overrides: BTreeMap<LedgerKey, (LedgerEntry, Option<u32>)>) -> Self {
+        RunSource {
+            fork,
+            overrides,
+            archived: Default::default(),
+            requested: Default::default(),
+        }
+    }
+
+    /// The entry as this run saw it before anything was written: override, else fork.
+    pub fn original(&self, key: &LedgerKey) -> Option<LedgerEntry> {
+        if let Some((e, _)) = self.overrides.get(key) {
+            return Some(e.clone());
+        }
+        self.fork.get(key).ok().flatten().map(|(e, _)| e)
+    }
+}
+
+impl SnapshotSource for RunSource {
+    fn get(
+        &self,
+        key: &Rc<LedgerKey>,
+    ) -> Result<Option<(Rc<LedgerEntry>, Option<u32>)>, HostError> {
+        {
+            let mut requested = self.requested.borrow_mut();
+            if !requested.contains(key.as_ref()) {
+                requested.push(key.as_ref().clone());
+            }
+        }
+        if let Some((e, live)) = self.overrides.get(key.as_ref()) {
+            return Ok(Some((Rc::new(e.clone()), *live)));
+        }
+        match self.fork.get(key) {
+            Ok(Some((entry, live_until))) => {
+                // The network restores archived entries automatically (Protocol 23+), so the
+                // rehearsal treats them as live but reports them.
+                let live_until = match live_until {
+                    Some(l) if l < self.fork.ledger.sequence_number => {
+                        self.archived.borrow_mut().push(key.as_ref().clone());
+                        Some(self.fork.ledger.sequence_number + 1)
+                    }
+                    other => other,
+                };
+                Ok(Some((Rc::new(entry), live_until)))
+            }
+            Ok(None) => Ok(None),
+            Err(msg) => {
+                self.fork.rpc_errors.borrow_mut().push(msg);
+                Err(HostError::from(soroban_sdk::Error::from_type_and_code(
+                    ScErrorType::Storage,
+                    ScErrorCode::InternalError,
+                )))
+            }
+        }
+    }
+}
