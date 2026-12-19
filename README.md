@@ -76,7 +76,18 @@ cargo run --release -p drydock -- check --offline web/public/demo/v2-fee-regress
 
 ## Verify the testnet run
 
-The recorded run behind the web page is in `web/public/demo/`: `demo.json` with the addresses and transaction hashes, and one report and one saved fork per candidate. Open them on [stellar.expert](https://stellar.expert/explorer/testnet). TODO-DEMO-TABLE
+The recorded run behind the web page is in `web/public/demo/`: `demo.json` with the addresses and transaction hashes, and one report and one saved fork per candidate. It was recorded by the `demo` workflow, which runs `./scripts/demo-testnet.sh` on a clean GitHub-hosted runner ([run 50431119402](https://github.com/zzunkie/drydock/actions/runs/50431119402), about six minutes).
+
+| | On testnet |
+|---|---|
+| Fleet manager | [`CCIMLKLCQ7RQRVAMCFLRGERBMEDSS4XY42QROINZRVORWB32U63WEOOP`](https://stellar.expert/explorer/testnet/contract/CCIMLKLCQ7RQRVAMCFLRGERBMEDSS4XY42QROINZRVORWB32U63WEOOP) |
+| Vault holding 100 | [`CDRXHCNL6BPHG4JVDKHVK6EIYZ2EO4WVFWYZWQDM7KG2SS3IHEIS2EBL`](https://stellar.expert/explorer/testnet/contract/CDRXHCNL6BPHG4JVDKHVK6EIYZ2EO4WVFWYZWQDM7KG2SS3IHEIS2EBL) |
+| Vault holding 250 | [`CCQR2RLEAPGIPH7R232ASHGAND55PD3XUSXAV6PDSLET5PQVIHVPPJ3G`](https://stellar.expert/explorer/testnet/contract/CCQR2RLEAPGIPH7R232ASHGAND55PD3XUSXAV6PDSLET5PQVIHVPPJ3G) |
+| Vault holding 1,000 | [`CAHGWQFNBRVUMW3RD65FP67C5D5AOPCGWGBLAEHAN775BMMEHQPKIX7K`](https://stellar.expert/explorer/testnet/contract/CAHGWQFNBRVUMW3RD65FP67C5D5AOPCGWGBLAEHAN775BMMEHQPKIX7K) |
+| Approval of the `v2-compatible` report | [`a5420695c43b441850a4d887d3a92a23f28839ec5c000cea1858cfecf52dfeee`](https://stellar.expert/explorer/testnet/tx/a5420695c43b441850a4d887d3a92a23f28839ec5c000cea1858cfecf52dfeee) |
+| Upgrade of all three vaults | [`88682ad3052a4f565399bae37f86463d2a80e1d96fc55683e9ddffff1eacdedf`](https://stellar.expert/explorer/testnet/tx/88682ad3052a4f565399bae37f86463d2a80e1d96fc55683e9ddffff1eacdedf) |
+
+The unapproved upgrade to `v2-fee-regression` fails in simulation with `Error(Contract, #3)`, so it never becomes a transaction. The manager's `release` function returns the report hash it stored with the upgrade; the web page compares it with the SHA-256 of `web/public/demo/v2-compatible.json`.
 
 ## Use it on your own contracts
 

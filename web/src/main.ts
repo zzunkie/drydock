@@ -51,6 +51,8 @@ interface Demo {
   refused: { wasm: string; error: string };
   approve_tx: string;
   upgrade_tx: string;
+  /** The GitHub Actions run that recorded it, when it ran there. */
+  run?: string;
 }
 
 interface PairFinding {
@@ -129,6 +131,7 @@ function renderFacts(demo: Demo, any: Report) {
     'soroban-sdk 30',
     'CAP-85 shared executables',
     `recorded ${esc(demo.at.slice(0, 10))} at ledger ${any.ledger.toLocaleString('en-US')}`,
+    ...(demo.run ? [`<a href="${esc(demo.run)}">by GitHub Actions</a>`] : []),
   ]
     .map((f) => `<span>${f}</span>`)
     .join('');

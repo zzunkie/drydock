@@ -131,9 +131,11 @@ jq -n --arg manager "$MANAGER" --arg admin "$ADMIN" --arg checker "$CHECKER" --a
   --arg good "$GOOD" --arg bad "$BAD" --arg refused "$REFUSED" \
   --arg approve_tx "$APPROVE_TX" --arg upgrade_tx "$UPGRADE_TX" \
   --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  --arg run "${GITHUB_RUN_ID:+$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID}" \
   --args '{network: "testnet", at: $at, manager: $manager, tag: "stable", admin: $admin,
     checker: $checker, v1: $v1, vaults: $ARGS.positional, passing_candidate: $good,
-    refused: {wasm: $bad, error: $refused}, approve_tx: $approve_tx, upgrade_tx: $upgrade_tx}' \
+    refused: {wasm: $bad, error: $refused}, approve_tx: $approve_tx, upgrade_tx: $upgrade_tx}
+    + if $run == "" then {} else {run: $run} end' \
   "${VAULTS[@]}" > "$OUT/demo.json"
 echo
 echo "Reports, saved forks and demo.json: $OUT"

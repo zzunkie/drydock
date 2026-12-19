@@ -1,42 +1,42 @@
 {
   "drydock_version": "0.1.0",
   "network_passphrase": "Test SDF Network ; September 2015",
-  "ledger": 6323482,
-  "state_source": "forked from https://soroban-testnet.stellar.org at ledger 6323482",
+  "ledger": 6324716,
+  "state_source": "forked from https://soroban-testnet.stellar.org at ledger 6324716",
   "fleet": {
     "tag": {
-      "owner": "CADEQX4XRYJ4V7MYYYDSV7GM5XVKO5OLVZX2WN6ILR6VAKIBTYEG77LD",
+      "owner": "CCIMLKLCQ7RQRVAMCFLRGERBMEDSS4XY42QROINZRVORWB32U63WEOOP",
       "tag": "stable",
-      "wasm_hash": "360b2318772f11acbf680531f485041787d5a5e13ca88e01053d4e04beff04d5",
-      "live_until": 6841878
+      "wasm_hash": "faab276fa83709cd713d455f7301dc086553bb362dbd916d24d6af05613b5a3d",
+      "live_until": 7361515
     },
     "members": [
       {
-        "address": "CBMNDU2V65OHUCZITZH7VWSUPW6PVIXXL6SETKS3YYY5YKSF6IOEQUHN",
+        "address": "CDRXHCNL6BPHG4JVDKHVK6EIYZ2EO4WVFWYZWQDM7KG2SS3IHEIS2EBL",
         "executable": {
           "kind": "follows_tag"
         },
-        "instance_live_until": 6444438
+        "instance_live_until": 7361507
       },
       {
-        "address": "CCYYFS3PO64X4HDGQMLHXYESPENTUJ254IOGZOGB6XZSZEQM77YSNGDT",
+        "address": "CCQR2RLEAPGIPH7R232ASHGAND55PD3XUSXAV6PDSLET5PQVIHVPPJ3G",
         "executable": {
           "kind": "follows_tag"
         },
-        "instance_live_until": 6444439
+        "instance_live_until": 7361509
       },
       {
-        "address": "CBDYMCPE7EBTPLK47T4ADX2YJWD4GPPP3ZX2QJDFQT532WRN5W236JNW",
+        "address": "CAHGWQFNBRVUMW3RD65FP67C5D5AOPCGWGBLAEHAN775BMMEHQPKIX7K",
         "executable": {
           "kind": "follows_tag"
         },
-        "instance_live_until": 6444440
+        "instance_live_until": 7361511
       }
     ],
     "membership": "read from the fleet manager's member list"
   },
-  "current_wasm": "360b2318772f11acbf680531f485041787d5a5e13ca88e01053d4e04beff04d5",
-  "candidate_wasm": "2d7cfd96e28966ea648ad3029d528947f8b3e1e2303995c706cfde72b454f910",
+  "current_wasm": "faab276fa83709cd713d455f7301dc086553bb362dbd916d24d6af05613b5a3d",
+  "candidate_wasm": "65c0557406ffa41d8375e80fdf63d1dcee34d745bcac8556439dc1afba184939",
   "spec_identical": true,
   "interface": [],
   "calls": [
@@ -51,7 +51,7 @@
   ],
   "members": [
     {
-      "address": "CBMNDU2V65OHUCZITZH7VWSUPW6PVIXXL6SETKS3YYY5YKSF6IOEQUHN",
+      "address": "CDRXHCNL6BPHG4JVDKHVK6EIYZ2EO4WVFWYZWQDM7KG2SS3IHEIS2EBL",
       "executable": {
         "kind": "follows_tag"
       },
@@ -105,6 +105,11 @@
           "note": "the candidate looked up Persistent:[Account], which this member does not have"
         }
       ],
+      "verified": {
+        "calls": 8,
+        "matched": 8,
+        "moved": 0
+      },
       "calls": [
         {
           "call": "balance()",
@@ -118,6 +123,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 356032,
+              "fee": 250
             }
           },
           "candidate": {
@@ -130,6 +139,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 340033,
+              "fee": 239
             }
           }
         },
@@ -144,6 +157,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 338036,
+              "fee": 237
             }
           },
           "candidate": {
@@ -155,6 +172,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 340011,
+              "fee": 239
             }
           }
         },
@@ -162,24 +183,32 @@
           "call": "owner()",
           "current": {
             "outcome": {
-              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             },
             "signers": [],
             "events": [],
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 337259,
+              "fee": 237
             }
           },
           "candidate": {
             "outcome": {
-              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             },
             "signers": [],
             "events": [],
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 339234,
+              "fee": 238
             }
           }
         },
@@ -194,6 +223,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 323293,
+              "fee": 227
             }
           },
           "candidate": {
@@ -205,6 +238,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 325268,
+              "fee": 228
             }
           }
         },
@@ -220,6 +257,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 356032,
+              "fee": 250
             }
           },
           "candidate": {
@@ -232,6 +273,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 340033,
+              "fee": 239
             }
           }
         },
@@ -247,6 +292,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 374095,
+              "fee": 262
             }
           },
           "candidate": {
@@ -259,6 +308,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 341473,
+              "fee": 240
             }
           }
         },
@@ -269,7 +322,7 @@
               "Ok": "50"
             },
             "signers": [
-              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             ],
             "events": [],
             "writes": {
@@ -278,6 +331,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1226769,
+              "fee": 10760
             }
           },
           "candidate": {
@@ -290,6 +347,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 1159299,
+              "fee": 6438
             }
           }
         },
@@ -300,7 +361,7 @@
               "Ok": "99"
             },
             "signers": [
-              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             ],
             "events": [],
             "writes": {
@@ -309,6 +370,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1226769,
+              "fee": 10760
             }
           },
           "candidate": {
@@ -321,13 +386,17 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 1159299,
+              "fee": 6438
             }
           }
         }
       ]
     },
     {
-      "address": "CCYYFS3PO64X4HDGQMLHXYESPENTUJ254IOGZOGB6XZSZEQM77YSNGDT",
+      "address": "CCQR2RLEAPGIPH7R232ASHGAND55PD3XUSXAV6PDSLET5PQVIHVPPJ3G",
       "executable": {
         "kind": "follows_tag"
       },
@@ -381,6 +450,11 @@
           "note": "the candidate looked up Persistent:[Account], which this member does not have"
         }
       ],
+      "verified": {
+        "calls": 8,
+        "matched": 8,
+        "moved": 0
+      },
       "calls": [
         {
           "call": "balance()",
@@ -394,6 +468,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 356032,
+              "fee": 250
             }
           },
           "candidate": {
@@ -406,6 +484,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 340033,
+              "fee": 239
             }
           }
         },
@@ -420,6 +502,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 338036,
+              "fee": 237
             }
           },
           "candidate": {
@@ -431,6 +517,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 340011,
+              "fee": 239
             }
           }
         },
@@ -438,24 +528,32 @@
           "call": "owner()",
           "current": {
             "outcome": {
-              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             },
             "signers": [],
             "events": [],
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 337259,
+              "fee": 237
             }
           },
           "candidate": {
             "outcome": {
-              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             },
             "signers": [],
             "events": [],
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 339234,
+              "fee": 238
             }
           }
         },
@@ -470,6 +568,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 323293,
+              "fee": 227
             }
           },
           "candidate": {
@@ -481,6 +583,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 325268,
+              "fee": 228
             }
           }
         },
@@ -496,6 +602,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 356032,
+              "fee": 250
             }
           },
           "candidate": {
@@ -508,6 +618,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 340033,
+              "fee": 239
             }
           }
         },
@@ -523,6 +637,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 374095,
+              "fee": 262
             }
           },
           "candidate": {
@@ -535,6 +653,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 341473,
+              "fee": 240
             }
           }
         },
@@ -545,7 +667,7 @@
               "Ok": "50"
             },
             "signers": [
-              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             ],
             "events": [],
             "writes": {
@@ -554,6 +676,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1226769,
+              "fee": 10760
             }
           },
           "candidate": {
@@ -566,6 +692,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 1159299,
+              "fee": 6438
             }
           }
         },
@@ -576,7 +706,7 @@
               "Ok": "99"
             },
             "signers": [
-              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             ],
             "events": [],
             "writes": {
@@ -585,6 +715,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1226769,
+              "fee": 10760
             }
           },
           "candidate": {
@@ -597,13 +731,17 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 1159299,
+              "fee": 6438
             }
           }
         }
       ]
     },
     {
-      "address": "CBDYMCPE7EBTPLK47T4ADX2YJWD4GPPP3ZX2QJDFQT532WRN5W236JNW",
+      "address": "CAHGWQFNBRVUMW3RD65FP67C5D5AOPCGWGBLAEHAN775BMMEHQPKIX7K",
       "executable": {
         "kind": "follows_tag"
       },
@@ -657,6 +795,11 @@
           "note": "the candidate looked up Persistent:[Account], which this member does not have"
         }
       ],
+      "verified": {
+        "calls": 8,
+        "matched": 8,
+        "moved": 0
+      },
       "calls": [
         {
           "call": "balance()",
@@ -670,6 +813,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 356282,
+              "fee": 250
             }
           },
           "candidate": {
@@ -682,6 +829,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 340033,
+              "fee": 239
             }
           }
         },
@@ -696,6 +847,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 337886,
+              "fee": 237
             }
           },
           "candidate": {
@@ -707,6 +862,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 339861,
+              "fee": 238
             }
           }
         },
@@ -714,24 +873,32 @@
           "call": "owner()",
           "current": {
             "outcome": {
-              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             },
             "signers": [],
             "events": [],
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 337109,
+              "fee": 236
             }
           },
           "candidate": {
             "outcome": {
-              "Ok": "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             },
             "signers": [],
             "events": [],
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 339084,
+              "fee": 238
             }
           }
         },
@@ -746,6 +913,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 323143,
+              "fee": 227
             }
           },
           "candidate": {
@@ -757,6 +928,10 @@
             "writes": {},
             "touched": {
               "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 325118,
+              "fee": 228
             }
           }
         },
@@ -772,6 +947,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 356282,
+              "fee": 250
             }
           },
           "candidate": {
@@ -784,6 +963,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 340033,
+              "fee": 239
             }
           }
         },
@@ -799,6 +982,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 374345,
+              "fee": 263
             }
           },
           "candidate": {
@@ -811,6 +998,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 341473,
+              "fee": 240
             }
           }
         },
@@ -821,7 +1012,7 @@
               "Ok": "50"
             },
             "signers": [
-              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             ],
             "events": [],
             "writes": {
@@ -830,6 +1021,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228219,
+              "fee": 10761
             }
           },
           "candidate": {
@@ -842,6 +1037,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 1159499,
+              "fee": 6438
             }
           }
         },
@@ -852,7 +1051,7 @@
               "Ok": "99"
             },
             "signers": [
-              "GBAH4OGHPGP2G5YQD6WAU4ZADTKGGFJBC7LS3LQMX5DUJHI5P2YXW34R"
+              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
             ],
             "events": [],
             "writes": {
@@ -861,6 +1060,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228219,
+              "fee": 10761
             }
           },
           "candidate": {
@@ -873,6 +1076,10 @@
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Account]": false
+            },
+            "cost": {
+              "instructions": 1159499,
+              "fee": 6438
             }
           }
         }
