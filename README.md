@@ -149,7 +149,7 @@ The same check runs on pull requests as a GitHub Action. It writes the verdict a
 
 ## Status
 
-Everything in this repository was written for Stellar Hacks: Full Orbit, starting with the first commit on 2026-12-19.
+Everything in this repository was written during Stellar Hacks: Full Orbit.
 
 Working now and covered by CI:
 
