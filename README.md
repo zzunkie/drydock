@@ -4,7 +4,7 @@ Drydock rehearses a Soroban contract upgrade against the live state of every con
 
 It is for teams that run many instances of one contract, such as AMM pairs, lending pools, vaults and smart accounts. Soroswap, for example, runs 232 pair contracts on one Wasm on mainnet. Since Protocol 28, [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) lets a fleet like that share one executable through a tag, so a single transaction upgrades every instance at once.
 
-The live page at https://drydock-nu.vercel.app reads the testnet demo fleet from your browser.
+The live page at https://drydock-nu.vercel.app reads the testnet demo fleet from your browser. A 2:31 demo video is at https://youtu.be/vFuTzWcSqO0.
 
 ## What a spec diff misses
 
