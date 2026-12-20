@@ -6,12 +6,16 @@
 # web/public/mainnet/soroswap.json.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-REC="$ROOT/examples/soroswap/recorded"
-DEST="$ROOT/web/public/mainnet"
+REC=${REC:-$ROOT/examples/soroswap/recorded}
+DEST=${DEST:-$ROOT/web/public/mainnet}
 mkdir -p "$DEST"
 
+report() { # id: the report, gzipped or not
+  if [ -f "$REC/$1.json.gz" ]; then gunzip -c "$REC/$1.json.gz"; else cat "$REC/$1.json"; fi
+}
+
 run() { # id, label, change
-  jq -c --arg id "$1" --arg label "$2" --arg change "$3" '
+  report "$1" | jq -c --arg id "$1" --arg label "$2" --arg change "$3" '
   def spread: if length == 0 then null else
       (map(.p) | sort) as $p | (map(.f) | sort) as $f
       | {calls: length, pct: {min: $p[0], median: $p[length / 2 | floor], max: $p[-1]},
@@ -22,6 +26,7 @@ run() { # id, label, change
           and (.candidate.outcome | has("Ok")) and .current.cost.instructions > 0)
       | {p: ((.candidate.cost.instructions - .current.cost.instructions) * 100 / .current.cost.instructions),
          f: (.candidate.cost.fee - .current.cost.fee)}] | spread;
+  def cut: if type == "string" and length > 240 then .[0:240] + "…" else . end;
   def tally: reduce .[] as $x ({pass: 0, warn: 0, block: 0};
       .[if $x.verdict == "info" then "pass" else $x.verdict end] += 1);
   {
@@ -38,17 +43,17 @@ run() { # id, label, change
       cost: ($t | costs),
       list: [$t[] | {
         h: .hash, l: .ledger, c: .contract, fn: .function, v: .verdict, r: .reproduced,
-        d: (.differs_from_chain // []), m: .members,
-        f: [.findings[] | select(.severity != "info") | {s: .severity, w: .what, b: .before, x: .after}][0:3],
+        d: ((.differs_from_chain // []) | map(cut)), m: .members,
+        f: [.findings[] | select(.severity != "info") | {s: .severity, w: .what, b: (.before | cut), x: (.after | cut)}][0:3],
         n: ([.findings[] | select(.severity != "info")] | length)
       }]
     } end),
     members: [.members[] | {
       a: .address, v: .verdict,
-      f: [.findings[] | select(.severity != "info") | {s: .severity, c: .call, w: .what, b: .before, x: .after}][0:3],
+      f: [.findings[] | select(.severity != "info") | {s: .severity, c: .call, w: .what, b: (.before | cut), x: (.after | cut)}][0:3],
       n: ([.findings[] | select(.severity != "info")] | length)
     }]
-  }' "$REC/$1.json"
+  }'
 }
 
 {

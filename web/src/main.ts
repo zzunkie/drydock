@@ -508,14 +508,16 @@ async function renderMainnet() {
             t.last_ledger,
           )}, each replayed on the state it saw. On the current code, ${count(t.reproduced)} of ${count(
             t.n,
-          )} gave the result, events and ledger entries the chain recorded.</p>
+          )} gave the result, events and ledger entries the chain recorded${
+            t.n > t.reproduced ? `; the faded squares are the other ${count(t.n - t.reproduced)}` : ''
+          }.</p>
           ${costLine(t.cost, 'transactions')}
           <div class="dots txdots">${t.list
             .map(
               (x, j) =>
-                `<button class="dot dot-${x.v}" data-r="${r}" data-t="${j}" title="${esc(x.h)} ${word(x.v)}" aria-label="transaction ${esc(
-                  x.h,
-                )} ${word(x.v)}"></button>`,
+                `<button class="dot dot-${x.v}${x.r ? '' : ' off'}" data-r="${r}" data-t="${j}" data-fn="${esc(x.fn)}" title="${esc(x.h)} ${word(
+                  x.v,
+                )}${x.r ? '' : ', differs from the chain'}" aria-label="transaction ${esc(x.h)} ${word(x.v)}"></button>`,
             )
             .join('')}</div>
           <div class="dot-detail" id="td-${r}" hidden></div>`;

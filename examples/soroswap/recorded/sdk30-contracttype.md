@@ -1,37 +1,39 @@
-### Drydock: BLOCK (232 of 232 members blocked)
+### Drydock: BLOCK (232 of 232 members blocked, 334 of 334 replayed transactions blocked)
 
-Candidate `5738f65935804c8c` rehearsed against `18051456816b66f1` on 232 member(s). State forked from https://mainnet.sorobanrpc.com at ledger 66085113.
+Candidate `5738f65935804c8c` rehearsed against `18051456816b66f1` on 232 member(s). State forked from https://mainnet.sorobanrpc.com at ledger 66086815.
 Calls: `decimals()`, `factory()`, `get_reserves()`, `k_last()`, `name()`, `symbol()`, `sync()`, `token_0()`, `token_1()`, `total_supply()`
 Fidelity: 2320 of 2320 calls on the current code match the network's own `simulateTransaction`.
-Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% CPU instructions and +0 to +7 stroops in estimated fees without rent per call.
+Cost: over 1160 calls that succeed on both, the candidate's CPU instructions change by 0.0% to +1.9% each and its estimated fee without rent by 0 to +7 stroops.
+Transactions: 334 transaction(s) from the fleet's traffic, each replayed on the ledger state it saw; on the current code 299 of 334 give the result, events and ledger entries the chain recorded.
+Cost: over 14 replayed transactions that succeed on both, the candidate's CPU instructions change by -20.2% to -1.3% each and its estimated fee without rent by -49312 to -14020 stroops.
 
-- **WARN** `CB4LVW7XBXM4YMKREJK7ZLMI6H44FEEFZVRUTOYEZ5DOLS44KDS6J6XV`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CBJ3WO7M3H7EI7ATEBYHLZBJCW4OXHU3FRG7LK6ZTRHLKKLFW5NHY4Q6`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CACXB6KH5DQVQKQGXKHF2M5TEKFY5KIDCKSEXZYJ27Z5465V2SSALCBW`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CCUDPPE266TGD5XIUDDLZDXMGKEKDWF3ISSTPXVAKC57MX7XURHHZX4J`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34`: the member's instance is already archived; it has to be restored before anyone can call it
+- **WARN** `CB4LVW7XBXM4YMKREJK7ZLMI6H44FEEFZVRUTOYEZ5DOLS44KDS6J6XV`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CBJ3WO7M3H7EI7ATEBYHLZBJCW4OXHU3FRG7LK6ZTRHLKKLFW5NHY4Q6`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CACXB6KH5DQVQKQGXKHF2M5TEKFY5KIDCKSEXZYJ27Z5465V2SSALCBW`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CCUDPPE266TGD5XIUDDLZDXMGKEKDWF3ISSTPXVAKC57MX7XURHHZX4J`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
 - **PASS** `transfer`: `to` now takes a MuxedAddress, which accepts every Address, so existing callers are unaffected
 
 | Member | Verdict | Findings |
@@ -273,11 +275,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2000000000000, 1250000000000]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBCU5VMZ3GNHHKJUWZ2GI7K36MEAXOJW2RJCIJHFPVFGBME3WADLXA6W` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCBJNX4B23ZDXEE3KRS2IAQJSLNQY4ZJ24K44BI7FYYIF5ZAZMRYPRRD` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2000000000000, 1250000000000]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBCU5VMZ3GNHHKJUWZ2GI7K36MEAXOJW2RJCIJHFPVFGBME3WADLXA6W` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCBJNX4B23ZDXEE3KRS2IAQJSLNQY4ZJ24K44BI7FYYIF5ZAZMRYPRRD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -285,12 +287,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2000000000000, 1250000000000]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBCU5VMZ3GNHHKJUWZ2GI7K36MEAXOJW2RJCIJHFPVFGBME3WADLXA6W` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD5E7YM4MTL5S4B4FKLAMFLMXCN26L4QGPAS7JCVBG4TPW5EIP5WXIQO` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CB4LVW7XBXM4YMKREJK7ZLMI6H44FEEFZVRUTOYEZ5DOLS44KDS6J6XV instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2000000000000, 1250000000000]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBCU5VMZ3GNHHKJUWZ2GI7K36MEAXOJW2RJCIJHFPVFGBME3WADLXA6W` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD5E7YM4MTL5S4B4FKLAMFLMXCN26L4QGPAS7JCVBG4TPW5EIP5WXIQO` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB4LVW7XBXM4YMKREJK7ZLMI6H44FEEFZVRUTOYEZ5DOLS44KDS6J6XV instance` | `-` |
 
 </details>
 
@@ -298,12 +300,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1250000000000, 2000000000000]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCBJNX4B23ZDXEE3KRS2IAQJSLNQY4ZJ24K44BI7FYYIF5ZAZMRYPRRD` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD5E7YM4MTL5S4B4FKLAMFLMXCN26L4QGPAS7JCVBG4TPW5EIP5WXIQO` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CBJ3WO7M3H7EI7ATEBYHLZBJCW4OXHU3FRG7LK6ZTRHLKKLFW5NHY4Q6 instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1250000000000, 2000000000000]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCBJNX4B23ZDXEE3KRS2IAQJSLNQY4ZJ24K44BI7FYYIF5ZAZMRYPRRD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD5E7YM4MTL5S4B4FKLAMFLMXCN26L4QGPAS7JCVBG4TPW5EIP5WXIQO` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBJ3WO7M3H7EI7ATEBYHLZBJCW4OXHU3FRG7LK6ZTRHLKKLFW5NHY4Q6 instance` | `-` |
 
 </details>
 
@@ -311,12 +313,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2000000000000, 1250000000000]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBCU5VMZ3GNHHKJUWZ2GI7K36MEAXOJW2RJCIJHFPVFGBME3WADLXA6W` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD6IN4UFNPDX35H7YB53XAA2XE6S2UPXL7AZL6DSFZFNNZSLE7FFSIVP` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CACXB6KH5DQVQKQGXKHF2M5TEKFY5KIDCKSEXZYJ27Z5465V2SSALCBW instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2000000000000, 1250000000000]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBCU5VMZ3GNHHKJUWZ2GI7K36MEAXOJW2RJCIJHFPVFGBME3WADLXA6W` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD6IN4UFNPDX35H7YB53XAA2XE6S2UPXL7AZL6DSFZFNNZSLE7FFSIVP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CACXB6KH5DQVQKQGXKHF2M5TEKFY5KIDCKSEXZYJ27Z5465V2SSALCBW instance` | `-` |
 
 </details>
 
@@ -324,11 +326,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1250000000000, 2000000000000]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CD4NTX2UXD2X257XCNSWRB45N5GUXVSHFY7L5W53IULIM5EVYAFENQGO` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD6IN4UFNPDX35H7YB53XAA2XE6S2UPXL7AZL6DSFZFNNZSLE7FFSIVP` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1250000000000, 2000000000000]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CD4NTX2UXD2X257XCNSWRB45N5GUXVSHFY7L5W53IULIM5EVYAFENQGO` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD6IN4UFNPDX35H7YB53XAA2XE6S2UPXL7AZL6DSFZFNNZSLE7FFSIVP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -336,11 +338,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1250000000000, 2000000000000]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCBJNX4B23ZDXEE3KRS2IAQJSLNQY4ZJ24K44BI7FYYIF5ZAZMRYPRRD` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD4NTX2UXD2X257XCNSWRB45N5GUXVSHFY7L5W53IULIM5EVYAFENQGO` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1250000000000, 2000000000000]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCBJNX4B23ZDXEE3KRS2IAQJSLNQY4ZJ24K44BI7FYYIF5ZAZMRYPRRD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD4NTX2UXD2X257XCNSWRB45N5GUXVSHFY7L5W53IULIM5EVYAFENQGO` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -348,11 +350,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[22502250101, 22497757075]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBCU5VMZ3GNHHKJUWZ2GI7K36MEAXOJW2RJCIJHFPVFGBME3WADLXA6W` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDME3GWAU7YSHVB6GWKDOQORR6TYKKQG6G7FDMMO7OPMQALBCNI5A2JR` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[22502250101, 22497757075]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBCU5VMZ3GNHHKJUWZ2GI7K36MEAXOJW2RJCIJHFPVFGBME3WADLXA6W` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDME3GWAU7YSHVB6GWKDOQORR6TYKKQG6G7FDMMO7OPMQALBCNI5A2JR` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -360,11 +362,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[407559745, 249783480986]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[407559745, 249783480986]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -372,11 +374,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[12331107506, 417590853573228]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[12331107506, 417590853573228]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -384,12 +386,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[95173030247, 11419403713]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[94943894752, 11447046044]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `1081275489419454314589` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -397,11 +399,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2700504192332, 2536376306484]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2700426075029, 2536449898972]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -409,11 +411,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[15913647, 2679860260]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[15913647, 2679860260]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -421,14 +423,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[36238388, 1935525464]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY Persistent:[Balance, CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[36238388, 1935525464]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY Persistent:[Balance, CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU]` | `-` |
 
 </details>
 
@@ -436,11 +438,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[16536548, 61304010221]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDHBIACXSM5K2NFCCHQIJQNDJPHGPW4OHIYVXGCFMVT7PNLWXY4NGRNH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[16536548, 61304010221]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDHBIACXSM5K2NFCCHQIJQNDJPHGPW4OHIYVXGCFMVT7PNLWXY4NGRNH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -448,11 +450,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[837355961, 28615160]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[837355961, 28615160]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -460,11 +462,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[806766132, 101908786034]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDHBIACXSM5K2NFCCHQIJQNDJPHGPW4OHIYVXGCFMVT7PNLWXY4NGRNH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[806766132, 101908786034]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDHBIACXSM5K2NFCCHQIJQNDJPHGPW4OHIYVXGCFMVT7PNLWXY4NGRNH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -472,11 +474,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[63217146, 66714749100]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDHBIACXSM5K2NFCCHQIJQNDJPHGPW4OHIYVXGCFMVT7PNLWXY4NGRNH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[63217146, 66714749100]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDHBIACXSM5K2NFCCHQIJQNDJPHGPW4OHIYVXGCFMVT7PNLWXY4NGRNH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -484,11 +486,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[20564294, 71957080]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[20564294, 71957080]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -496,11 +498,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[11419057, 331093236]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[11419057, 331093236]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -508,11 +510,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[297824620, 38076060650]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDHBIACXSM5K2NFCCHQIJQNDJPHGPW4OHIYVXGCFMVT7PNLWXY4NGRNH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[297824620, 38076060650]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDHBIACXSM5K2NFCCHQIJQNDJPHGPW4OHIYVXGCFMVT7PNLWXY4NGRNH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -520,11 +522,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[28863837, 1708559585]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBDRPADR3KIBJNUBNRTTO4P7NO5RVPMYKRJB5YCZUZ6B66RKYK324UJY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[28863837, 1708559585]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBDRPADR3KIBJNUBNRTTO4P7NO5RVPMYKRJB5YCZUZ6B66RKYK324UJY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -532,11 +534,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[84847975, 21950120658]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[84847975, 21950120658]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBHIQPUXLFLC5O44ZJVUTCL5LMZFLVGU5DEIGSYKBSAPFMOGTKOQEPFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -544,14 +546,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[536621, 18666742859]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC Persistent:[Balance, CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY Persistent:[Balance, CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[536621, 18666742859]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC Persistent:[Balance, CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY Persistent:[Balance, CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW]` | `-` |
 
 </details>
 
@@ -559,11 +561,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[85439, 11776320283]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[85439, 11776320283]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBVDRT5474OBUEXF5MJB3UGQ5CG7CKGCAH5M4RV5NBCDJUBZ5OXHJLOU` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -571,11 +573,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[9791351, 10094906]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[9791351, 10094906]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -583,11 +585,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -595,11 +597,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1954, 523]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1954, 523]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -607,11 +609,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[676, 1481]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDOIEBW5LN7T7PSFY6ADLPIDF52PFRX57WIYWJ637PCZ7ZFDDN5T6NCH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[676, 1481]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDOIEBW5LN7T7PSFY6ADLPIDF52PFRX57WIYWJ637PCZ7ZFDDN5T6NCH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -619,14 +621,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1378368344, 715095469]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ Persistent:[Balance, CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1378368344, 715095469]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ Persistent:[Balance, CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH]` | `-` |
 
 </details>
 
@@ -634,11 +636,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[14674880816391, 1657965830747]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[14660928736777, 1659548383793]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -646,12 +648,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[479976283, 843130001]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[479976283, 843130001]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `404415378341251888` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -659,11 +661,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1223, 913]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1223, 913]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CACXKRVCW7I6CWX6RS6ANFDKVCOUI2PB6LTDUROL3J3FMJCRZ4ZLQRF6` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -671,11 +673,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1780, 11318]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1780, 11318]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -683,11 +685,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[203753, 53990337632]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[203753, 53990337632]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -695,11 +697,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[130470245, 105170603]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBF4E5GSTVSITE5Q2ENOTEUQJPBZAU3SBDVLQMSQ7GLBRTSYGUAT722K` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[130470245, 105170603]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBF4E5GSTVSITE5Q2ENOTEUQJPBZAU3SBDVLQMSQ7GLBRTSYGUAT722K` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -707,11 +709,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[29734, 13537]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[29734, 13537]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBPMFYWP4FFV7PQUYHXJZBXS75EHR6FXYSYEZWH2UM7AUYSKI2Z3PTCG` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -719,11 +721,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[224282460, 26639079]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[224282460, 26639079]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -731,11 +733,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[6592425010, 27629166537657]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCN2LGXV7U3LLRQNAXGPQ7XK2JT2PGMUFOLDZTSLFCKNUXE3QVYEC3PF` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[6592425010, 27629166537657]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCN2LGXV7U3LLRQNAXGPQ7XK2JT2PGMUFOLDZTSLFCKNUXE3QVYEC3PF` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -743,12 +745,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[264053307972, 1780000000]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAPIOPSODD5QP4SJNIS4ASUWML4LH7ZEKTAPBJYZSMKXCATEKDZFKLHK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[264053307972, 1780000000]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAPIOPSODD5QP4SJNIS4ASUWML4LH7ZEKTAPBJYZSMKXCATEKDZFKLHK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS instance` | `-` |
 
 </details>
 
@@ -756,11 +758,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[7477045435, 1102352206797]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[7477045435, 1102352206797]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -768,11 +770,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[29387287938, 829716528763]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCN2LGXV7U3LLRQNAXGPQ7XK2JT2PGMUFOLDZTSLFCKNUXE3QVYEC3PF` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[29387287938, 829716528763]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCN2LGXV7U3LLRQNAXGPQ7XK2JT2PGMUFOLDZTSLFCKNUXE3QVYEC3PF` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -780,11 +782,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[633269613701, 152584620109]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[633269613701, 152584620109]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -792,12 +794,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[199, 6187]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[199, 6187]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `1231213` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -805,11 +807,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[999, 1004]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[999, 1004]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -817,11 +819,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[321510270105, 1484571468]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[321510270105, 1484571468]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -829,12 +831,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[4252, 254]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[4252, 254]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `1080008` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -842,12 +844,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[36897, 47322]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[36897, 47322]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `1746039834` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -855,13 +857,13 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[49004957, 19801149]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[49004957, 19801149]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `970182239733917` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC instance` | `-` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC instance` | `-` |
 
 </details>
 
@@ -869,13 +871,13 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[5691, 1606]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[5691, 1606]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `9139746` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC instance` | `-` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC instance` | `-` |
 
 </details>
 
@@ -883,12 +885,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[100000000, 100000000]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBH5FAS7EPGM4KGSUHTGMJYGNAMUUMFDXLFD7CWDWWG4JLSXBCCPAXTZ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[100000000, 100000000]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBH5FAS7EPGM4KGSUHTGMJYGNAMUUMFDXLFD7CWDWWG4JLSXBCCPAXTZ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W instance` | `-` |
 
 </details>
 
@@ -896,15 +898,15 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[8587912, 2]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W Persistent:[Balance, CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[8587912, 2]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W Persistent:[Balance, CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W instance` | `-` |
 
 </details>
 
@@ -912,11 +914,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1657503660, 67680612549]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1657503660, 67680612549]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -924,11 +926,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[23664357, 1150117656702]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDOIEBW5LN7T7PSFY6ADLPIDF52PFRX57WIYWJ637PCZ7ZFDDN5T6NCH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[23664357, 1150117656702]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDOIEBW5LN7T7PSFY6ADLPIDF52PFRX57WIYWJ637PCZ7ZFDDN5T6NCH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -936,12 +938,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[106935095794, 16614432497086]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[106871385757, 16624441684756]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `1765108175716451340613707` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -949,11 +951,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[3754142, 536601]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCEBHXWHT2UX6QQ7WZOV6KRGUILICPRFOZD2CEAHZ5AYX7EFW3RG6I2F` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[3754142, 536601]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCEBHXWHT2UX6QQ7WZOV6KRGUILICPRFOZD2CEAHZ5AYX7EFW3RG6I2F` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -961,11 +963,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1165491, 696205279055]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDAHEWKJHBOBREILPDRLCHIGTPV52UVQZWYBFVXQZAPSZVPP6BPOH4WH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1165491, 696205279055]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDAHEWKJHBOBREILPDRLCHIGTPV52UVQZWYBFVXQZAPSZVPP6BPOH4WH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -973,11 +975,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1429024853, 155688976728]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCN2LGXV7U3LLRQNAXGPQ7XK2JT2PGMUFOLDZTSLFCKNUXE3QVYEC3PF` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDAHEWKJHBOBREILPDRLCHIGTPV52UVQZWYBFVXQZAPSZVPP6BPOH4WH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1429024853, 155688976728]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCN2LGXV7U3LLRQNAXGPQ7XK2JT2PGMUFOLDZTSLFCKNUXE3QVYEC3PF` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDAHEWKJHBOBREILPDRLCHIGTPV52UVQZWYBFVXQZAPSZVPP6BPOH4WH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -985,11 +987,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[865145, 5307311266674]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDAHEWKJHBOBREILPDRLCHIGTPV52UVQZWYBFVXQZAPSZVPP6BPOH4WH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[865145, 5307311266674]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDAHEWKJHBOBREILPDRLCHIGTPV52UVQZWYBFVXQZAPSZVPP6BPOH4WH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -997,11 +999,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[20359536345, 7133918]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[20359536345, 7133918]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1009,11 +1011,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[69748004759, 185221166975]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[69748004759, 185221166975]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1021,11 +1023,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[317, 3163]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[317, 3163]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1033,11 +1035,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[9619, 104242677]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[9619, 104242677]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1045,11 +1047,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[68546946258, 15543556402115]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[68546946258, 15543556402115]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1057,12 +1059,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[429710233304, 465106293206]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[429708495863, 465108179431]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `199859652582976286621580` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1070,12 +1072,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[9238628, 553235]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[9238628, 553235]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `5091085281000` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1083,12 +1085,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[4626776, 24086763726]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[4626776, 24086763726]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `111376388071032217` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1096,11 +1098,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[20158659160, 1409291473]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[20158659160, 1409291473]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1108,11 +1110,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[271630, 42013711384]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDSSDKJZACMXIE4C25TAVLWUQWLRNXSC2TLOFTTRSUAOZOMU5PXGZYEX` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[271630, 42013711384]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDSSDKJZACMXIE4C25TAVLWUQWLRNXSC2TLOFTTRSUAOZOMU5PXGZYEX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1120,15 +1122,15 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[9, 123430]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK Persistent:[Balance, CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK instance` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[9, 123430]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK Persistent:[Balance, CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC instance` | `-` |
 
 </details>
 
@@ -1136,12 +1138,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[723007498, 120541521770]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[723007498, 120541521770]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `86703288754530874823` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1149,11 +1151,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[94250554, 55090850443412]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[94250554, 55090850443412]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1161,11 +1163,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[937991, 1069220]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBZPEXQLJCGUYTAQRQ4FGCXUV5O4TZER5WSOMCGNDNIIO4EJ4FU5GQNZ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[937991, 1069220]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBZPEXQLJCGUYTAQRQ4FGCXUV5O4TZER5WSOMCGNDNIIO4EJ4FU5GQNZ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1173,11 +1175,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1106754538807, 305871968668]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1106754538807, 305871968668]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1185,11 +1187,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[42948488116, 1673108275905]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[42948488116, 1673108275905]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1197,11 +1199,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[12651664406, 50517769221007]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[12651664406, 50517769221007]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1209,11 +1211,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[456293709300, 369164495]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[456293709300, 369164495]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1221,11 +1223,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[9341911742761, 622615805]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[9341911742761, 622615805]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1233,11 +1235,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[142440571970, 5044170]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDDL6HGNYGVRCQB37DDFTIFYMGTX36AQMCXI6U3NOAO2BBZDNGKMGQSY` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[142440571970, 5044170]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDDL6HGNYGVRCQB37DDFTIFYMGTX36AQMCXI6U3NOAO2BBZDNGKMGQSY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1245,11 +1247,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1311356302, 77875506823]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDDL6HGNYGVRCQB37DDFTIFYMGTX36AQMCXI6U3NOAO2BBZDNGKMGQSY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1311356302, 77875506823]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDDL6HGNYGVRCQB37DDFTIFYMGTX36AQMCXI6U3NOAO2BBZDNGKMGQSY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1257,11 +1259,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[11, 91549]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[11, 91549]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1269,11 +1271,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1, 1587404]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1, 1587404]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1281,11 +1283,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[371, 2700]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[371, 2700]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1293,11 +1295,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[81, 12547]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[81, 12547]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1305,11 +1307,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[113514390, 310151797383]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDAHEWKJHBOBREILPDRLCHIGTPV52UVQZWYBFVXQZAPSZVPP6BPOH4WH` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[113514390, 310151797383]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDAHEWKJHBOBREILPDRLCHIGTPV52UVQZWYBFVXQZAPSZVPP6BPOH4WH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1317,11 +1319,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2235, 450]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2235, 450]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1329,11 +1331,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[18421295377, 3544494]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[18302136366, 3567641]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1341,11 +1343,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[202759408, 20470860]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[202759408, 20470860]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1353,11 +1355,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[8558729001, 5882789]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[8558729001, 5882789]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1365,11 +1367,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1531205902, 163809687488]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1531205902, 163809687488]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1377,11 +1379,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[29724881986, 21720720700]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[29724881986, 21720720700]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1389,11 +1391,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[11379708, 12434473493]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[11379708, 12434473493]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1401,11 +1403,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[16614471190, 5520690094]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[16614471190, 5520690094]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1413,11 +1415,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[278676460, 21231188677]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[278676460, 21231188677]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1425,11 +1427,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[20360128072, 14210569]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBZPEXQLJCGUYTAQRQ4FGCXUV5O4TZER5WSOMCGNDNIIO4EJ4FU5GQNZ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[20360128072, 14210569]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBZPEXQLJCGUYTAQRQ4FGCXUV5O4TZER5WSOMCGNDNIIO4EJ4FU5GQNZ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1437,11 +1439,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[219387474993, 491619345436]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[219387474993, 491619345436]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1449,11 +1451,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[579621467, 40188701819804]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[579621467, 40188701819804]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1461,11 +1463,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[50606317361, 41106529]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[50606317361, 41106529]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1473,11 +1475,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[3225565644, 158854457]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDDS7IQJGQ2ZMO66E3MUYXZ56H2OO7RBTTAGZLZKOEA4EXCGZX65JGA7` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[3225565644, 158854457]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDDS7IQJGQ2ZMO66E3MUYXZ56H2OO7RBTTAGZLZKOEA4EXCGZX65JGA7` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1485,11 +1487,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[163343844637, 20646500336]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[163343844637, 20646500336]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1497,11 +1499,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[28078146689, 282080037]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[28078146689, 282080037]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1509,11 +1511,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[28445876871, 21184082]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[28445876871, 21184082]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1521,11 +1523,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[30833038584, 71684533701]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[30833038584, 71684533701]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1533,11 +1535,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[19130222, 213162209526]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[19130222, 213162209526]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1545,11 +1547,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[434, 2337]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[434, 2337]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1557,11 +1559,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[29250593277, 2098642590336]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[29250593277, 2098642590336]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1569,11 +1571,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2526340517, 203911147626]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBS5ZVKSSUKF4JY77CKUZPN72EDUM3OOGPYZKFC3KQVONXPJTF6UODD7` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2526340517, 203911147626]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBS5ZVKSSUKF4JY77CKUZPN72EDUM3OOGPYZKFC3KQVONXPJTF6UODD7` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1581,14 +1583,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[356, 2971]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4 Persistent:[Balance, CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[356, 2971]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4 Persistent:[Balance, CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH]` | `-` |
 
 </details>
 
@@ -1596,11 +1598,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[92868115, 106593898566]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCHATUHI32FTTTMTEYHP2UII73XGUXZ5JTNN6OBQMD3PFLSNVPTOIN54` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[92868115, 106593898566]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCHATUHI32FTTTMTEYHP2UII73XGUXZ5JTNN6OBQMD3PFLSNVPTOIN54` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1608,12 +1610,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[827965357930, 11077800]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBRNVJARECVPIB7DF6WSTY4YJQ6DS2WX5YURI5JNXPSRPYKQVKUMY2UZ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBRNVJARECVPIB7DF6WSTY4YJQ6DS2WX5YURI5JNXPSRPYKQVKUMY2UZ Persistent:[Balance, CDZKYLUACJQ4GWZ2LTVCCE4G2NTSU5IDAU3HDNBIAF3JBQFZSM4ZEYPU]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[827965357930, 11077800]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBRNVJARECVPIB7DF6WSTY4YJQ6DS2WX5YURI5JNXPSRPYKQVKUMY2UZ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBRNVJARECVPIB7DF6WSTY4YJQ6DS2WX5YURI5JNXPSRPYKQVKUMY2UZ Persistent:[Balance, CDZKYLUACJQ4GWZ2LTVCCE4G2NTSU5IDAU3HDNBIAF3JBQFZSM4ZEYPU]` | `-` |
 
 </details>
 
@@ -1621,11 +1623,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[104289716300, 700845682]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[104289716300, 700845682]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1633,14 +1635,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2729869594, 637919716252]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CC54Q7EYBMPOEK7ZX4AKG76SXD3P3LQH325OHWKPMDUYA7M3XHZLWQ2N` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CC54Q7EYBMPOEK7ZX4AKG76SXD3P3LQH325OHWKPMDUYA7M3XHZLWQ2N Persistent:[Balance, CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2729869594, 637919716252]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CC54Q7EYBMPOEK7ZX4AKG76SXD3P3LQH325OHWKPMDUYA7M3XHZLWQ2N` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CC54Q7EYBMPOEK7ZX4AKG76SXD3P3LQH325OHWKPMDUYA7M3XHZLWQ2N Persistent:[Balance, CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX instance` | `-` |
 
 </details>
 
@@ -1648,11 +1650,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[8782230626, 8277413521]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBS5ZVKSSUKF4JY77CKUZPN72EDUM3OOGPYZKFC3KQVONXPJTF6UODD7` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[8782230626, 8277413521]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBS5ZVKSSUKF4JY77CKUZPN72EDUM3OOGPYZKFC3KQVONXPJTF6UODD7` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1660,14 +1662,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[48401250599, 22226567356792]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX Persistent:[Balance, CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A Persistent:[Balance, CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[48401250599, 22226567356792]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX Persistent:[Balance, CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A Persistent:[Balance, CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z]` | `-` |
 
 </details>
 
@@ -1675,11 +1677,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CC54Q7EYBMPOEK7ZX4AKG76SXD3P3LQH325OHWKPMDUYA7M3XHZLWQ2N` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CC54Q7EYBMPOEK7ZX4AKG76SXD3P3LQH325OHWKPMDUYA7M3XHZLWQ2N` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1687,11 +1689,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[14203628392, 985255465615]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[14182580260, 986722066773]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1699,11 +1701,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1065129597994, 500382229845]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1065129597994, 500382229845]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1711,11 +1713,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[220586637877, 38463837538]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[220586637877, 38463837538]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1723,11 +1725,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[272588626, 158605747667]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[272588626, 158605747667]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1735,14 +1737,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[12882, 81]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY Persistent:[Balance, CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[12882, 81]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY Persistent:[Balance, CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N]` | `-` |
 
 </details>
 
@@ -1750,11 +1752,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[8463352936, 13889538493]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[8463352936, 13889538493]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1762,11 +1764,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1250987490627, 15135171774]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1250987490627, 15135171774]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1774,11 +1776,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[538487213676, 60826794982]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[538487213676, 60826794982]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1786,11 +1788,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[65259317089, 42600928437]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[65259317089, 42600928437]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1798,11 +1800,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[13700245289951, 90108600071]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[13700245289951, 90108600071]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1810,11 +1812,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[90037855564, 2677677432907]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[90037855564, 2677677432907]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1822,11 +1824,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[117543788139, 22739444151]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[117543788139, 22739444151]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1834,11 +1836,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[100863650528, 41810781617]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[100863650528, 41810781617]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1846,11 +1848,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[163884773, 59747680476]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[163884773, 59747680476]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1858,11 +1860,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[3601019342, 33336072855]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[3601019342, 33336072855]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1870,11 +1872,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[142116361135, 12234799155810]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[142116361135, 12234799155810]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1882,11 +1884,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[411516128354, 25611304479]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[411516128354, 25611304479]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1894,11 +1896,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[118250051, 31244828409]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[118250051, 31244828409]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBN3NCJSMOQTC6SPEYK3A44NU4VS3IPKTARJLI3Y77OH27EWBY36TP7U` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1906,11 +1908,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[87764028754, 15145522525940]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[87764028754, 15145522525940]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1918,11 +1920,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[5031542, 60292028271]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[5031542, 60292028271]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAZQYRFG7A2CZTZ2NEODHZGIOORFFKOEFV7WWZOBJEYXER56ASCUBD7P` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1930,11 +1932,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[37673836423, 1783179904]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[37673836423, 1783179904]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1942,11 +1944,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1375786186630, 50738014836]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1375786186630, 50738014836]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1954,11 +1956,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1863393188, 736240659505]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1863393188, 736240659505]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1966,11 +1968,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[17958602, 59091038373]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[17958602, 59091038373]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1978,11 +1980,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1744792477, 68552605690]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1744792477, 68552605690]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -1990,11 +1992,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[18735152336, 69016688039]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[18735152336, 69016688039]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2002,11 +2004,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1021747300842, 11235739658]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1021747300842, 11235739658]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2014,11 +2016,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[18771674871, 804547854885]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[18771674871, 804547854885]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2026,11 +2028,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[15096131235, 92542374456]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[15096131235, 92542374456]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2038,11 +2040,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[51530654073, 14208197686]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[51530654073, 14208197686]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2050,11 +2052,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[11190430, 6659257443]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[11190430, 6659257443]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2062,11 +2064,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[76610681683145, 157629069670]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[76610681683145, 157629069670]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2074,11 +2076,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[28388333096, 48210512811]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[28388333096, 48210512811]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2086,11 +2088,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[9551724752, 24595483521]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[9551724752, 24595483521]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCKCKCPHYVXQD4NECBFJTFSCU2AMSJGCNG4O6K4JVRE2BLPR7WNDBQIQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2098,11 +2100,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1430177846, 24720821571753]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1430177846, 24720821571753]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2110,11 +2112,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[37309302509935, 255257901]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[37309302509935, 255257901]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2122,11 +2124,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[13059159112884, 758697764]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[13059159112884, 758697764]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2134,11 +2136,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[20480872077733, 176506321890]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[20480872077733, 176506321890]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2146,11 +2148,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[154391685205, 172266804896]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[155721381286, 170800203738]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAESLMGW5LYTIEJI7FJHK6SFSWRELLNVX5Q4WR4UZEALMTRWQDBKDPAG` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2158,11 +2160,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[388129063, 240306327297]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[388129063, 240306327297]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2170,11 +2172,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1318294810, 237542301982]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1318294810, 237542301982]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2182,11 +2184,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[162890565, 246338229152]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[162890565, 246338229152]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD5DHFTAIWW6EL5BDCIH4OM3XHB6K5DKCBHSTWTZZPSHQ3NVVEGFQIU3` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2194,11 +2196,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[3297205196, 46177045]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBWNWMD2XSJFQFAU5V3J3VJ7R2DZLLKB4SLIV6RPEBIO26IIJPCLHSTF` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[3297205196, 46177045]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBWNWMD2XSJFQFAU5V3J3VJ7R2DZLLKB4SLIV6RPEBIO26IIJPCLHSTF` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2206,11 +2208,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[4613258765, 180306191190]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDN7OPF6MK6RRZY4IDDDLTV5C3K4XLNOVDJRB66W4EQJT553IXQIETB3` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[4613258765, 180306191190]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDN7OPF6MK6RRZY4IDDDLTV5C3K4XLNOVDJRB66W4EQJT553IXQIETB3` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2218,12 +2220,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[10978000, 834863917182]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB6YTYJEI7N44WPPZPXHIZV3NBFZKJWJDKCDVLQFJWBUH3JVQOCOOS3R` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB6YTYJEI7N44WPPZPXHIZV3NBFZKJWJDKCDVLQFJWBUH3JVQOCOOS3R Persistent:[Balance, CDENQLETAFBSGZKPPFGL7ANOXZ2YWVOMHNT27NEBMYKZNY3NQQU52UYR]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[10978000, 834863917182]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB6YTYJEI7N44WPPZPXHIZV3NBFZKJWJDKCDVLQFJWBUH3JVQOCOOS3R` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB6YTYJEI7N44WPPZPXHIZV3NBFZKJWJDKCDVLQFJWBUH3JVQOCOOS3R Persistent:[Balance, CDENQLETAFBSGZKPPFGL7ANOXZ2YWVOMHNT27NEBMYKZNY3NQQU52UYR]` | `-` |
 
 </details>
 
@@ -2231,12 +2233,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[4745544, 1918799192618]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNJXL6YAWQECJCIUN4ZNXL4NSVV2RWSID2PN7XU53KMJTJHNH2SG2EH` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDNJXL6YAWQECJCIUN4ZNXL4NSVV2RWSID2PN7XU53KMJTJHNH2SG2EH Persistent:[Balance, CBK5HCWOFNEUHUTK2RMFVBJWNJFYUVMM2TFTZXYJZTBTUQKOZ4WCKMIZ]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[4745544, 1918799192618]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNJXL6YAWQECJCIUN4ZNXL4NSVV2RWSID2PN7XU53KMJTJHNH2SG2EH` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDNJXL6YAWQECJCIUN4ZNXL4NSVV2RWSID2PN7XU53KMJTJHNH2SG2EH Persistent:[Balance, CBK5HCWOFNEUHUTK2RMFVBJWNJFYUVMM2TFTZXYJZTBTUQKOZ4WCKMIZ]` | `-` |
 
 </details>
 
@@ -2244,11 +2246,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[63366551192, 20767866]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[63366551192, 20767866]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAU7TR4L52CSCYOLOPXPJJ7T6EMEXTEE4XKRH2ASY23EFYEMU5WUFYP2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2256,11 +2258,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2067928885, 71495192746]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2067928885, 71495192746]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2268,11 +2270,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[306232404120, 63426081321]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[306232404120, 63426081321]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2280,11 +2282,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[46945328205, 345730832]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[46945328205, 345730832]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2292,11 +2294,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[574272972, 14248946434]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[574272972, 14248946434]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2304,11 +2306,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[42763317, 26948461195]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[42763317, 26948461195]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2316,11 +2318,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[4765518685426, 19427212180]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[4765518685426, 19427212180]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2328,11 +2330,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[733010738, 51467090125]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[733010738, 51467090125]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2340,11 +2342,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[53429298, 36477303281]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[53429298, 36477303281]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2352,11 +2354,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[224262159, 7346047404]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBWNWMD2XSJFQFAU5V3J3VJ7R2DZLLKB4SLIV6RPEBIO26IIJPCLHSTF` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[224262159, 7346047404]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBWNWMD2XSJFQFAU5V3J3VJ7R2DZLLKB4SLIV6RPEBIO26IIJPCLHSTF` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2364,11 +2366,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[58155034, 26697015507]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[58155034, 26697015507]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAAV3AE3VKD2P4TY7LWTQMMJHIJ4WOCZ5ANCIJPC3NRSERKVXNHBU2W7` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2376,11 +2378,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[855, 22716971783]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[855, 22716971783]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAO7DDJNGMOYQPRYDY5JVZ5YEK4UQBSMGLAEWRCUOTRMDSBMGWSAATDZ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2388,11 +2390,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[3358689324, 14986113037]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCN2LGXV7U3LLRQNAXGPQ7XK2JT2PGMUFOLDZTSLFCKNUXE3QVYEC3PF` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDLM7CAO7TADGGMJBBAIWLMGMEDRFJ3DQHX3IUF24BUDNBGGJ6NGMXTB` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[3358689324, 14986113037]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCN2LGXV7U3LLRQNAXGPQ7XK2JT2PGMUFOLDZTSLFCKNUXE3QVYEC3PF` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDLM7CAO7TADGGMJBBAIWLMGMEDRFJ3DQHX3IUF24BUDNBGGJ6NGMXTB` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2400,11 +2402,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2469, 133129]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2469, 133129]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2412,11 +2414,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[398548610762776, 40146927874344628356]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[398548610762776, 40146927874344628356]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2424,11 +2426,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[47244, 22]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBVWPBYEDJ7GYIUHL2HITMEEWM75WAMFINIQCR4ZAFZ62ISDFBVERQCX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[47244, 22]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBVWPBYEDJ7GYIUHL2HITMEEWM75WAMFINIQCR4ZAFZ62ISDFBVERQCX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2436,11 +2438,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1733987822, 43581487]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCUMQ5V3I3V3TQ4B2VNTK7JZNZWTGZBWLIBY6WSXCKJXTR74ZGN3XD5V` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1733987822, 43581487]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCUMQ5V3I3V3TQ4B2VNTK7JZNZWTGZBWLIBY6WSXCKJXTR74ZGN3XD5V` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2448,11 +2450,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2911248538693, 12887110360]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2911248538693, 12887110360]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2460,11 +2462,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2237694465704, 26399073317]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2237694465704, 26399073317]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2472,11 +2474,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[10844603549074, 23025361992]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[10844603549074, 23025361992]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2484,11 +2486,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1507242592747, 4928728048]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1507242592747, 4928728048]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CATG6OZMYVDBLY2P7E5I6RTL4RCTAVJXLL75L2FK3K556DKDELJ4SSWD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNGOXGJ34XJ7P7FTKSBYPEHGJWB6YH4VISE4CLLEGWC2ZUQ6WXYOLFM` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2496,11 +2498,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[994740, 1430193]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAANCS7TKC7IFWLRACKL4T4HMNMDUWSWNOL5EV244TVQCU3O7BM7N4VD` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCUYL75XNUTAHFE3RZAN7NEFQWZ7OIRJZNN4KUXXPA34RAHVUGLTBGT5` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[994740, 1430193]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAANCS7TKC7IFWLRACKL4T4HMNMDUWSWNOL5EV244TVQCU3O7BM7N4VD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCUYL75XNUTAHFE3RZAN7NEFQWZ7OIRJZNN4KUXXPA34RAHVUGLTBGT5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2508,11 +2510,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1216960, 1190164]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAANCS7TKC7IFWLRACKL4T4HMNMDUWSWNOL5EV244TVQCU3O7BM7N4VD` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB2J5FHCJJBQE5UPQ5FPZAWIEQD5KKP4GWLZZ3QT5EFVIT3FW5CI2OGK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1216960, 1190164]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAANCS7TKC7IFWLRACKL4T4HMNMDUWSWNOL5EV244TVQCU3O7BM7N4VD` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB2J5FHCJJBQE5UPQ5FPZAWIEQD5KKP4GWLZZ3QT5EFVIT3FW5CI2OGK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2520,14 +2522,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2028248156, 6864596574625083]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4 instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T Persistent:[Balance, CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX Persistent:[Balance, CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2028248156, 6864596574625083]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4 instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T Persistent:[Balance, CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX Persistent:[Balance, CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4]` | `-` |
 
 </details>
 
@@ -2535,11 +2537,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[774838497984731, 113590548]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[774838497984731, 113590548]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2547,11 +2549,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[3274039308532, 2822584265343233]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[3274039308532, 2822584265343233]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBT2U7I6J7LSEEJQQXBEOSRXNRNLH5UQPWG74Q36J3RHNQOQ5KEFCJ4Y` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2559,14 +2561,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1663, 609]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV Persistent:[Balance, CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1663, 609]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV Persistent:[Balance, CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ]` | `-` |
 
 </details>
 
@@ -2574,11 +2576,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1418126191, 931185617457]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1418126191, 931185617457]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2586,14 +2588,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[36042779408, 3719785546]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK Persistent:[Balance, CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC Persistent:[Balance, CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[36042779408, 3719785546]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK Persistent:[Balance, CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC Persistent:[Balance, CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C]` | `-` |
 
 </details>
 
@@ -2601,11 +2603,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[22463665150, 97366234143]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[22463665150, 97366234143]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2613,11 +2615,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[21563833097, 34827999661]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[21563833097, 34827999661]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCYFFNXEMQZG4TGMYDRQYRWROCSJCDJBZI6JC6BGBTYB2SJAQKQICON5` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2625,11 +2627,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[134096064, 733081260164]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[134096064, 733081260164]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2637,11 +2639,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[401162976182, 69064986]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[401162976182, 69064986]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2649,11 +2651,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[13040279270241338, 14506923723]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[13040279270241338, 14506923723]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2661,14 +2663,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[12651, 80]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J Persistent:[Balance, CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6 instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[12651, 80]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J Persistent:[Balance, CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6 instance` | `-` |
 
 </details>
 
@@ -2676,15 +2678,15 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2407254, 3786839]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP Persistent:[Balance, CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2407254, 3786839]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP Persistent:[Balance, CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI]` | `-` |
 
 </details>
 
@@ -2692,15 +2694,15 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[5, 214917]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U Persistent:[Balance, CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[5, 214917]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U Persistent:[Balance, CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U instance` | `-` |
 
 </details>
 
@@ -2708,15 +2710,15 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[5, 214917]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46 Persistent:[Balance, CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46 instance` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[5, 214917]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46 Persistent:[Balance, CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46 instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG instance` | `-` |
 
 </details>
 
@@ -2724,15 +2726,15 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[5, 214917]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP Persistent:[Balance, CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[5, 214917]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP Persistent:[Balance, CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP instance` | `-` |
 
 </details>
 
@@ -2740,14 +2742,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[20, 52086]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB Persistent:[Balance, CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[20, 52086]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB Persistent:[Balance, CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL instance` | `-` |
 
 </details>
 
@@ -2755,14 +2757,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[5970, 169]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ Persistent:[Balance, CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[5970, 169]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ Persistent:[Balance, CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR]` | `-` |
 
 </details>
 
@@ -2770,14 +2772,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[20, 51349]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA Persistent:[Balance, CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[20, 51349]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA Persistent:[Balance, CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD]` | `-` |
 
 </details>
 
@@ -2785,14 +2787,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[322, 3119]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T Persistent:[Balance, CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[322, 3119]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T Persistent:[Balance, CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J instance` | `-` |
 
 </details>
 
@@ -2800,11 +2802,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1427340208625, 349118525420]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1427340208625, 349118525420]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2812,11 +2814,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[785568085762, 2063172140140]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[785568085762, 2063172140140]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2824,11 +2826,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[304004008546, 3647829456]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[304004008546, 3647829456]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2836,11 +2838,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2567413448672, 697254184999]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2567413448672, 697254184999]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2848,14 +2850,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[7351, 139]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW Persistent:[Balance, CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J Persistent:[Balance, CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[7351, 139]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW Persistent:[Balance, CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J Persistent:[Balance, CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR instance` | `-` |
 
 </details>
 
@@ -2863,11 +2865,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[28447939605, 30112184833969]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDRAGD2HAI6EDPK626ENJLNMHB4QUVVW6BFYO34P26DBMP2ZB3CF6MDK` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[28447939605, 30112184833969]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDRAGD2HAI6EDPK626ENJLNMHB4QUVVW6BFYO34P26DBMP2ZB3CF6MDK` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2875,13 +2877,13 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAEEZ3FQIAY7IYPBFIFG5SIDWRJIBPKHKQKOV3FNMLQR4UFDQ4AQARLA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAEEZ3FQIAY7IYPBFIFG5SIDWRJIBPKHKQKOV3FNMLQR4UFDQ4AQARLA instance` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CCUDPPE266TGD5XIUDDLZDXMGKEKDWF3ISSTPXVAKC57MX7XURHHZX4J instance` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAEEZ3FQIAY7IYPBFIFG5SIDWRJIBPKHKQKOV3FNMLQR4UFDQ4AQARLA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAEEZ3FQIAY7IYPBFIFG5SIDWRJIBPKHKQKOV3FNMLQR4UFDQ4AQARLA instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCUDPPE266TGD5XIUDDLZDXMGKEKDWF3ISSTPXVAKC57MX7XURHHZX4J instance` | `-` |
 
 </details>
 
@@ -2889,11 +2891,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[406974192999, 82613073546]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[406974192999, 82613073546]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2901,11 +2903,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[43254662528, 891234873290]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[43254662528, 891234873290]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2913,14 +2915,14 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[164317, 7]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34 instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW Persistent:[Balance, CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34]` | `-` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[164317, 7]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34 instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW Persistent:[Balance, CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34]` | `-` |
 
 </details>
 
@@ -2928,11 +2930,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1376709269, 1257097852182]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1376709269, 1257097852182]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2940,11 +2942,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[192989820802, 1355958]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCKVWAHBGZMHDV5V6XZYU6C26PPGWXKOPCUWAJ3TDOWMB755J2PSIEL6` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[192989820802, 1355958]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCKVWAHBGZMHDV5V6XZYU6C26PPGWXKOPCUWAJ3TDOWMB755J2PSIEL6` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2952,11 +2954,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[80658510, 1253137803822]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCKVWAHBGZMHDV5V6XZYU6C26PPGWXKOPCUWAJ3TDOWMB755J2PSIEL6` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[80658510, 1253137803822]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCKVWAHBGZMHDV5V6XZYU6C26PPGWXKOPCUWAJ3TDOWMB755J2PSIEL6` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2964,11 +2966,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[36352281726, 1791176239462]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCBNWP5L7ZSXA3DBWCMFAVKFVRW3ZHWO7B5J557W42O64DDZNPJP7VDS` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[36342325607, 1791668415600]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCBNWP5L7ZSXA3DBWCMFAVKFVRW3ZHWO7B5J557W42O64DDZNPJP7VDS` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2976,11 +2978,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1890176179410, 4594542487]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCBNWP5L7ZSXA3DBWCMFAVKFVRW3ZHWO7B5J557W42O64DDZNPJP7VDS` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1889280928000, 4596726201]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCBNWP5L7ZSXA3DBWCMFAVKFVRW3ZHWO7B5J557W42O64DDZNPJP7VDS` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -2988,11 +2990,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[110991895, 175953]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CDNDPEI4X6NYKEVAIOH2T3AIVYOWY6LDT7RITBTT3XXTIETTUSATZQ7A` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CD3ZMWOS4PZS2RQITEHBOTS27DTDP4QKOK7IEO5IB64GQKHRJYTVL3SW` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[110991895, 175953]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CDNDPEI4X6NYKEVAIOH2T3AIVYOWY6LDT7RITBTT3XXTIETTUSATZQ7A` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CD3ZMWOS4PZS2RQITEHBOTS27DTDP4QKOK7IEO5IB64GQKHRJYTVL3SW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3000,11 +3002,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[453505872, 398837480]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNDPEI4X6NYKEVAIOH2T3AIVYOWY6LDT7RITBTT3XXTIETTUSATZQ7A` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[453505872, 398837480]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNDPEI4X6NYKEVAIOH2T3AIVYOWY6LDT7RITBTT3XXTIETTUSATZQ7A` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3012,11 +3014,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[306702951, 290941919]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CDNDPEI4X6NYKEVAIOH2T3AIVYOWY6LDT7RITBTT3XXTIETTUSATZQ7A` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[306702951, 290941919]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CDNDPEI4X6NYKEVAIOH2T3AIVYOWY6LDT7RITBTT3XXTIETTUSATZQ7A` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3024,11 +3026,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCLYKRE2V4ZGDQZHF35XY4QE4GEX6XGR2YCI2H4NJPZ6VF3ON3TW5L2E` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCLYKRE2V4ZGDQZHF35XY4QE4GEX6XGR2YCI2H4NJPZ6VF3ON3TW5L2E` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3036,11 +3038,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CC5UXGDQJKEED33ZPFUAC37333YS5B2X4EIJQFXAKLSSGH7C4UMZRPCT` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CC5UXGDQJKEED33ZPFUAC37333YS5B2X4EIJQFXAKLSSGH7C4UMZRPCT` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3048,11 +3050,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[81923204430, 53688445]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[81923204430, 53688445]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBYFV4W2LTMXYZ3XWFX5BK2BY255DU2DSXNAE4FJ5A5VYUWGIBJDOIGG` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3060,11 +3062,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[7, 164495]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CAU7YEG72FUKYG6MZNUQW23MMJ7KIRWMRPB24NKLNVGQ5FOAAUCAL574` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[7, 164495]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CAU7YEG72FUKYG6MZNUQW23MMJ7KIRWMRPB24NKLNVGQ5FOAAUCAL574` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3072,11 +3074,11 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction)` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CA2GFALV3QBFRPHBGX332ZNZU5GVVDO2UICXE7HCH7434FMT2XAEWX3X` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[0, 0]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CA2GFALV3QBFRPHBGX332ZNZU5GVVDO2UICXE7HCH7434FMT2XAEWX3X` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3084,12 +3086,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[1222581309453160, 5678]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[1222581309453160, 5678]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `6941816675075042480` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CBZ4DCE7PYMUTOAKKUTRSUPT3FJFVOWCSKWUM5A72D6SAVMUJE5JN2PJ` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CBZ4DCE7PYMUTOAKKUTRSUPT3FJFVOWCSKWUM5A72D6SAVMUJE5JN2PJ` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3097,12 +3099,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[448698359, 719970165914]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[448698359, 719970165914]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `323049431974569535126` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3110,12 +3112,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[12111362362, 402949939515]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[12111362362, 402949939515]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `4862400000000000000000` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCBNWP5L7ZSXA3DBWCMFAVKFVRW3ZHWO7B5J557W42O64DDZNPJP7VDS` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCBNWP5L7ZSXA3DBWCMFAVKFVRW3ZHWO7B5J557W42O64DDZNPJP7VDS` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3123,12 +3125,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[2899364, 47902962584]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[2899364, 47902962584]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `138656000000000000` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CB3YA656OYIHU57657I5KGSBRHE5I3OZU4VFC22PYAOANFZHEWNYGAGP` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3136,12 +3138,12 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[510029744, 9804510]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[510029744, 9804510]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `5000000000000000` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CC2MTI3REEQUMDJYOLQHK4D6GPGSTGPZOWH3G75SECSOTOH7L7GGLG5O` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CC2MTI3REEQUMDJYOLQHK4D6GPGSTGPZOWH3G75SECSOTOH7L7GGLG5O` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
 
@@ -3149,11 +3151,36 @@ Cost: over 1160 calls that succeed on both, the candidate needs +0.0% to +1.9% C
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction)` |
-| BLOCK | `get_reserves()` | call fails on the candidate | `[3000000000, 25088226000]` | `Error(Context, InvalidAction)` |
+| BLOCK | `factory()` | call fails on the candidate | `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, factory)` |
+| BLOCK | `get_reserves()` | call fails on the candidate | `[3000000000, 25088226000]` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
 | BLOCK | `k_last()` | result changed | `75264678000000000000` | `0` |
-| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_0()` | call fails on the candidate | `CACW7MR5BCJWBZEC6XONNRPIB5FCIQGTDO3IMYTHLUA3NE46XKM4N356` | `Error(Context, InvalidAction)` |
-| BLOCK | `token_1()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction)` |
+| BLOCK | `sync()` | call fails on the candidate | `()` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, sync)` |
+| BLOCK | `token_0()` | call fails on the candidate | `CACW7MR5BCJWBZEC6XONNRPIB5FCIQGTDO3IMYTHLUA3NE46XKM4N356` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_0)` |
+| BLOCK | `token_1()` | call fails on the candidate | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA` | `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, token_1)` |
 
 </details>
+
+| Transaction | Ledger | Call | Verdict | Findings |
+|---|---|---|---|---|
+| `dc246e…f505` | 66069410 | `CBZV3H…UDFZ` exec | BLOCK | call fails on the candidate: `[(), [150000000, 2161]]` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `b1e4e5…0dd1` | 66069485 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `3186042505` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `86abc7…3871` | 66069561 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `244576088` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `28ef5d…e495` | 66069612 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `4835682587` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `1cc982…f6a8` | 66069625 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `3919259950` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `3f3d4f…c2da` | 66069813 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `4501105719` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `6efaf0…32ee` | 66069819 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `3097717671` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `6c0b28…3829` | 66069823 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `22679641735` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `bb4d64…6b20` | 66069826 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `25016899115` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `74e811…4ef8` | 66069829 | `CA3TBP…FD4J` ss | BLOCK | result changed: `[4208279346, 4209909172]` -> `[3881395526, 3882200843]`<br>events changed: `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, GBX2LKHYUNPL7YMNFDCQUM4SAI77J6GKPCC7HPIIPG6O6F7OUMRP2FBB, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "native"] 3881395526; CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE, "native"] 3881395526; CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 [transfer, CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"] 462232111; CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE [trade, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL] [3881395526, 462232111, 1940698]; CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE [update_reserves] [69525894937543, 8287605642967]; CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ, "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"] 462232111; CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG [transfer, CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH"] 465888568; CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ [trade, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75, CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL] [462232111, 465888568, 462233]; CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ [update_reserves] [211887098393, 895909857232]; CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ [pool_state] [U256(UInt256Parts { hi_hi: 0, hi_lo: 0, lo_hi: 4314074300, lo_lo: 3903360446348612672 }), 88, 215203490683207]; CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CAF63CNDJBATL376WDN5KUNN32JQKNYC26SQ62OLXYMAWBYE23P6M5WT, "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH"] 465888568; CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK [transfer, CAF63CNDJBATL376WDN5KUNN32JQKNYC26SQ62OLXYMAWBYE23P6M5WT, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"] 2397263703434; CAF63CNDJBATL376WDN5KUNN32JQKNYC26SQ62OLXYMAWBYE23P6M5WT [trade, CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG, CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL] [465888568, 2397263703434, 698833]; CAF63CNDJBATL376WDN5KUNN32JQKNYC26SQ62OLXYMAWBYE23P6M5WT [update_reserves] [2329978669514231, 451919025328]; CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S, "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"] 2397263703434; CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "native"] 3882200843; CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S [trade, CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL] [2397263703434, 3882200843, 7191791111]; CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S [update_reserves] [5040771873150, 6350664936575627]; CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S [pool_state] [U256(UInt256Parts { hi_hi: 0, hi_lo: 0, lo_hi: 106568175192, lo_lo: 12622098360577807294 }), 64230, 17670358750185640]; CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, GBX2LKHYUNPL7YMNFDCQUM4SAI77J6GKPCC7HPIIPG6O6F7OUMRP2FBB, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "native"] 326883820; CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE, "native"] 326883820; CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 [transfer, CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"] 38925962; CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE [trade, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL] [326883820, 38925962, 163442]; CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE [update_reserves] [69526221657921, 8287566717005]; CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP, "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"] 38925962; CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP, GBX2LKHYUNPL7YMNFDCQUM4SAI77J6GKPCC7HPIIPG6O6F7OUMRP2FBB, "native"] 327708329; CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP ["SoroswapPair", sync] {new_reserve_0: 95628827652, new_reserve_1: 11363864725}; CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP ["SoroswapPair", swap] {amount_0_in: 0, amount_0_out: 327708329, amount_1_in: 38925962, amount_1_out: 0, to: GBX2LKHYUNPL7YMNFDCQUM4SAI77J6GKPCC7HPIIPG6O6F7OUMRP2FBB}; CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, GBX2LKHYUNPL7YMNFDCQUM4SAI77J6GKPCC7HPIIPG6O6F7OUMRP2FBB, "native"] 3882200843` -> `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, GBX2LKHYUNPL7YMNFDCQUM4SAI77J6GKPCC7HPIIPG6O6F7OUMRP2FBB, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "native"] 3881395526; CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE, "native"] 3881395526; CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 [transfer, CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"] 462232111; CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE [trade, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL] [3881395526, 462232111, 1940698]; CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE [update_reserves] [69525894937543, 8287605642967]; CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ, "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"] 462232111; CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG [transfer, CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH"] 465888568; CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ [trade, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75, CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL] [462232111, 465888568, 462233]; CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ [update_reserves] [211887098393, 895909857232]; CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ [pool_state] [U256(UInt256Parts { hi_hi: 0, hi_lo: 0, lo_hi: 4314074300, lo_lo: 3903360446348612672 }), 88, 215203490683207]; CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CAF63CNDJBATL376WDN5KUNN32JQKNYC26SQ62OLXYMAWBYE23P6M5WT, "sUSD:GCHW7CWI7GMIYQYFXMFJNJX5645XGWIINIAEQK3SABQO6CAYL5T7JYIH"] 465888568; CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK [transfer, CAF63CNDJBATL376WDN5KUNN32JQKNYC26SQ62OLXYMAWBYE23P6M5WT, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"] 2397263703434; CAF63CNDJBATL376WDN5KUNN32JQKNYC26SQ62OLXYMAWBYE23P6M5WT [trade, CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG, CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL] [465888568, 2397263703434, 698833]; CAF63CNDJBATL376WDN5KUNN32JQKNYC26SQ62OLXYMAWBYE23P6M5WT [update_reserves] [2329978669514231, 451919025328]; CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S, "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"] 2397263703434; CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, "native"] 3882200843; CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S [trade, CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL] [2397263703434, 3882200843, 7191791111]; CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S [update_reserves] [5040771873150, 6350664936575627]; CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S [pool_state] [U256(UInt256Parts { hi_hi: 0, hi_lo: 0, lo_hi: 106568175192, lo_lo: 12622098360577807294 }), 64230, 17670358750185640]; CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA [transfer, CDAO7LQWBA35FWKFU67VTSKMQQYNLYGIZ7SS6RADESRGKRT47NO3G5CL, GBX2LKHYUNPL7YMNFDCQUM4SAI77J6GKPCC7HPIIPG6O6F7OUMRP2FBB, "native"] 3882200843`<br>stored CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE instance differs: `{[Admin]: GAV5FBMKD2ZF4X2MGWDNQYUP7KFL7MRM6HZBY7HKQLB4BRHSCCX5J6VS, [ConfigStorage]: CAUJNVN5DWOBCKLV5KPR3KRQBKRI7L2X7VOUAWF5FDISVSQNXCEYITPJ, [Decimals]: [7, 7], [EmAdminTransferOwnershipDeadline]: 0, [EmPauseAdmins]: [GA6MVTGQDCJPP27IAMG6PSDTWOJYTD3NUTLR2W54ADBCBY7OID5YUDSI], [EmergencyAdmin]: GCGZ6E5RBUKLNB4VZ5RC65C4QMBSBJ3COVRRJCWAMCXJC36LB7YYWEKM, [EmergencyMode]: false, [ExcludedShares]: 0, [FeeFraction]: 10, [FutureEmergencyAdmin]: GCGZ6E5RBUKLNB4VZ5RC65C4QMBSBJ3COVRRJCWAMCXJC36LB7YYWEKM, [FutureWASM]: 0xba2e2579b70bb3bf1df0ce47908b4c490bb17a926d3836fd5fc033e598b556b5, [GaugeFutureWASM]: 0xc3bf2eb31ad3c7950f263a572faf9a6c6618282e253a398d85b4e7754d10679a, [IsKilledClaim]: false, [OperationsAdmin]: GBVQPX2LQ55HLRMLIWBEYVVQL3SZ5RFPRKYLRSLZU4XRIWAXW2KQIMMD, [Operator]: GCXYKA3BM574WC6TWESEDUGUJTNQ5SVCFMHWLQ634H5FTE7FYPV3JH3X, [PauseAdmin]: GA6MA665XVKHTQUZVSMUKUPGT7OREJNCLAZ5ZEH5CXPKYTWFJKZ3YSEK, [Plane]: CCABO2IQYDWRGGQ4DYQ73CV3ZFDBRZTEQNDDJMFT7JZO54CLS4RYJROY, [PoolRewardConfig]: {expired_at: 1797653717, tps: 3356924}, [PoolRewardData]: {accumulated: 2213956088874644, block: 28740, claimed: 1312527981968586, last_time: 1797609768}, [ProtocolFeeA]: 10640973116, [ProtocolFeeB]: 1299375450, [ProtocolFeeFraction]: 5000, [ReserveA]: 69526221657921, [ReserveB]: 8287566717005, [ReservesSyncLedger]: 66069829, [RewardBoostFeed]: CBKCROE56TU2FTT3C5CVN676PYVLTOQUQDHHH57GLWDY5VOKSCZPGOFN, [RewardBoostToken]: CARCKZ66U4AI2545NS4RAF47QVEXG3PRRCDA52H4Q3FDRAGSMP4BRU3W, [RewardGaugesMap]: {CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA: CD5KQ4JXGM6F6LFT5WIDPBWVKLX4ZKX4RH6KSNQ3NTTTLUM7EQPDBGD3}, [RewardToken]: CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK, [Router]: CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK, [SystemFeeAdmin]: GB57YDVGLL2BAVOXHPXYCZR77J4MLPLMGJKFMTUKMHFI2AEGS4SGGW7N, [TokenA]: CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA, [TokenB]: CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75, [TokenFutureWASM]: 0x72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624, [TokenShare]: CAVKLYY4RWFQBRA2YI5GTGGXKUKJQI3JLAHDGXMS7L5RDH6X6A47NMOZ, [TotalShares]: 21667032755234, [UpgradeDeadline]: 0, [WorkingSupply]: 26671757230225}` -> `{[Admin]: GAV5FBMKD2ZF4X2MGWDNQYUP7KFL7MRM6HZBY7HKQLB4BRHSCCX5J6VS, [ConfigStorage]: CAUJNVN5DWOBCKLV5KPR3KRQBKRI7L2X7VOUAWF5FDISVSQNXCEYITPJ, [Decimals]: [7, 7], [EmAdminTransferOwnershipDeadline]: 0, [EmPauseAdmins]: [GA6MVTGQDCJPP27IAMG6PSDTWOJYTD3NUTLR2W54ADBCBY7OID5YUDSI], [EmergencyAdmin]: GCGZ6E5RBUKLNB4VZ5RC65C4QMBSBJ3COVRRJCWAMCXJC36LB7YYWEKM, [EmergencyMode]: false, [ExcludedShares]: 0, [FeeFraction]: 10, [FutureEmergencyAdmin]: GCGZ6E5RBUKLNB4VZ5RC65C4QMBSBJ3COVRRJCWAMCXJC36LB7YYWEKM, [FutureWASM]: 0xba2e2579b70bb3bf1df0ce47908b4c490bb17a926d3836fd5fc033e598b556b5, [GaugeFutureWASM]: 0xc3bf2eb31ad3c7950f263a572faf9a6c6618282e253a398d85b4e7754d10679a, [IsKilledClaim]: false, [OperationsAdmin]: GBVQPX2LQ55HLRMLIWBEYVVQL3SZ5RFPRKYLRSLZU4XRIWAXW2KQIMMD, [Operator]: GCXYKA3BM574WC6TWESEDUGUJTNQ5SVCFMHWLQ634H5FTE7FYPV3JH3X, [PauseAdmin]: GA6MA665XVKHTQUZVSMUKUPGT7OREJNCLAZ5ZEH5CXPKYTWFJKZ3YSEK, [Plane]: CCABO2IQYDWRGGQ4DYQ73CV3ZFDBRZTEQNDDJMFT7JZO54CLS4RYJROY, [PoolRewardConfig]: {expired_at: 1797653717, tps: 3356924}, [PoolRewardData]: {accumulated: 2213956088874644, block: 28740, claimed: 1312527981968586, last_time: 1797609768}, [ProtocolFeeA]: 10640809674, [ProtocolFeeB]: 1299375450, [ProtocolFeeFraction]: 5000, [ReserveA]: 69525894937543, [ReserveB]: 8287605642967, [ReservesSyncLedger]: 66069829, [RewardBoostFeed]: CBKCROE56TU2FTT3C5CVN676PYVLTOQUQDHHH57GLWDY5VOKSCZPGOFN, [RewardBoostToken]: CARCKZ66U4AI2545NS4RAF47QVEXG3PRRCDA52H4Q3FDRAGSMP4BRU3W, [RewardGaugesMap]: {CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA: CD5KQ4JXGM6F6LFT5WIDPBWVKLX4ZKX4RH6KSNQ3NTTTLUM7EQPDBGD3}, [RewardToken]: CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK, [Router]: CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK, [SystemFeeAdmin]: GB57YDVGLL2BAVOXHPXYCZR77J4MLPLMGJKFMTUKMHFI2AEGS4SGGW7N, [TokenA]: CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA, [TokenB]: CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75, [TokenFutureWASM]: 0x72eb5d52c532e78ccc6c8a7f8523c458e03764074717172f69c2539e754ce624, [TokenShare]: CAVKLYY4RWFQBRA2YI5GTGGXKUKJQI3JLAHDGXMS7L5RDH6X6A47NMOZ, [TotalShares]: 21667032755234, [UpgradeDeadline]: 0, [WorkingSupply]: 26671757230225}`<br>stored CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP instance differs: `{0: CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA, 1: CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75, 2: 95628827652, 3: 11363864725, 4: CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2, 5: 1081275489419454314589, METADATA: {decimal: 7, name: "native-USDC Soroswap LP Token", symbol: "native-USDC-SOROSWAP-LP"}, [TotalSupply]: 27809718347}` -> `(not written)`<br>stored CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE] differs: `{amount: 69536862631037, authorized: true, clawback: false}` -> `{amount: 69536535747217, authorized: true, clawback: false}`<br>stored CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP] differs: `{amount: 95628827652, authorized: true, clawback: false}` -> `(not written)`<br>stored CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE] differs: `{amount: 8288866092455, authorized: true, clawback: false}` -> `{amount: 8288905018417, authorized: true, clawback: false}`<br>stored CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP] differs: `{amount: 11363864725, authorized: true, clawback: false}` -> `(not written)`<br>stored GBX2LKHYUNPL7YMNFDCQUM4SAI77J6GKPCC7HPIIPG6O6F7OUMRP2FBB account differs: `balance 499636250823` -> `balance 499635426314` |
+| `9a9c6a…4da6` | 66069834 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `76635951` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `ffedb0…1609` | 66069835 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `270936219` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `c992a7…07ba` | 66069838 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `241869407` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `2eb78d…ce00` | 66069845 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `11574758` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `82fd97…6d2a` | 66069872 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `7670194` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `0ac7a6…c875` | 66069878 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `1993563` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `e32c43…5dda` | 66069879 | `CD5D72…FAVG` t | BLOCK | current code differs from the chain: returns 6753713; the chain recorded 6749034; emits 20 event(s) that differ from the 19 the chain recorded; leaves 9 ledger entries different from the chain's (GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK account, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM instance, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CBHKJH4G5N4TUUGE3WIQRBNT4O3C72VSJY3Y7Q4ZAUW2X4GM7YE5CQSX], CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24 Persistent:[Balance, CBHKJH4G5N4TUUGE3WIQRBNT4O3C72VSJY3Y7Q4ZAUW2X4GM7YE5CQSX], CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24 Persistent:[Balance, CD5UIB7YFWFTE4OFWD43QSCM43IHDEP3YQ44FSGJLQO7NAWBVBTTAX2A], CBHKJH4G5N4TUUGE3WIQRBNT4O3C72VSJY3Y7Q4ZAUW2X4GM7YE5CQSX instance, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM], CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CD5UIB7YFWFTE4OFWD43QSCM43IHDEP3YQ44FSGJLQO7NAWBVBTTAX2A], CD5UIB7YFWFTE4OFWD43QSCM43IHDEP3YQ44FSGJLQO7NAWBVBTTAX2A instance)<br>call fails on the candidate: `6753713` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `43ba93…f6b2` | 66070047 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `4027579` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `425fd5…7a8f` | 66070049 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `11431342` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+| `b631a8…27d5` | 66070064 | `CD5D72…FAVG` t | BLOCK | call fails on the candidate: `12061720` -> `Error(Context, InvalidAction) (VM call trapped: UnreachableCodeReached, get_reserves)` |
+
+314 more transactions in the report.

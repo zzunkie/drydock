@@ -1,38 +1,40 @@
-### Drydock: WARN (0 of 232 members blocked)
+### Drydock: WARN (0 of 232 members blocked, 0 of 334 replayed transactions blocked)
 
-Candidate `18051456816b66f1` rehearsed against `18051456816b66f1` on 232 member(s). State forked from https://mainnet.sorobanrpc.com at ledger 66084827.
+Candidate `18051456816b66f1` rehearsed against `18051456816b66f1` on 232 member(s). State forked from https://mainnet.sorobanrpc.com at ledger 66086486.
 The two contract specs are identical, so a spec diff would report no change.
 Calls: `decimals()`, `factory()`, `get_reserves()`, `k_last()`, `name()`, `symbol()`, `sync()`, `token_0()`, `token_1()`, `total_supply()`
 Fidelity: 2320 of 2320 calls on the current code match the network's own `simulateTransaction`.
 Cost: over 2320 calls that succeed on both, the candidate needs the same CPU instructions and estimated fees.
+Transactions: 334 transaction(s) from the fleet's traffic, each replayed on the ledger state it saw; on the current code 297 of 334 give the result, events and ledger entries the chain recorded.
+Cost: over 334 replayed transactions that succeed on both, the candidate needs the same CPU instructions and estimated fees.
 
-- **WARN** `CB4LVW7XBXM4YMKREJK7ZLMI6H44FEEFZVRUTOYEZ5DOLS44KDS6J6XV`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CBJ3WO7M3H7EI7ATEBYHLZBJCW4OXHU3FRG7LK6ZTRHLKKLFW5NHY4Q6`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CACXB6KH5DQVQKQGXKHF2M5TEKFY5KIDCKSEXZYJ27Z5465V2SSALCBW`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CCUDPPE266TGD5XIUDDLZDXMGKEKDWF3ISSTPXVAKC57MX7XURHHZX4J`: the member's instance is already archived; it has to be restored before anyone can call it
-- **WARN** `CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34`: the member's instance is already archived; it has to be restored before anyone can call it
+- **WARN** `CB4LVW7XBXM4YMKREJK7ZLMI6H44FEEFZVRUTOYEZ5DOLS44KDS6J6XV`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CBJ3WO7M3H7EI7ATEBYHLZBJCW4OXHU3FRG7LK6ZTRHLKKLFW5NHY4Q6`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CACXB6KH5DQVQKQGXKHF2M5TEKFY5KIDCKSEXZYJ27Z5465V2SSALCBW`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CCUDPPE266TGD5XIUDDLZDXMGKEKDWF3ISSTPXVAKC57MX7XURHHZX4J`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
+- **WARN** `CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34`: the member's instance is already archived; the network restores it, for a fee, in the first transaction that uses it
 
 | Member | Verdict | Findings |
 |---|---|---|
@@ -273,7 +275,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CB4LVW7XBXM4YMKREJK7ZLMI6H44FEEFZVRUTOYEZ5DOLS44KDS6J6XV instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB4LVW7XBXM4YMKREJK7ZLMI6H44FEEFZVRUTOYEZ5DOLS44KDS6J6XV instance` | `-` |
 
 </details>
 
@@ -281,7 +283,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CBJ3WO7M3H7EI7ATEBYHLZBJCW4OXHU3FRG7LK6ZTRHLKKLFW5NHY4Q6 instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBJ3WO7M3H7EI7ATEBYHLZBJCW4OXHU3FRG7LK6ZTRHLKKLFW5NHY4Q6 instance` | `-` |
 
 </details>
 
@@ -289,7 +291,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CACXB6KH5DQVQKQGXKHF2M5TEKFY5KIDCKSEXZYJ27Z5465V2SSALCBW instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CACXB6KH5DQVQKQGXKHF2M5TEKFY5KIDCKSEXZYJ27Z5465V2SSALCBW instance` | `-` |
 
 </details>
 
@@ -297,9 +299,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY Persistent:[Balance, CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY Persistent:[Balance, CCOGGZBP22NP2NPNGU4IA44AUPD7BAOVU42XGLMK4IA4SVSSDC3375PU]` | `-` |
 
 </details>
 
@@ -307,9 +309,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC Persistent:[Balance, CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY Persistent:[Balance, CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBZVSNVB55ANF24QVJL2K5QCLOAB6XITGTGXYEAF6NPTXYKEJUYQOHFC Persistent:[Balance, CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDCKFBZYF2AQCSM3JOF2ZM27O3Y6AJAI4OTCQKAFNZ3FHBYUTFOKICIY Persistent:[Balance, CAC7CX77YKAXS2LES3W54KTY6KDDMDBXRJ5TWK7UX2N4OFBY2OJEUJQW]` | `-` |
 
 </details>
 
@@ -317,9 +319,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ Persistent:[Balance, CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ Persistent:[Balance, CABIXKWFCRM6VYUPNKF5C24O5LRCINE4XGB7SRUK67T6EVYMQSRUROKH]` | `-` |
 
 </details>
 
@@ -327,7 +329,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBBJTE34KZHJACB2A6OXCRTDDLX4LI7GKYYD6XYJSGMX46BLNAG752HS instance` | `-` |
 
 </details>
 
@@ -335,7 +337,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC instance` | `-` |
 
 </details>
 
@@ -343,7 +345,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBCO65UOWXY2GR66GOCMCN6IU3Y45TXCPBY3FLUNL4AOUMOCKVIVV6JC instance` | `-` |
 
 </details>
 
@@ -351,7 +353,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W instance` | `-` |
 
 </details>
 
@@ -359,10 +361,10 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W Persistent:[Balance, CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W Persistent:[Balance, CC4S3VFV4UHIBAKUUBRLSIQTGA33NY4DF36A6ZT7GNJWJFUDZBZNPNUS]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCCWT5Q6RZJWEUEICQXST5UX46MFTQNZRXBIEMP6LIPV7PJYAPH4CR3W instance` | `-` |
 
 </details>
 
@@ -370,10 +372,10 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK Persistent:[Balance, CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK instance` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK Persistent:[Balance, CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB3AA32WCAM5OHGV54QMV7AH3MSZ5HNYZOG4EV4FHTVEX5L6PIAQWWNK instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDWUJKZ6OVA5LO3VDWU54WY5DM2XD2O4D2VV7P3ZPK7PLADIYV66GIFC instance` | `-` |
 
 </details>
 
@@ -381,9 +383,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4 Persistent:[Balance, CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBHBD77PWZ3AXPQVYVDBHDKEMVNOR26UZUZHWCB6QC7J5SETQPRUQAS4 Persistent:[Balance, CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CBR6VXMQDUR23OPJK2O2KAGH6UIMPXQ4W4GICY4UHEO5MDWD52DQZLBH]` | `-` |
 
 </details>
 
@@ -391,7 +393,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBRNVJARECVPIB7DF6WSTY4YJQ6DS2WX5YURI5JNXPSRPYKQVKUMY2UZ Persistent:[Balance, CDZKYLUACJQ4GWZ2LTVCCE4G2NTSU5IDAU3HDNBIAF3JBQFZSM4ZEYPU]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBRNVJARECVPIB7DF6WSTY4YJQ6DS2WX5YURI5JNXPSRPYKQVKUMY2UZ Persistent:[Balance, CDZKYLUACJQ4GWZ2LTVCCE4G2NTSU5IDAU3HDNBIAF3JBQFZSM4ZEYPU]` | `-` |
 
 </details>
 
@@ -399,9 +401,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CC54Q7EYBMPOEK7ZX4AKG76SXD3P3LQH325OHWKPMDUYA7M3XHZLWQ2N Persistent:[Balance, CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK Persistent:[Balance, CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CC54Q7EYBMPOEK7ZX4AKG76SXD3P3LQH325OHWKPMDUYA7M3XHZLWQ2N Persistent:[Balance, CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDV25APOZDCBL6FBWRQDJOV5Z6P352FHRGAEYTZZJB5SOK5W67Z7QWKX instance` | `-` |
 
 </details>
 
@@ -409,9 +411,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX Persistent:[Balance, CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A Persistent:[Balance, CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX Persistent:[Balance, CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CC5UXAGZOU27OQBKBYTQMES3NVO6EV6FCMWSNPPHAPIS6S24ENM3C24A Persistent:[Balance, CAWVBJEO4FYYX3BTW5EPI5ZOWCRNLADTNSDESJ24WTA4UOOODPUE352Z]` | `-` |
 
 </details>
 
@@ -419,9 +421,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY Persistent:[Balance, CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY Persistent:[Balance, CCEGCD2IVJ4EJLDVA7S2FDVSY2SUETLTETKPOX4VKGY3HVRDPUCJKQ4N]` | `-` |
 
 </details>
 
@@ -429,7 +431,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB6YTYJEI7N44WPPZPXHIZV3NBFZKJWJDKCDVLQFJWBUH3JVQOCOOS3R Persistent:[Balance, CDENQLETAFBSGZKPPFGL7ANOXZ2YWVOMHNT27NEBMYKZNY3NQQU52UYR]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB6YTYJEI7N44WPPZPXHIZV3NBFZKJWJDKCDVLQFJWBUH3JVQOCOOS3R Persistent:[Balance, CDENQLETAFBSGZKPPFGL7ANOXZ2YWVOMHNT27NEBMYKZNY3NQQU52UYR]` | `-` |
 
 </details>
 
@@ -437,7 +439,7 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDNJXL6YAWQECJCIUN4ZNXL4NSVV2RWSID2PN7XU53KMJTJHNH2SG2EH Persistent:[Balance, CBK5HCWOFNEUHUTK2RMFVBJWNJFYUVMM2TFTZXYJZTBTUQKOZ4WCKMIZ]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDNJXL6YAWQECJCIUN4ZNXL4NSVV2RWSID2PN7XU53KMJTJHNH2SG2EH Persistent:[Balance, CBK5HCWOFNEUHUTK2RMFVBJWNJFYUVMM2TFTZXYJZTBTUQKOZ4WCKMIZ]` | `-` |
 
 </details>
 
@@ -445,9 +447,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4 instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T Persistent:[Balance, CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX Persistent:[Balance, CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4 instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB4YK5LZG2EGRHJOS4WNX7AAFP3RR3RS5YJUC6D52V2HDT7EQO2QDF6T Persistent:[Balance, CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBEM2CAIYLM3HBOPU5HLQL7V5BUAKM3N77DYQKX4FNHTQLQUUD2ZFBOX Persistent:[Balance, CASLW2HTWADMAETZTMZY3MW2FFDUPZDDT455LKIFALBNI2WAKPT5CXU4]` | `-` |
 
 </details>
 
@@ -455,9 +457,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV Persistent:[Balance, CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV Persistent:[Balance, CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CB277MON3UCAO7IFIXJMY5SH52GE6MHOFJTY4WHP4W4JZRHGUXLQCIEQ]` | `-` |
 
 </details>
 
@@ -465,9 +467,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK Persistent:[Balance, CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC Persistent:[Balance, CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK Persistent:[Balance, CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDDUMVV523T7ZBL53B76Q7UGE3YQAPDNJ2PMZSOLX56IV3KBYOK2YVHC Persistent:[Balance, CAQL6WQSDOCSZILAQUNG3VHJKZJ3OERBVVNRL5L4NRQBQ25QX34Q7U3C]` | `-` |
 
 </details>
 
@@ -475,9 +477,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J Persistent:[Balance, CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6 instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J Persistent:[Balance, CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CD33XO4VQ4ILDIUVARIROYYNA46TVH7B43MCCU2D3MXQL5PBNMXFOJX6 instance` | `-` |
 
 </details>
 
@@ -485,10 +487,10 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP Persistent:[Balance, CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP Persistent:[Balance, CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBI2NXIZQ33L3K5RMQW53OGV52HDHZU2AUISCUFXDYTDR345VKPHAQEP instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAQVHGJNJBHOGS4ND6FXWIJNQSP7GGDDMOMRQECVE6EJ74VKTNQELFVI]` | `-` |
 
 </details>
 
@@ -496,10 +498,10 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U Persistent:[Balance, CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U Persistent:[Balance, CA3PA2NYEY4FBMCXPN3IUWYHBFFUNL6ZECXXZNUVJHPIV2ASI752THAB]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCBN3DAJP5EMJXDHES75SSKCG5TNLFFMLAQP3WPGECKZSHUQ32GAGR4U instance` | `-` |
 
 </details>
 
@@ -507,10 +509,10 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46 Persistent:[Balance, CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46 instance` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46 Persistent:[Balance, CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBB27VFLGECOM2Q76IYFKXMTFDBVZLVM2CYIJTROZH6MTDCKNHMNUI46 instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCJIB5BVCZ23ACKXI3DE44U7HYISC7VUKV7VTEICI6IV62TMUAQS5CPG instance` | `-` |
 
 </details>
 
@@ -518,10 +520,10 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP Persistent:[Balance, CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP Persistent:[Balance, CD4PJH2GGSAGBFP2Y7HOBT5A56PE5TQX4RIU567SLOBLGMIAG7MRXNAP]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDSGHPLWXC6FSCSLPRHDGSC5XVCWPJECSGPWLKXFBEOGX6ZLOQKFZJPP instance` | `-` |
 
 </details>
 
@@ -529,9 +531,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB Persistent:[Balance, CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBRP2VD3CZLEQIQZ4JMBXGA5AC2U6JE26YU5CCIOICIZCVWPGBO2QRUB Persistent:[Balance, CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDYRXTIUEUNJ3SVAKVWKKRK3CZVIY4WOG6TAQU27R777ZHNOKNCO26NL instance` | `-` |
 
 </details>
 
@@ -539,9 +541,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ Persistent:[Balance, CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCG27OZ5AV4WUXS6XTECWAXEY5UOMEFI2CWFA3LHZGBTLYZWTJF3MJYQ Persistent:[Balance, CBS2CJ4PY3MJE7K2C7JVKVZIA3TWKQF2DX6TRYREVSNCYSESME7EQDSR]` | `-` |
 
 </details>
 
@@ -549,9 +551,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA Persistent:[Balance, CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBLLEW7HD2RWATVSMLAGWM4G3WCHSHDJ25ALP4DI6LULV5TU35N2CIZA Persistent:[Balance, CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CAZ4Z273BBAAFL5NYNQJKEMZDQBRCPKAS4GOXDUFXPSE56M4ONBJUOVD]` | `-` |
 
 </details>
 
@@ -559,9 +561,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T Persistent:[Balance, CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBXE6V454EUYWVQCI4TCSOG4CSNPQ2BLYOTKAKXYFHO3KNVX4CXYCY2T Persistent:[Balance, CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBY4MSZXK5L4HDMJHDXQLNLOA5MM5BIGCHQYMRG7ZAFY34UNU4UXPEJJ Persistent:[Balance, CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDB4QUKLJ47JV6XKMKSVS6IBRQAFCYV5HJFQWNNDRR65YTK5QQZVXS5J instance` | `-` |
 
 </details>
 
@@ -569,9 +571,9 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW Persistent:[Balance, CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J Persistent:[Balance, CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR]` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW Persistent:[Balance, CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCJVS6IVXAAXWCMFVK6QLWHZHR4RTVRSEZRQ53GOAEDN3VY2BLPVY72J Persistent:[Balance, CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CDB6WMOAPWG6RJQYXOIYQHNQNWEZNFAKQ2HL7J5UP7GLV4BR33NFWLGR instance` | `-` |
 
 </details>
 
@@ -579,8 +581,8 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CAEEZ3FQIAY7IYPBFIFG5SIDWRJIBPKHKQKOV3FNMLQR4UFDQ4AQARLA instance` | `-` |
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CCUDPPE266TGD5XIUDDLZDXMGKEKDWF3ISSTPXVAKC57MX7XURHHZX4J instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CAEEZ3FQIAY7IYPBFIFG5SIDWRJIBPKHKQKOV3FNMLQR4UFDQ4AQARLA instance` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCUDPPE266TGD5XIUDDLZDXMGKEKDWF3ISSTPXVAKC57MX7XURHHZX4J instance` | `-` |
 
 </details>
 
@@ -588,8 +590,33 @@ Cost: over 2320 calls that succeed on both, the candidate needs the same CPU ins
 
 | | Call | Finding | Current code | Candidate |
 |---|---|---|---|---|
-| WARN | `decimals()` | reads an archived entry; the network restores it first, for a fee | `CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34 instance` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW Persistent:[Balance, CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34]` | `-` |
-| WARN | `sync()` | reads an archived entry; the network restores it first, for a fee | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34]` | `-` |
+| WARN | `decimals()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34 instance` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCEIVLOFQHALNB2ZVQJW55OYKEL7GG52JIGLUGHLRTEAFMISNSMOM5XW Persistent:[Balance, CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34]` | `-` |
+| WARN | `sync()` | reads an archived entry, which the network restores as part of the transaction for an extra fee | `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CBK7NXZ4QOILUNNKIY5XFY4MFYNERK6PGVGTOKUCDPZK6EXIZALN7X34]` | `-` |
 
 </details>
+
+| Transaction | Ledger | Call | Verdict | Findings |
+|---|---|---|---|---|
+| `e32c43…5dda` | 66069879 | `CD5D72…FAVG` t | PASS | current code differs from the chain: returns 6759741; the chain recorded 6749034; emits 20 event(s) that differ from the 19 the chain recorded; leaves 9 ledger entries different from the chain's (GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK account, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM instance, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CBHKJH4G5N4TUUGE3WIQRBNT4O3C72VSJY3Y7Q4ZAUW2X4GM7YE5CQSX], CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24 Persistent:[Balance, CBHKJH4G5N4TUUGE3WIQRBNT4O3C72VSJY3Y7Q4ZAUW2X4GM7YE5CQSX], CAZXEGGIF4PM6PLLVOQIYCMCOFQ3KDIHHMXHLTGOHJL7W7JKIUAC7K24 Persistent:[Balance, CD5UIB7YFWFTE4OFWD43QSCM43IHDEP3YQ44FSGJLQO7NAWBVBTTAX2A], CBHKJH4G5N4TUUGE3WIQRBNT4O3C72VSJY3Y7Q4ZAUW2X4GM7YE5CQSX instance, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM], CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CD5UIB7YFWFTE4OFWD43QSCM43IHDEP3YQ44FSGJLQO7NAWBVBTTAX2A], CD5UIB7YFWFTE4OFWD43QSCM43IHDEP3YQ44FSGJLQO7NAWBVBTTAX2A instance) |
+| `733f0b…f959` | 66070066 | `CD5D72…FAVG` t | PASS | current code differs from the chain: returns 3176055; the chain recorded 3174540; emits 20 event(s) that differ from the 19 the chain recorded; leaves 9 ledger entries different from the chain's (GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK account, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM instance, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CDJDRGUCHANJDXALZVJ5IZVB76HX4MWCON5SHF4DE5HB64CBBR7W2ZCD], CCLZQDL5LY2DBPNNFBRKPSROGFGTT7Y7AI2SM6QUI3SUTTKA672X4PDF instance, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM], CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CCLZQDL5LY2DBPNNFBRKPSROGFGTT7Y7AI2SM6QUI3SUTTKA672X4PDF], CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP Persistent:[Balance, CCLZQDL5LY2DBPNNFBRKPSROGFGTT7Y7AI2SM6QUI3SUTTKA672X4PDF], CDIKURWHYS4FFTR5KOQK6MBFZA2K3E26WGBQI6PXBYWZ4XIOPJHDFJKP Persistent:[Balance, CDJDRGUCHANJDXALZVJ5IZVB76HX4MWCON5SHF4DE5HB64CBBR7W2ZCD], CDJDRGUCHANJDXALZVJ5IZVB76HX4MWCON5SHF4DE5HB64CBBR7W2ZCD instance) |
+| `a50ed0…a460` | 66070371 | `CBZV3H…UDFZ` exec | PASS | current code differs from the chain: returns [(), [100000000, 55841074]]; the chain recorded [(), [100000000, 55828611]]; emits 17 event(s) that differ from the 16 the chain recorded; leaves 7 ledger entries different from the chain's (GCJJNGO4ZLLGKBFDPSTEI7NCGA2CWEWRU4D3JZKLXZLH6BKWM23G7ZRK account, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM instance, CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP instance, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP], CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CCKXBE5GKJOCE7IKL64HLYKW3IJSUPVOLC4CS77GQT5QQHDZLDYV3DFT], CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM], CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAM7DY53G63XA4AJRS24Z6VFYAFSSF76C3RZ45BE5YU3FQS5255OOABP]) |
+| `ca1dd4…5726` | 66070623 | `CD5D72…FAVG` t | PASS | current code differs from the chain: returns 15943106; the chain recorded 15920714; emits 20 event(s) that differ from the 19 the chain recorded; leaves 9 ledger entries different from the chain's (GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK account, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM instance, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CDN3LLHWKQKSKABVUGRB5TARVRSCM7H34SWUQ4AF53PS3QO66FMZACYB], CCRCZDXJRAT4ECZRR677PZF2S3F2EDSGSVJ2RGCFUDLAVUMWXBXTG5JE instance, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM], CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CCRCZDXJRAT4ECZRR677PZF2S3F2EDSGSVJ2RGCFUDLAVUMWXBXTG5JE], CDN3LLHWKQKSKABVUGRB5TARVRSCM7H34SWUQ4AF53PS3QO66FMZACYB instance, CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK Persistent:[Balance, CCRCZDXJRAT4ECZRR677PZF2S3F2EDSGSVJ2RGCFUDLAVUMWXBXTG5JE], CD3X4GOWBPDU57NIPMPEMH7LFNAMBDTY5SKJCHLY7IDDWJQVUTU7CBBK Persistent:[Balance, CDN3LLHWKQKSKABVUGRB5TARVRSCM7H34SWUQ4AF53PS3QO66FMZACYB]) |
+| `f674f1…fe38` | 66071212 | `CDL4YF…FGKI` execute_route | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `d9b5e1…22a0` | 66073559 | `CD5D72…FAVG` t | PASS | current code differs from the chain: returns 3051604; the chain recorded 3052998; emits 15 event(s) that differ from the 14 the chain recorded; leaves 3 ledger entries different from the chain's (GBOTCCH7VJKFGWGNCFCVG5JQA4KAWHAVIX6RVH3MVZT54JSGDSAWBANK trustline EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM instance, CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV Persistent:[Balance, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM]) |
+| `628366…c78f` | 66074659 | `CARVQX…DDC4` swap_exact_in | PASS | current code differs from the chain: returns 235393561; the chain recorded 235472047; emits 24 event(s) that differ from the 23 the chain recorded; leaves 6 ledger entries different from the chain's (GDCWVRQBDA7XMGFNHXOG3SDAEPPONW5FBCZXTOUE36UQN5SJDNTIY7UH account, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM instance, CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA Persistent:[Balance, CBDDA5YNDGQA4RB5WCAZLUA6FCZA2RPCOYXIRKP6TBCQCE5SQDXQJQ2D], CBDDA5YNDGQA4RB5WCAZLUA6FCZA2RPCOYXIRKP6TBCQCE5SQDXQJQ2D instance, CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV Persistent:[Balance, CAJAQRYP5NQKLK6DJNTI4AVH3MXL3GYU7LYKT7JWMMRD7PFNF64RV6BM], CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV Persistent:[Balance, CBDDA5YNDGQA4RB5WCAZLUA6FCZA2RPCOYXIRKP6TBCQCE5SQDXQJQ2D]) |
+| `47e74a…92eb` | 66074673 | `CB5C3F…5IB5` f | PASS | current code differs from the chain: leaves 5 ledger entries different from the chain's (GAPRPZYCIV3QPMCTWSRDNY64EJMZNCJFUCTJHQDQNW6RJ66TEVEH5UDU account, GA2N5NZL2IGVH7FWGBHOZNXRZL2XFHLYIFXC5XGU2COUMQCK7MAJUXXV account, GA2N5NZL2IGVH7FWGBHOZNXRZL2XFHLYIFXC5XGU2COUMQCK7MAJUXXV trustline EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2, CA4HTZNY2RBZWEQE5GBMNREZMFRPAZSVJ6OGPC7T3VM7NHRJYFAVID2S Persistent:[TickRewardPlaneChunk, 66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66]) |
+| `effc17…5130` | 66076133 | `CB5C3F…5IB5` f | PASS | current code differs from the chain: leaves 1 ledger entry different from the chain's (GA2N5NZL2IGVH7FWGBHOZNXRZL2XFHLYIFXC5XGU2COUMQCK7MAJUXXV trustline EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2) |
+| `d02a4e…7510` | 66076136 | `CD5D72…FAVG` t | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `87bbd5…e435` | 66076137 | `CD5D72…FAVG` t | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `3dea7d…37d0` | 66076138 | `CD5D72…FAVG` t | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `147474…167e` | 66076139 | `CD5D72…FAVG` t | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `1e1d9f…bb54` | 66076140 | `CD5D72…FAVG` t | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `bd2a88…5b7d` | 66076141 | `CD5D72…FAVG` t | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `e72f71…044b` | 66076142 | `CD5D72…FAVG` t | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `ae20a7…abae` | 66076178 | `CD5D72…FAVG` t | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `08f53c…aabc` | 66076179 | `CD5D72…FAVG` t | PASS | current code differs from the chain: leaves 3 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -65], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -65]) |
+| `1f3a64…4338` | 66076187 | `CC5NDQ…MC7C` ss | PASS | current code differs from the chain: leaves 2 ledger entries different from the chain's (CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickChunk, -66], CBBMQBNHB2FYVZYV7VNHOJHUMTFJLR4PUMRVQYNW6RHIKZO2NQMIBUCV Persistent:[TickRewardPlaneChunk, -66]) |
+| `51b749…ea40` | 66076611 | `CC5NDQ…MC7C` ss | PASS | current code differs from the chain: returns [102691740725, 12379954435]; the chain recorded [102691740725, 12379916910]; emits 49 event(s) that differ from the 49 the chain recorded; leaves 6 ledger entries different from the chain's (GAOYFQYMNHR3A4Q44I6BYQSD6IJ7RSKWPJQLGJQSJ7TF2HO7A4SHPNLT trustline USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN, CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ instance, CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 Persistent:[Balance, CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ], CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG Persistent:[Balance, CBV6LZABOAJRXHLIEKILTWBPC2AXLYVR4CGGPKZQ3PWJ5QFTPIWSWGWQ], CDFZUVS5YNLXU7VENKOUDEOHCJGKQNVUBWD7KMN6E7ZROKPYPFLRUJFG Persistent:[Balance, CD74JDJIRBMCKPI5LV5C4A7L4NIPCLJ3VOVYILFFXF3TSTALPOLY7CHC], CD74JDJIRBMCKPI5LV5C4A7L4NIPCLJ3VOVYILFFXF3TSTALPOLY7CHC instance) |
+
+17 more transactions in the report.

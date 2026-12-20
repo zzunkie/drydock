@@ -529,6 +529,9 @@ footer.wrap {
 .dot-block {
   background: var(--block);
 }
+.dot.off {
+  opacity: 0.4;
+}
 .dot.picked,
 .dot:focus-visible {
   outline: 2px solid var(--ink);
@@ -547,6 +550,9 @@ footer.wrap {
 }
 #mainnet-out > p.meta {
   margin-top: 28px;
+}
+.dot-detail p.muted {
+  font-size: 14px;
 }
 .dot-detail h4 {
   margin: 0 0 6px;
