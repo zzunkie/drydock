@@ -6,7 +6,7 @@
     <title>Drydock · rehearse Soroban upgrades on live state</title>
     <meta
       name="description"
-      content="Drydock rehearses a Soroban upgrade against the live state of every contract that will run it, and an on-chain fleet manager publishes only code whose rehearsal report a checker approved."
+      content="Drydock rehearses a Soroban upgrade against the live state of every contract that will run it, and an on-chain fleet manager publishes new code only after a separate checker key approves its rehearsal report."
     />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111418'/><path d='M7 20h18l-3 5H10z M9 8h2v10H9z M15 11h2v7h-2z M21 6h2v12h-2z' fill='%23fff'/></svg>" />
   </head>
@@ -33,9 +33,9 @@
           transaction moves a whole fleet to new code. Drydock forks each member's live state from
           Stellar RPC, runs the same calls on the current code and on the candidate, and blocks the
           upgrade when results, required authorizations, events or stored data differ. It also replays the
-          fleet's recent transactions, each on the ledger state it saw and with the signatures it carried.
-          On chain, a fleet manager contract moves the tag only after a checker has approved a passing
-          report.
+          fleet's recent transactions on the ledger state each one saw, verifying the signatures it
+          carried. On chain, a fleet manager contract moves the tag only after a separate checker key has
+          approved a passing report.
         </p>
         <p class="facts" id="facts"></p>
       </section>
@@ -56,12 +56,12 @@
         <h2>Soroswap's 232 pairs on mainnet</h2>
         <p class="section-lede">
           Soroswap runs 232 pair contracts on one Wasm. Drydock forked every pair from a public mainnet
-          RPC, read-only, and rehearsed three candidates: the code the pairs run now, Soroswap's own
-          source ported from soroban-sdk 20.2 to 30.1, and the same port with its storage keys rewritten
-          as a <span class="mono">#[contracttype]</span> enum. Under Pairs, each square is one pair. Under
-          Transactions, each square is one of the pairs' recent mainnet transactions, replayed on the ledger state it
-          saw with the signatures it carried, once on the current code and once with the pairs it touched on the
-          candidate. Select a square to see its results.
+          RPC and rehearsed three candidates: the deployed Wasm, Soroswap's pair source ported from
+          soroban-sdk 20.2 to 30.1, and the same port with its storage keys rewritten as a
+          <span class="mono">#[contracttype]</span> enum. For each run, Pairs shows all 232 contracts and
+          Transactions shows the 334 mainnet transactions from the day before the fork, each replayed on
+          the state it saw with its original signatures, once on the deployed code and once with every
+          pair it touched running the candidate. Select any square to see its results.
         </p>
         <div id="mainnet-out"><p class="muted">Loading the recorded runs…</p></div>
       </section>
