@@ -1,38 +1,39 @@
 {
-  "drydock_version": "0.1.0",
+  "drydock_version": "0.3.0",
   "network_passphrase": "Test SDF Network ; September 2015",
-  "ledger": 6324716,
-  "state_source": "forked from https://soroban-testnet.stellar.org at ledger 6324716",
+  "ledger": 6423841,
+  "state_source": "forked from https://soroban-testnet.stellar.org at ledger 6423841",
   "fleet": {
     "tag": {
-      "owner": "CCIMLKLCQ7RQRVAMCFLRGERBMEDSS4XY42QROINZRVORWB32U63WEOOP",
+      "owner": "CBRCHRBISR6JBTA6C7Q72V46ALJOVL74T54SAKFERU5AEYW3TCGZSNEB",
       "tag": "stable",
       "wasm_hash": "faab276fa83709cd713d455f7301dc086553bb362dbd916d24d6af05613b5a3d",
-      "live_until": 7361515
+      "live_until": 7460640
     },
     "members": [
       {
-        "address": "CDRXHCNL6BPHG4JVDKHVK6EIYZ2EO4WVFWYZWQDM7KG2SS3IHEIS2EBL",
+        "address": "CA2EWBHT4XSP4C3QYMX7IPK3IV7KMQL7CUV4IJTC3H7CNUFOSLEF6SMP",
         "executable": {
           "kind": "follows_tag"
         },
-        "instance_live_until": 7361507
+        "instance_live_until": 7460632
       },
       {
-        "address": "CCQR2RLEAPGIPH7R232ASHGAND55PD3XUSXAV6PDSLET5PQVIHVPPJ3G",
+        "address": "CDLG2E7GID35OY6BSBYQHC44455JKTIJZWQQ7G2AMAXAO7F6DPGHJRWI",
         "executable": {
           "kind": "follows_tag"
         },
-        "instance_live_until": 7361509
+        "instance_live_until": 7460634
       },
       {
-        "address": "CAHGWQFNBRVUMW3RD65FP67C5D5AOPCGWGBLAEHAN775BMMEHQPKIX7K",
+        "address": "CCYEO5NKOZNM4X6URKSX2BTLPT7LVTKMO5CL4ZBK4AZEC3BRNKWZGVPC",
         "executable": {
           "kind": "follows_tag"
         },
-        "instance_live_until": 7361511
+        "instance_live_until": 7460636
       }
     ],
+    "on_manager_list": 3,
     "membership": "read from the fleet manager's member list"
   },
   "current_wasm": "faab276fa83709cd713d455f7301dc086553bb362dbd916d24d6af05613b5a3d",
@@ -51,7 +52,7 @@
   ],
   "members": [
     {
-      "address": "CDRXHCNL6BPHG4JVDKHVK6EIYZ2EO4WVFWYZWQDM7KG2SS3IHEIS2EBL",
+      "address": "CA2EWBHT4XSP4C3QYMX7IPK3IV7KMQL7CUV4IJTC3H7CNUFOSLEF6SMP",
       "executable": {
         "kind": "follows_tag"
       },
@@ -85,639 +86,13 @@
               "Persistent:[Position]": true
             },
             "cost": {
-              "instructions": 356032,
-              "fee": 250
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "100"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 358008,
+              "instructions": 358258,
               "fee": 251
             }
-          }
-        },
-        {
-          "call": "fee_bps()",
-          "current": {
-            "outcome": {
-              "Ok": "100"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 338036,
-              "fee": 237
-            }
           },
           "candidate": {
             "outcome": {
               "Ok": "100"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 340012,
-              "fee": 239
-            }
-          }
-        },
-        {
-          "call": "owner()",
-          "current": {
-            "outcome": {
-              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 337259,
-              "fee": 237
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 339235,
-              "fee": 238
-            }
-          }
-        },
-        {
-          "call": "version()",
-          "current": {
-            "outcome": {
-              "Ok": "1"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 323293,
-              "fee": 227
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "2"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 325269,
-              "fee": 228
-            }
-          }
-        },
-        {
-          "call": "withdrawn()",
-          "current": {
-            "outcome": {
-              "Ok": "0"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 356032,
-              "fee": 250
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "0"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 358008,
-              "fee": 251
-            }
-          }
-        },
-        {
-          "call": "quote(100)",
-          "current": {
-            "outcome": {
-              "Ok": "99"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 374095,
-              "fee": 262
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "99"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 376059,
-              "fee": 264
-            }
-          }
-        },
-        {
-          "call": "withdraw(50)",
-          "current": {
-            "outcome": {
-              "Ok": "50"
-            },
-            "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            ],
-            "events": [],
-            "writes": {
-              "Persistent:[Position]": "{balance: 50, withdrawn: 50}"
-            },
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 1226769,
-              "fee": 10760
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "50"
-            },
-            "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            ],
-            "events": [],
-            "writes": {
-              "Persistent:[Position]": "{balance: 50, withdrawn: 50}"
-            },
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 1228733,
-              "fee": 10762
-            }
-          }
-        },
-        {
-          "call": "withdraw(100)",
-          "current": {
-            "outcome": {
-              "Ok": "99"
-            },
-            "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            ],
-            "events": [],
-            "writes": {
-              "Persistent:[Position]": "{balance: 0, withdrawn: 99}"
-            },
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 1226769,
-              "fee": 10760
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "99"
-            },
-            "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            ],
-            "events": [],
-            "writes": {
-              "Persistent:[Position]": "{balance: 0, withdrawn: 99}"
-            },
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 1228733,
-              "fee": 10762
-            }
-          }
-        }
-      ]
-    },
-    {
-      "address": "CCQR2RLEAPGIPH7R232ASHGAND55PD3XUSXAV6PDSLET5PQVIHVPPJ3G",
-      "executable": {
-        "kind": "follows_tag"
-      },
-      "verdict": "info",
-      "findings": [
-        {
-          "severity": "info",
-          "call": "version()",
-          "what": "result changed (allowed)",
-          "before": "1",
-          "after": "2"
-        }
-      ],
-      "verified": {
-        "calls": 8,
-        "matched": 8,
-        "moved": 0
-      },
-      "calls": [
-        {
-          "call": "balance()",
-          "current": {
-            "outcome": {
-              "Ok": "250"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 356032,
-              "fee": 250
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "250"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 358008,
-              "fee": 251
-            }
-          }
-        },
-        {
-          "call": "fee_bps()",
-          "current": {
-            "outcome": {
-              "Ok": "100"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 338036,
-              "fee": 237
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "100"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 340012,
-              "fee": 239
-            }
-          }
-        },
-        {
-          "call": "owner()",
-          "current": {
-            "outcome": {
-              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 337259,
-              "fee": 237
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 339235,
-              "fee": 238
-            }
-          }
-        },
-        {
-          "call": "version()",
-          "current": {
-            "outcome": {
-              "Ok": "1"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 323293,
-              "fee": 227
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "2"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true
-            },
-            "cost": {
-              "instructions": 325269,
-              "fee": 228
-            }
-          }
-        },
-        {
-          "call": "withdrawn()",
-          "current": {
-            "outcome": {
-              "Ok": "0"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 356032,
-              "fee": 250
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "0"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 358008,
-              "fee": 251
-            }
-          }
-        },
-        {
-          "call": "quote(100)",
-          "current": {
-            "outcome": {
-              "Ok": "99"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 374095,
-              "fee": 262
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "99"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 376059,
-              "fee": 264
-            }
-          }
-        },
-        {
-          "call": "withdraw(50)",
-          "current": {
-            "outcome": {
-              "Ok": "50"
-            },
-            "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            ],
-            "events": [],
-            "writes": {
-              "Persistent:[Position]": "{balance: 200, withdrawn: 50}"
-            },
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 1226769,
-              "fee": 10760
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "50"
-            },
-            "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            ],
-            "events": [],
-            "writes": {
-              "Persistent:[Position]": "{balance: 200, withdrawn: 50}"
-            },
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 1228733,
-              "fee": 10762
-            }
-          }
-        },
-        {
-          "call": "withdraw(100)",
-          "current": {
-            "outcome": {
-              "Ok": "99"
-            },
-            "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            ],
-            "events": [],
-            "writes": {
-              "Persistent:[Position]": "{balance: 150, withdrawn: 99}"
-            },
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 1226769,
-              "fee": 10760
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "99"
-            },
-            "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
-            ],
-            "events": [],
-            "writes": {
-              "Persistent:[Position]": "{balance: 150, withdrawn: 99}"
-            },
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 1228733,
-              "fee": 10762
-            }
-          }
-        }
-      ]
-    },
-    {
-      "address": "CAHGWQFNBRVUMW3RD65FP67C5D5AOPCGWGBLAEHAN775BMMEHQPKIX7K",
-      "executable": {
-        "kind": "follows_tag"
-      },
-      "verdict": "info",
-      "findings": [
-        {
-          "severity": "info",
-          "call": "version()",
-          "what": "result changed (allowed)",
-          "before": "1",
-          "after": "2"
-        }
-      ],
-      "verified": {
-        "calls": 8,
-        "matched": 8,
-        "moved": 0
-      },
-      "calls": [
-        {
-          "call": "balance()",
-          "current": {
-            "outcome": {
-              "Ok": "1000"
-            },
-            "signers": [],
-            "events": [],
-            "writes": {},
-            "touched": {
-              "Persistent:<instance>": true,
-              "Persistent:[Position]": true
-            },
-            "cost": {
-              "instructions": 356282,
-              "fee": 250
-            }
-          },
-          "candidate": {
-            "outcome": {
-              "Ok": "1000"
             },
             "signers": [],
             "events": [],
@@ -745,8 +120,8 @@
               "Persistent:<instance>": true
             },
             "cost": {
-              "instructions": 337886,
-              "fee": 237
+              "instructions": 339862,
+              "fee": 238
             }
           },
           "candidate": {
@@ -769,7 +144,7 @@
           "call": "owner()",
           "current": {
             "outcome": {
-              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
+              "Ok": "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
             },
             "signers": [],
             "events": [],
@@ -778,13 +153,13 @@
               "Persistent:<instance>": true
             },
             "cost": {
-              "instructions": 337109,
-              "fee": 236
+              "instructions": 339085,
+              "fee": 238
             }
           },
           "candidate": {
             "outcome": {
-              "Ok": "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
+              "Ok": "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
             },
             "signers": [],
             "events": [],
@@ -811,8 +186,8 @@
               "Persistent:<instance>": true
             },
             "cost": {
-              "instructions": 323143,
-              "fee": 227
+              "instructions": 325119,
+              "fee": 228
             }
           },
           "candidate": {
@@ -845,8 +220,8 @@
               "Persistent:[Position]": true
             },
             "cost": {
-              "instructions": 356282,
-              "fee": 250
+              "instructions": 358258,
+              "fee": 251
             }
           },
           "candidate": {
@@ -880,8 +255,8 @@
               "Persistent:[Position]": true
             },
             "cost": {
-              "instructions": 374345,
-              "fee": 263
+              "instructions": 376321,
+              "fee": 264
             }
           },
           "candidate": {
@@ -908,19 +283,19 @@
               "Ok": "50"
             },
             "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
             ],
             "events": [],
             "writes": {
-              "Persistent:[Position]": "{balance: 950, withdrawn: 50}"
+              "Persistent:[Position]": "{balance: 50, withdrawn: 50}"
             },
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
             },
             "cost": {
-              "instructions": 1228219,
-              "fee": 10761
+              "instructions": 1230195,
+              "fee": 10763
             }
           },
           "candidate": {
@@ -928,11 +303,11 @@
               "Ok": "50"
             },
             "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
             ],
             "events": [],
             "writes": {
-              "Persistent:[Position]": "{balance: 950, withdrawn: 50}"
+              "Persistent:[Position]": "{balance: 50, withdrawn: 50}"
             },
             "touched": {
               "Persistent:<instance>": true,
@@ -951,19 +326,19 @@
               "Ok": "99"
             },
             "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
             ],
             "events": [],
             "writes": {
-              "Persistent:[Position]": "{balance: 900, withdrawn: 99}"
+              "Persistent:[Position]": "{balance: 0, withdrawn: 99}"
             },
             "touched": {
               "Persistent:<instance>": true,
               "Persistent:[Position]": true
             },
             "cost": {
-              "instructions": 1228219,
-              "fee": 10761
+              "instructions": 1230195,
+              "fee": 10763
             }
           },
           "candidate": {
@@ -971,11 +346,11 @@
               "Ok": "99"
             },
             "signers": [
-              "GBHCAVI6GO4GNR4WQPGYIBSYPG4CQKSRPM5WETKOPTGDNHCIMASK2ZER"
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
             ],
             "events": [],
             "writes": {
-              "Persistent:[Position]": "{balance: 900, withdrawn: 99}"
+              "Persistent:[Position]": "{balance: 0, withdrawn: 99}"
             },
             "touched": {
               "Persistent:<instance>": true,
@@ -984,6 +359,632 @@
             "cost": {
               "instructions": 1230183,
               "fee": 10763
+            }
+          }
+        }
+      ]
+    },
+    {
+      "address": "CDLG2E7GID35OY6BSBYQHC44455JKTIJZWQQ7G2AMAXAO7F6DPGHJRWI",
+      "executable": {
+        "kind": "follows_tag"
+      },
+      "verdict": "info",
+      "findings": [
+        {
+          "severity": "info",
+          "call": "version()",
+          "what": "result changed (allowed)",
+          "before": "1",
+          "after": "2"
+        }
+      ],
+      "verified": {
+        "calls": 8,
+        "matched": 8,
+        "moved": 0
+      },
+      "calls": [
+        {
+          "call": "balance()",
+          "current": {
+            "outcome": {
+              "Ok": "250"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 358008,
+              "fee": 251
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "250"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 358008,
+              "fee": 251
+            }
+          }
+        },
+        {
+          "call": "fee_bps()",
+          "current": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 340012,
+              "fee": 239
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 340012,
+              "fee": 239
+            }
+          }
+        },
+        {
+          "call": "owner()",
+          "current": {
+            "outcome": {
+              "Ok": "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 339235,
+              "fee": 238
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 339235,
+              "fee": 238
+            }
+          }
+        },
+        {
+          "call": "version()",
+          "current": {
+            "outcome": {
+              "Ok": "1"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 325269,
+              "fee": 228
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "2"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 325269,
+              "fee": 228
+            }
+          }
+        },
+        {
+          "call": "withdrawn()",
+          "current": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 358008,
+              "fee": 251
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 358008,
+              "fee": 251
+            }
+          }
+        },
+        {
+          "call": "quote(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 376071,
+              "fee": 264
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 376059,
+              "fee": 264
+            }
+          }
+        },
+        {
+          "call": "withdraw(50)",
+          "current": {
+            "outcome": {
+              "Ok": "50"
+            },
+            "signers": [
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 200, withdrawn: 50}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228745,
+              "fee": 10762
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "50"
+            },
+            "signers": [
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 200, withdrawn: 50}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228733,
+              "fee": 10762
+            }
+          }
+        },
+        {
+          "call": "withdraw(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 150, withdrawn: 99}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228745,
+              "fee": 10762
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 150, withdrawn: 99}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228733,
+              "fee": 10762
+            }
+          }
+        }
+      ]
+    },
+    {
+      "address": "CCYEO5NKOZNM4X6URKSX2BTLPT7LVTKMO5CL4ZBK4AZEC3BRNKWZGVPC",
+      "executable": {
+        "kind": "follows_tag"
+      },
+      "verdict": "info",
+      "findings": [
+        {
+          "severity": "info",
+          "call": "version()",
+          "what": "result changed (allowed)",
+          "before": "1",
+          "after": "2"
+        }
+      ],
+      "verified": {
+        "calls": 8,
+        "matched": 8,
+        "moved": 0
+      },
+      "calls": [
+        {
+          "call": "balance()",
+          "current": {
+            "outcome": {
+              "Ok": "1000"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 358008,
+              "fee": 251
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "1000"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 358008,
+              "fee": 251
+            }
+          }
+        },
+        {
+          "call": "fee_bps()",
+          "current": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 340012,
+              "fee": 239
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "100"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 340012,
+              "fee": 239
+            }
+          }
+        },
+        {
+          "call": "owner()",
+          "current": {
+            "outcome": {
+              "Ok": "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 339235,
+              "fee": 238
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 339235,
+              "fee": 238
+            }
+          }
+        },
+        {
+          "call": "version()",
+          "current": {
+            "outcome": {
+              "Ok": "1"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 325269,
+              "fee": 228
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "2"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true
+            },
+            "cost": {
+              "instructions": 325269,
+              "fee": 228
+            }
+          }
+        },
+        {
+          "call": "withdrawn()",
+          "current": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 358008,
+              "fee": 251
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "0"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 358008,
+              "fee": 251
+            }
+          }
+        },
+        {
+          "call": "quote(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 376071,
+              "fee": 264
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [],
+            "events": [],
+            "writes": {},
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 376059,
+              "fee": 264
+            }
+          }
+        },
+        {
+          "call": "withdraw(50)",
+          "current": {
+            "outcome": {
+              "Ok": "50"
+            },
+            "signers": [
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 950, withdrawn: 50}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228745,
+              "fee": 10762
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "50"
+            },
+            "signers": [
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 950, withdrawn: 50}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228733,
+              "fee": 10762
+            }
+          }
+        },
+        {
+          "call": "withdraw(100)",
+          "current": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 900, withdrawn: 99}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228745,
+              "fee": 10762
+            }
+          },
+          "candidate": {
+            "outcome": {
+              "Ok": "99"
+            },
+            "signers": [
+              "GB3R4K4PT75ILDI66RZZE7TPTVSTR3IDRPP7WBAI7SPNP2SEREURHTBO"
+            ],
+            "events": [],
+            "writes": {
+              "Persistent:[Position]": "{balance: 900, withdrawn: 99}"
+            },
+            "touched": {
+              "Persistent:<instance>": true,
+              "Persistent:[Position]": true
+            },
+            "cost": {
+              "instructions": 1228733,
+              "fee": 10762
             }
           }
         }

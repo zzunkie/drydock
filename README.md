@@ -53,7 +53,7 @@ The [latest release](https://github.com/zzunkie/drydock/releases/latest) has the
 base=https://github.com/zzunkie/drydock/releases/latest/download
 curl -fsSL "$base/drydock-$(uname -s)-$(uname -m).tar.gz" | tar -xz
 curl -fsSL "$base/demo-vault-candidates.tar.gz" | tar -xz
-./drydock check --manager CCIMLKLCQ7RQRVAMCFLRGERBMEDSS4XY42QROINZRVORWB32U63WEOOP --tag stable \
+./drydock check --manager CBRCHRBISR6JBTA6C7Q72V46ALJOVL74T54SAKFERU5AEYW3TCGZSNEB --tag stable \
   --candidate demo-vault/v2-fee-regression.wasm --scenarios demo-vault/demo-vault.toml --verify
 ```
 
@@ -152,16 +152,16 @@ After an upgrade the manager keeps a release record (from, to, report hash, ledg
 
 ## The testnet run
 
-The recorded run behind the web page is in `web/public/demo/`: `demo.json` with the addresses and transaction hashes, and one report and one saved fork per candidate. It was recorded by the `demo` workflow, which runs `./scripts/demo-testnet.sh` on a clean GitHub-hosted runner ([run 50431119402](https://github.com/zzunkie/drydock/actions/runs/50431119402), about six minutes).
+The recorded run behind the web page is in `web/public/demo/`: `demo.json` with the addresses and transaction hashes, and one report and one saved fork per candidate. It was recorded by the `demo` workflow, which runs `./scripts/demo-testnet.sh` on a clean GitHub-hosted runner ([run 51658220971](https://github.com/zzunkie/drydock/actions/runs/51658220971), about six minutes).
 
 | | On testnet |
 |---|---|
-| Fleet manager | [`CCIMLKLCQ7RQRVAMCFLRGERBMEDSS4XY42QROINZRVORWB32U63WEOOP`](https://stellar.expert/explorer/testnet/contract/CCIMLKLCQ7RQRVAMCFLRGERBMEDSS4XY42QROINZRVORWB32U63WEOOP) |
-| Vault holding 100 | [`CDRXHCNL6BPHG4JVDKHVK6EIYZ2EO4WVFWYZWQDM7KG2SS3IHEIS2EBL`](https://stellar.expert/explorer/testnet/contract/CDRXHCNL6BPHG4JVDKHVK6EIYZ2EO4WVFWYZWQDM7KG2SS3IHEIS2EBL) |
-| Vault holding 250 | [`CCQR2RLEAPGIPH7R232ASHGAND55PD3XUSXAV6PDSLET5PQVIHVPPJ3G`](https://stellar.expert/explorer/testnet/contract/CCQR2RLEAPGIPH7R232ASHGAND55PD3XUSXAV6PDSLET5PQVIHVPPJ3G) |
-| Vault holding 1,000 | [`CAHGWQFNBRVUMW3RD65FP67C5D5AOPCGWGBLAEHAN775BMMEHQPKIX7K`](https://stellar.expert/explorer/testnet/contract/CAHGWQFNBRVUMW3RD65FP67C5D5AOPCGWGBLAEHAN775BMMEHQPKIX7K) |
-| Approval of the `v2-compatible` report | [`a5420695c43b441850a4d887d3a92a23f28839ec5c000cea1858cfecf52dfeee`](https://stellar.expert/explorer/testnet/tx/a5420695c43b441850a4d887d3a92a23f28839ec5c000cea1858cfecf52dfeee) |
-| Upgrade of all three vaults | [`88682ad3052a4f565399bae37f86463d2a80e1d96fc55683e9ddffff1eacdedf`](https://stellar.expert/explorer/testnet/tx/88682ad3052a4f565399bae37f86463d2a80e1d96fc55683e9ddffff1eacdedf) |
+| Fleet manager | [`CBRCHRBISR6JBTA6C7Q72V46ALJOVL74T54SAKFERU5AEYW3TCGZSNEB`](https://stellar.expert/explorer/testnet/contract/CBRCHRBISR6JBTA6C7Q72V46ALJOVL74T54SAKFERU5AEYW3TCGZSNEB) |
+| Vault holding 100 | [`CA2EWBHT4XSP4C3QYMX7IPK3IV7KMQL7CUV4IJTC3H7CNUFOSLEF6SMP`](https://stellar.expert/explorer/testnet/contract/CA2EWBHT4XSP4C3QYMX7IPK3IV7KMQL7CUV4IJTC3H7CNUFOSLEF6SMP) |
+| Vault holding 250 | [`CDLG2E7GID35OY6BSBYQHC44455JKTIJZWQQ7G2AMAXAO7F6DPGHJRWI`](https://stellar.expert/explorer/testnet/contract/CDLG2E7GID35OY6BSBYQHC44455JKTIJZWQQ7G2AMAXAO7F6DPGHJRWI) |
+| Vault holding 1,000 | [`CCYEO5NKOZNM4X6URKSX2BTLPT7LVTKMO5CL4ZBK4AZEC3BRNKWZGVPC`](https://stellar.expert/explorer/testnet/contract/CCYEO5NKOZNM4X6URKSX2BTLPT7LVTKMO5CL4ZBK4AZEC3BRNKWZGVPC) |
+| Approval of the `v2-compatible` report | [`31b59bc275a872113af641433125c37213f0bec970a314a30317f85bbee0fed4`](https://stellar.expert/explorer/testnet/tx/31b59bc275a872113af641433125c37213f0bec970a314a30317f85bbee0fed4) |
+| Upgrade of all three vaults | [`1d59cfa0ab039fed1c4cfac18a3b312265929705773e0266a8b84f205eaca100`](https://stellar.expert/explorer/testnet/tx/1d59cfa0ab039fed1c4cfac18a3b312265929705773e0266a8b84f205eaca100) |
 
 The unapproved upgrade to `v2-fee-regression` fails in simulation with `Error(Contract, #3)` and is never submitted. The manager's `release` function returns the report hash it stored with the upgrade; the web page compares it with the SHA-256 of `web/public/demo/v2-compatible.json`.
 
