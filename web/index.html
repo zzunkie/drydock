@@ -27,15 +27,48 @@
 
     <main>
       <section class="wrap hero">
-        <h1>Rehearse a Soroban upgrade against the live state of every contract that will run it.</h1>
+        <h1>Test a Soroban upgrade on every live contract before you ship it.</h1>
         <p class="lede">
+          We built two new versions of Soroswap's pair contract. A diff of the contract specs shows the
+          same single change for both. Drydock ran each one on the live state of all 232 pairs on Stellar
+          mainnet and replayed 334 real transactions from the day before.
+        </p>
+        <div class="trial" id="trial">
+          <div>
+            <h2>Ported to soroban-sdk 30</h2>
+            <p class="ok"><b>0 of 232</b> pairs blocked, <b>0 of 334</b> transactions blocked</p>
+            <div class="field" data-run="sdk30" role="img" aria-label="No pair is blocked"></div>
+          </div>
+          <div>
+            <h2>The same port with rewritten storage keys</h2>
+            <p class="bad"><b>232 of 232</b> pairs blocked, <b>334 of 334</b> transactions blocked</p>
+            <div class="field" data-run="sdk30-contracttype" role="img" aria-label="Every pair is blocked"></div>
+          </div>
+        </div>
+        <div id="trial-pair" aria-live="polite"></div>
+        <p class="trial-actions">
+          <button type="button" id="trial-next" hidden>Show another pair</button>
+          <a href="#mainnet">All mainnet results</a>
+          <a href="#run">Run it without Rust</a>
+          <a href="https://youtu.be/vFuTzWcSqO0">Video, 2:31</a>
+        </p>
+        <p class="trial-note">
+          Each square is one pair. Amber pairs also pass; they read an archived entry, as they do on the
+          deployed code. We wrote both builds for this test. Soroswap's deployed pairs have no upgrade
+          function, so they serve here as a test fleet of production size.
+        </p>
+      </section>
+
+      <section class="wrap" id="how">
+        <h2>How the check works</h2>
+        <p class="section-lede">
           Since Protocol 28, contracts can share one executable through a CAP-85 tag, so a single
           transaction moves a whole fleet to new code. Drydock forks each member's live state from
           Stellar RPC, runs the same calls on the current code and on the candidate, and blocks the
-          upgrade when results, required authorizations, events or stored data differ. It also replays the
-          fleet's recent transactions on the ledger state each one saw, verifying the signatures it
-          carried. On chain, a fleet manager contract moves the tag only after a separate checker key has
-          approved a passing report.
+          upgrade when results or stored data differ, or when an authorization is no longer required. Changed events are a warning. It also replays the
+          fleet's recent transactions on the ledger state each one saw, verifying the signed
+          authorization entries it carried. On chain, a fleet manager contract upgrades the tag only after a
+          separate checker key has approved the SHA-256 of a rehearsal report.
         </p>
         <p class="facts" id="facts"></p>
       </section>
@@ -53,14 +86,15 @@
       </section>
 
       <section class="wrap" id="mainnet">
-        <h2>Soroswap's 232 pairs on mainnet</h2>
+        <h2>Stress test on Soroswap's 232 mainnet pairs</h2>
         <p class="section-lede">
-          Soroswap runs 232 pair contracts on one Wasm. Drydock forked every pair from a public mainnet
+          Soroswap runs 232 pair contracts on one Wasm. They have no upgrade function, so this is a test
+          at production size and not a planned Soroswap release. Drydock forked every pair from a public mainnet
           RPC and rehearsed three candidates: the deployed Wasm, Soroswap's pair source ported from
           soroban-sdk 20.2 to 30.1, and the same port with its storage keys rewritten as a
           <span class="mono">#[contracttype]</span> enum. For each run, Pairs shows all 232 contracts and
           Transactions shows the 334 mainnet transactions from the day before the fork, each replayed on
-          the state it saw with its original signatures, once on the deployed code and once with every
+          the state it saw, verifying any signed authorization entries again, once on the deployed code and once with every
           pair it touched running the candidate. Select any square to see its results.
         </p>
         <div id="mainnet-out"><p class="muted">Loading the recorded runs…</p></div>
@@ -85,10 +119,10 @@
       <section class="wrap" id="gate">
         <h2>On-chain upgrade gate</h2>
         <p class="section-lede">
-          The manager moves the tag only after a separate checker key has approved the move. The
+          The manager upgrades the tag only after a separate checker key has approved the move. The
           approval covers the current Wasm hash, the candidate hash, the SHA-256 of the Drydock report
-          and a hash of the member list. It expires within a day, can be used once, and becomes void if a
-          member joins or the tag moves first. The steps below are from the recorded testnet run.
+          and a hash of the members it rehearsed. It expires within a day, can be used once, and becomes void if a
+          member joins or the tag moves first. The admin alone can roll back once after each upgrade. The steps below are from the recorded testnet run.
         </p>
         <div id="gate-out"></div>
       </section>
