@@ -3,9 +3,10 @@
 //!
 //! Every contract deployed with `ContractExecutable::ExternalRef(manager, tag)` runs
 //! whatever Wasm hash this contract stores under `tag`. Moving the tag upgrades the
-//! whole fleet in one transaction, so this contract refuses to move it unless a
-//! separate checker key has approved that exact move (from hash, to hash, fleet
-//! membership) within the last few hours.
+//! whole fleet in one transaction, so this contract refuses an upgrade unless a
+//! separate checker key has approved that exact move (from hash, to hash, the members
+//! the rehearsal covered) within the last day. The admin alone can only undo the last
+//! upgrade (`rollback`); replacing the checker needs the current checker too.
 
 use soroban_sdk::{
     contract, contracterror, contractevent, contractimpl, contracttype, panic_with_error,
@@ -32,6 +33,7 @@ pub enum Error {
     NoPrevious = 8,
     ApprovalTooLong = 9,
     SameHash = 10,
+    CheckerIsAdmin = 11,
 }
 
 #[contracttype]
@@ -43,7 +45,8 @@ pub struct Approval {
     pub to: BytesN<32>,
     /// SHA-256 of the Drydock report the checker signed off on.
     pub report: BytesN<32>,
-    /// SHA-256 of the XDR of the member list the report covered.
+    /// SHA-256 of the XDR of the member list the report covered. It equals the tag's list
+    /// both when the approval is recorded and when the upgrade runs.
     pub fleet: BytesN<32>,
     /// Last ledger at which the approval can be used.
     pub expires: u32,
@@ -137,6 +140,13 @@ fn fleet_hash(env: &Env, members: &Vec<Address>) -> BytesN<32> {
     env.crypto().sha256(&members.clone().to_xdr(env)).into()
 }
 
+/// One key holding both roles could approve its own upgrade.
+fn require_separate(env: &Env, admin: &Address, checker: &Address) {
+    if admin == checker {
+        panic_with_error!(env, Error::CheckerIsAdmin);
+    }
+}
+
 fn bump(env: &Env, tag: &String) {
     env.storage()
         .instance()
@@ -159,6 +169,7 @@ fn bump(env: &Env, tag: &String) {
 #[contractimpl]
 impl FleetManager {
     pub fn __constructor(env: Env, admin: Address, checker: Address) {
+        require_separate(&env, &admin, &checker);
         env.storage().instance().set(&Key::Admin, &admin);
         env.storage().instance().set(&Key::Checker, &checker);
     }
@@ -198,13 +209,16 @@ impl FleetManager {
         member
     }
 
-    /// Record that the checker rehearsed `from -> to` against the current fleet and it passed.
+    /// Record that the checker rehearsed `from -> to` against the members hashed in `fleet`
+    /// and it passed. Refused when `fleet` is not the tag's member list now, so a report that
+    /// left a member out, or is older than the newest member, cannot be approved.
     pub fn approve(
         env: Env,
         tag: String,
         from: BytesN<32>,
         to: BytesN<32>,
         report: BytesN<32>,
+        fleet: BytesN<32>,
         valid_for_ledgers: u32,
     ) {
         checker(&env).require_auth();
@@ -214,12 +228,14 @@ impl FleetManager {
         if from == to {
             panic_with_error!(&env, Error::SameHash);
         }
-        let members = members_of(&env, &tag);
+        if fleet != fleet_hash(&env, &members_of(&env, &tag)) {
+            panic_with_error!(&env, Error::FleetChanged);
+        }
         let approval = Approval {
             from: from.clone(),
             to: to.clone(),
             report: report.clone(),
-            fleet: fleet_hash(&env, &members),
+            fleet,
             expires: env.ledger().sequence() + valid_for_ledgers,
         };
         let key = Key::Approval(tag.clone());
@@ -284,7 +300,8 @@ impl FleetManager {
         .publish(&env);
     }
 
-    /// Point `tag` back at the hash it ran before the last upgrade.
+    /// Point `tag` back at the hash it ran before the last upgrade. The admin can do this
+    /// alone, once per upgrade, so a bad release can be undone without waiting for the checker.
     pub fn rollback(env: Env, tag: String) {
         admin(&env).require_auth();
         let current = current_or_panic(&env, &tag);
@@ -315,8 +332,15 @@ impl FleetManager {
         bump(&env, &tag);
     }
 
+    /// Hand the checker role to another key. Needs the admin and the current checker:
+    /// otherwise the admin could install a key of its own and approve its own upgrade.
+    /// If the checker key is lost it cannot be replaced, and the tag can no longer be
+    /// upgraded, only rolled back once.
     pub fn set_checker(env: Env, checker: Address) {
-        admin(&env).require_auth();
+        let admin = admin(&env);
+        admin.require_auth();
+        self::checker(&env).require_auth();
+        require_separate(&env, &admin, &checker);
         env.storage().instance().set(&Key::Checker, &checker);
     }
 

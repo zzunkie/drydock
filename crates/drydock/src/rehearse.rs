@@ -3,7 +3,7 @@
 
 use crate::fleet::{self, Executable, Fleet, Member};
 use crate::history::Replay;
-use crate::scval::show;
+use crate::scval::{show, typed};
 use crate::source::{Fork, RunSource};
 use anyhow::{anyhow, Result};
 use serde::Serialize;
@@ -77,6 +77,37 @@ pub struct Observation {
     /// What the call cost, as the host metered it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cost: Option<Cost>,
+    /// The values behind the text above. The two runs are compared on these.
+    #[serde(skip)]
+    pub exact: Exact,
+}
+
+/// What a call returned, emitted and stored, with types: the text of an [`Observation`]
+/// reads the same for `100` as an i128 and as a u128.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Exact {
+    pub result: Option<ScVal>,
+    pub events: std::vec::Vec<ContractEvent>,
+    pub writes: BTreeMap<LedgerKey, Write>,
+}
+
+/// One storage entry a call changed.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Write {
+    /// The entry's key as text.
+    pub name: String,
+    /// The new value as text, or "<removed>".
+    pub text: String,
+    /// The new value, unless the entry was removed.
+    pub value: Option<ScVal>,
+}
+
+/// The changed entries as the report shows them: key -> new value.
+fn writes_text(writes: &BTreeMap<LedgerKey, Write>) -> BTreeMap<String, String> {
+    writes
+        .values()
+        .map(|w| (w.name.clone(), w.text.clone()))
+        .collect()
 }
 
 /// The cost of one call as the Soroban host metered it. The host runs with mainnet's
@@ -264,13 +295,14 @@ fn new_host(source: &Rc<RunSource>, info: LedgerInfo, code: Option<&[u8]>) -> En
     host
 }
 
-/// Call `function(args)` on `contract` and return the result or the error as text.
+/// Call `function(args)` on `contract` and return the result or the error as text, and the
+/// result itself.
 fn invoke(
     host: &Env,
     contract: &str,
     function: &str,
     call_args: &[ScVal],
-) -> Result<std::result::Result<String, String>> {
+) -> Result<(std::result::Result<String, String>, Option<ScVal>)> {
     let contract = Address::from_string(&SString::from_str(host, contract));
     let mut args: SVec<Val> = SVec::new(host);
     for a in call_args {
@@ -282,9 +314,14 @@ fn invoke(
     let result = catch_unwind(AssertUnwindSafe(|| {
         host.try_invoke_contract::<Val, soroban_sdk::Error>(&contract, &function, args)
     }));
-    Ok(match result {
+    let mut value = None;
+    let outcome = match result {
         Ok(Ok(Ok(v))) => match ScVal::try_from_val(host, &v) {
-            Ok(sc) => Ok(show(&sc)),
+            Ok(sc) => {
+                let text = show(&sc);
+                value = Some(sc);
+                Ok(text)
+            }
             Err(e) => Ok(format!("<unconvertible {e:?}>")),
         },
         Ok(Ok(Err(e))) => Err(format!("result conversion failed: {e:?}")),
@@ -300,7 +337,8 @@ fn invoke(
                 None => "host panic".to_string(),
             },
         ),
-    })
+    };
+    Ok((outcome, value))
 }
 
 /// A failure that surfaced through other frames (a host error, a trap) loses where it
@@ -366,12 +404,13 @@ fn signers_of(host: &Env) -> BTreeSet<String> {
 }
 
 /// An event as text, `[topics] data`, after the contract that emitted it when `with_contract`.
-fn event_text(e: &ContractEvent, with_contract: bool) -> String {
+/// `text` writes the values: [`show`] or [`typed`].
+fn event_text(e: &ContractEvent, with_contract: bool, text: fn(&ScVal) -> String) -> String {
     let ContractEventBody::V0(b) = &e.body;
     let body = format!(
         "[{}] {}",
-        b.topics.iter().map(show).collect::<Vec<_>>().join(", "),
-        show(&b.data)
+        b.topics.iter().map(text).collect::<Vec<_>>().join(", "),
+        text(&b.data)
     );
     match (&e.contract_id, with_contract) {
         (Some(id), true) => format!("{} {body}", ScAddress::Contract(id.clone())),
@@ -398,20 +437,20 @@ fn observe(
             .transpose()?,
     };
     let host = new_host(&source, ledger_info(fork), code.as_deref());
-    let outcome = invoke(&host, &member.address, &call.function, &call.args)?;
+    let (outcome, result) = invoke(&host, &member.address, &call.function, &call.args)?;
     let cost = metered(&host);
     let signers = signers_of(&host);
     let member_id = match &member.sc_address {
         stellar_xdr::ScAddress::Contract(id) => Some(id.clone()),
         _ => None,
     };
-    let events = host
+    let events: std::vec::Vec<ContractEvent> = host
         .events()
         .all()
         .events()
         .iter()
         .filter(|e| e.contract_id == member_id)
-        .map(|e| event_text(e, false))
+        .cloned()
         .collect();
     let writes = member_writes(&source, &host, member);
     let touched = source
@@ -432,12 +471,17 @@ fn observe(
     Ok(Observation {
         outcome,
         signers,
-        events,
-        writes,
+        events: events.iter().map(|e| event_text(e, false, show)).collect(),
+        writes: writes_text(&writes),
         archived_reads,
         touched,
         reads,
         cost,
+        exact: Exact {
+            result,
+            events,
+            writes,
+        },
     })
 }
 
@@ -514,9 +558,38 @@ fn value_text(entry: &LedgerEntry) -> String {
     }
 }
 
+/// The part of an entry a rehearsal compares, as [`value_text`] shows it, with its types.
+fn stored(entry: &LedgerEntry) -> ScVal {
+    match &entry.data {
+        LedgerEntryData::ContractData(d) => match &d.val {
+            ScVal::ContractInstance(inst) => {
+                ScVal::Map(Some(inst.storage.clone().unwrap_or_default()))
+            }
+            other => other.clone(),
+        },
+        LedgerEntryData::Account(a) => ScVal::I64(a.balance),
+        LedgerEntryData::Trustline(t) => ScVal::I64(t.balance),
+        _ => ScVal::Void,
+    }
+}
+
+/// The change a run made to one entry, or None if it left the entry as it was.
+fn write_of(
+    name: String,
+    before: Option<&LedgerEntry>,
+    now: Option<&LedgerEntry>,
+) -> Option<Write> {
+    let value = now.map(stored);
+    (before.map(stored) != value).then(|| Write {
+        name,
+        text: now.map_or_else(|| "<removed>".into(), value_text),
+        value,
+    })
+}
+
 /// What the call changed in `member`'s storage: every key the host touched whose value
 /// after the call differs from what the run started with.
-fn member_writes(source: &RunSource, env: &Env, member: &Member) -> BTreeMap<String, String> {
+fn member_writes(source: &RunSource, env: &Env, member: &Member) -> BTreeMap<LedgerKey, Write> {
     let after: BTreeMap<LedgerKey, LedgerEntry> = env
         .to_ledger_snapshot()
         .ledger_entries
@@ -528,10 +601,8 @@ fn member_writes(source: &RunSource, env: &Env, member: &Member) -> BTreeMap<Str
         let Some(name) = member_entry_text(member, key) else {
             continue;
         };
-        let before = source.original(key).map(|e| value_text(&e));
-        let now = after.get(key).map(value_text);
-        if before != now {
-            writes.insert(name, now.unwrap_or_else(|| "<removed>".into()));
+        if let Some(w) = write_of(name, source.original(key).as_ref(), after.get(key)) {
+            writes.insert(key.clone(), w);
         }
     }
     writes
@@ -617,20 +688,32 @@ fn compare(
             a.clone(),
             b.clone(),
         ),
-        (Ok(a), Ok(b)) if a != b => add(
-            if allowed {
-                Severity::Info
-            } else {
-                Severity::Block
-            },
-            if allowed {
-                "result changed (allowed)"
-            } else {
-                "result changed"
-            },
+        (Err(a), Err(b)) => add(
+            Severity::Warn,
+            "call fails on the current code too, so it says nothing about the candidate",
             a.clone(),
             b.clone(),
         ),
+        (Ok(a), Ok(b)) if a != b || cur.exact.result != cand.exact.result => {
+            let (before, after) = match (&cur.exact.result, &cand.exact.result) {
+                (Some(x), Some(y)) if a == b => (typed(x), typed(y)),
+                _ => (a.clone(), b.clone()),
+            };
+            add(
+                if allowed {
+                    Severity::Info
+                } else {
+                    Severity::Block
+                },
+                if allowed {
+                    "result changed (allowed)"
+                } else {
+                    "result changed"
+                },
+                before,
+                after,
+            )
+        }
         _ => {}
     }
     for s in cur.signers.difference(&cand.signers) {
@@ -649,28 +732,60 @@ fn compare(
             s.clone(),
         );
     }
-    if cur.events != cand.events && !allowed {
-        add(
-            Severity::Warn,
-            "events changed",
-            cur.events.join("; "),
-            cand.events.join("; "),
-        );
+    if cur.exact.events != cand.exact.events {
+        let (mut before, mut after) = (cur.events.join("; "), cand.events.join("; "));
+        if before == after {
+            let text = |o: &Observation| {
+                o.exact
+                    .events
+                    .iter()
+                    .map(|e| event_text(e, false, typed))
+                    .collect::<std::vec::Vec<_>>()
+                    .join("; ")
+            };
+            (before, after) = (text(cur), text(cand));
+        }
+        add(Severity::Warn, "events changed", before, after);
     }
-    if cur.writes != cand.writes && !allowed && cur.outcome.is_ok() && cand.outcome.is_ok() {
-        let keys: BTreeSet<&String> = cur.writes.keys().chain(cand.writes.keys()).collect();
-        for key in keys {
-            let (a, b) = (cur.writes.get(key), cand.writes.get(key));
-            if a != b {
-                let show =
-                    |v: Option<&String>| v.cloned().unwrap_or_else(|| "(not written)".into());
-                add(
-                    Severity::Block,
-                    &format!("stored {key} differs"),
-                    show(a),
-                    show(b),
-                );
+    let (cur_writes, cand_writes) = (&cur.exact.writes, &cand.exact.writes);
+    if cur_writes != cand_writes && cur.outcome.is_ok() && cand.outcome.is_ok() {
+        // Ordered by name, as in the report. Two keys of different types can share a name.
+        let keys: BTreeSet<(&str, &LedgerKey)> = cur_writes
+            .iter()
+            .chain(cand_writes.iter())
+            .map(|(k, w)| (w.name.as_str(), k))
+            .collect();
+        for (name, key) in keys {
+            let (a, b) = (cur_writes.get(key), cand_writes.get(key));
+            if a == b {
+                continue;
             }
+            let (before, after) = match (a, b) {
+                (
+                    Some(Write {
+                        text: x,
+                        value: Some(v),
+                        ..
+                    }),
+                    Some(Write {
+                        text: y,
+                        value: Some(w),
+                        ..
+                    }),
+                ) if x == y => (typed(v), typed(w)),
+                _ => {
+                    let text = |w: Option<&Write>| {
+                        w.map_or_else(|| "(not written)".to_string(), |w| w.text.clone())
+                    };
+                    (text(a), text(b))
+                }
+            };
+            add(
+                Severity::Block,
+                &format!("stored {name} differs"),
+                before,
+                after,
+            );
         }
     }
     if let (Some(a), Some(b)) = (cur.cost, cand.cost) {
@@ -967,7 +1082,7 @@ fn run_replay(
         limits.instructions as u64 * SHADOW_ROOM,
         limits.mem_bytes as u64 * SHADOW_ROOM,
     );
-    let outcome = invoke(
+    let (outcome, result) = invoke(
         &host,
         &replay.contract.to_string(),
         &replay.function,
@@ -975,13 +1090,13 @@ fn run_replay(
     )?;
     let cost = metered(&host);
     let signers = signers_of(&host);
-    let events = host
+    let events: std::vec::Vec<ContractEvent> = host
         .events()
         .all()
         .events()
         .iter()
         .filter(|e| e.type_ == ContractEventType::Contract)
-        .map(|e| event_text(e, true))
+        .cloned()
         .collect();
     let after: BTreeMap<LedgerKey, LedgerEntry> = host
         .to_ledger_snapshot()
@@ -992,13 +1107,9 @@ fn run_replay(
     let requested = source.requested.borrow().clone();
     let mut writes = BTreeMap::new();
     for key in requested.iter().filter(|k| replay_compares(k)) {
-        let before = source.original(key).map(|e| value_text(&e));
-        let now = after.get(key).map(value_text);
-        if before != now {
-            writes.insert(
-                ledger_key_text(key),
-                now.unwrap_or_else(|| "<removed>".into()),
-            );
+        let name = ledger_key_text(key);
+        if let Some(w) = write_of(name, source.original(key).as_ref(), after.get(key)) {
+            writes.insert(key.clone(), w);
         }
     }
     let touched = requested
@@ -1025,12 +1136,17 @@ fn run_replay(
         Observation {
             outcome,
             signers,
-            events,
-            writes,
+            events: events.iter().map(|e| event_text(e, true, show)).collect(),
+            writes: writes_text(&writes),
             archived_reads,
             touched,
             reads: requested,
             cost,
+            exact: Exact {
+                result,
+                events,
+                writes,
+            },
         },
         end,
     ))
@@ -1046,7 +1162,11 @@ fn chain_differences(replay: &Replay, cur: &Observation, end: &EndState) -> std:
         }
         _ => {}
     }
-    let chain: std::vec::Vec<String> = replay.events.iter().map(|e| event_text(e, true)).collect();
+    let chain: std::vec::Vec<String> = replay
+        .events
+        .iter()
+        .map(|e| event_text(e, true, show))
+        .collect();
     if chain != cur.events {
         out.push(format!(
             "emits {} event(s) that differ from the {} the chain recorded",
@@ -1114,4 +1234,95 @@ pub fn replay_transaction(
         current,
         candidate: cand,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::scval::arg_from_json;
+    use serde_json::json;
+    use stellar_xdr::{ContractDataDurability, LedgerKeyContractData};
+
+    fn val(v: serde_json::Value) -> ScVal {
+        arg_from_json(&v).unwrap()
+    }
+
+    /// A successful call that returned `result` and stored `value` under `key`.
+    fn observed(result: ScVal, key: ScVal, value: ScVal) -> Observation {
+        let name = format!("Persistent:{}", show(&key));
+        let key = LedgerKey::ContractData(LedgerKeyContractData {
+            contract: ScAddress::Contract(stellar_xdr::ContractId(Hash([1; 32]))),
+            key,
+            durability: ContractDataDurability::Persistent,
+        });
+        let writes = BTreeMap::from([(
+            key,
+            Write {
+                name,
+                text: show(&value),
+                value: Some(value),
+            },
+        )]);
+        Observation {
+            outcome: Ok(show(&result)),
+            signers: BTreeSet::new(),
+            events: vec![],
+            writes: writes_text(&writes),
+            archived_reads: vec![],
+            touched: BTreeMap::new(),
+            reads: vec![],
+            cost: None,
+            exact: Exact {
+                result: Some(result),
+                events: vec![],
+                writes,
+            },
+        }
+    }
+
+    fn findings(cur: &Observation, cand: &Observation) -> std::vec::Vec<Finding> {
+        let call = Call {
+            function: "f".into(),
+            args: vec![],
+        };
+        let policy = Policy {
+            allow_changed: BTreeSet::new(),
+            verify: false,
+        };
+        compare(&call, cur, cand, &policy)
+    }
+
+    #[test]
+    fn a_value_that_changes_only_its_type_blocks() {
+        let base = || {
+            (
+                val(json!({"i128": 7})),
+                val(json!({"u32": 0})),
+                val(json!({"i128": 100})),
+            )
+        };
+        let (result, key, value) = base();
+        let cur = observed(result, key, value);
+        assert!(findings(&cur, &cur.clone()).is_empty());
+
+        let (_, key, value) = base();
+        let f = findings(&cur, &observed(val(json!({"u128": 7})), key, value));
+        assert_eq!(f.len(), 1, "{f:#?}");
+        assert_eq!(f[0].severity, Severity::Block);
+        assert_eq!((&*f[0].before, &*f[0].after), ("7 (i128)", "7 (u128)"));
+
+        let (result, key, _) = base();
+        let f = findings(&cur, &observed(result, key, val(json!({"u128": 100}))));
+        assert_eq!(f.len(), 1, "{f:#?}");
+        assert_eq!(f[0].severity, Severity::Block);
+        assert_eq!((&*f[0].before, &*f[0].after), ("100 (i128)", "100 (u128)"));
+    }
+
+    #[test]
+    fn a_key_that_changes_only_its_type_blocks() {
+        let at = |key| observed(ScVal::Void, key, val(json!({"i128": 100})));
+        let f = findings(&at(val(json!({"u32": 0}))), &at(val(json!({"u64": 0}))));
+        assert_eq!(f.len(), 2, "{f:#?}");
+        assert!(f.iter().all(|f| f.severity == Severity::Block));
+    }
 }

@@ -1,7 +1,8 @@
 //! The rehearsal report: JSON for machines and approvals, text for people.
 
-use crate::fleet::Fleet;
+use crate::fleet::{self, Fleet};
 use crate::rehearse::{Finding, MemberReport, Observation, Severity, TxReport, Verified};
+use anyhow::{anyhow, bail, Context, Result};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 
@@ -22,6 +23,9 @@ pub struct Report {
     pub lifetime: Vec<Finding>,
     pub calls: Vec<String>,
     pub members: Vec<MemberReport>,
+    /// Transactions that were asked for and could not be replayed, or show nothing.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub traffic: Vec<Finding>,
     /// The fleet's recent transactions, each replayed on the state it saw.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub transactions: Vec<TxReport>,
@@ -34,6 +38,7 @@ impl Report {
             .interface
             .iter()
             .chain(self.lifetime.iter())
+            .chain(self.traffic.iter())
             .map(|f| f.severity)
             .chain(self.members.iter().map(|m| m.verdict))
             .chain(self.transactions.iter().map(|t| t.verdict))
@@ -52,6 +57,78 @@ impl Report {
     }
 }
 
+/// The arguments of the fleet manager's `approve`, taken from a report file.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ApprovalRequest {
+    pub manager: String,
+    pub tag: String,
+    pub from: String,
+    pub to: String,
+    /// SHA-256 of the report file.
+    pub report: String,
+    /// Hash of the members the report rehearsed from the manager's list. The manager refuses
+    /// the approval unless it equals the hash of its list.
+    pub fleet: String,
+    /// How many members that is.
+    pub members: usize,
+    pub verdict: String,
+}
+
+/// What a checker would sign for the report in `bytes`. Refuses a blocked report and one that
+/// does not cover a fleet manager's member list.
+pub fn approval_request(bytes: &[u8]) -> Result<ApprovalRequest> {
+    let r: serde_json::Value = serde_json::from_slice(bytes).context("parse the report")?;
+    let field = |path: &str| -> Result<String> {
+        r.pointer(path)
+            .and_then(|v| v.as_str())
+            .map(str::to_string)
+            .ok_or_else(|| anyhow!("report has no {path}"))
+    };
+    let verdict = field("/verdict")?;
+    if verdict == "block" {
+        bail!("the report blocks this upgrade; nothing to approve");
+    }
+    let manager = field("/fleet/tag/owner")?;
+    let tag = field("/fleet/tag/tag")?;
+    let members = r
+        .pointer("/fleet/on_manager_list")
+        .and_then(|v| v.as_u64())
+        .filter(|n| *n > 0)
+        .ok_or_else(|| {
+            anyhow!("the report does not cover the fleet manager's member list; run drydock check again with --manager and --tag")
+        })? as usize;
+    // Hash the members that have results, not the list the report says it started from.
+    let rehearsed = r
+        .pointer("/members")
+        .and_then(|v| v.as_array())
+        .into_iter()
+        .flatten()
+        .take(members)
+        .map(|m| {
+            m.get("address")
+                .and_then(|a| a.as_str())
+                .map(str::to_string)
+                .ok_or_else(|| anyhow!("a member in the report has no address"))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    if rehearsed.len() != members {
+        bail!(
+            "the report has results for {} of the {members} members on the manager's list",
+            rehearsed.len()
+        );
+    }
+    Ok(ApprovalRequest {
+        manager,
+        tag,
+        from: field("/current_wasm")?,
+        to: field("/candidate_wasm")?,
+        report: hex::encode(Sha256::digest(bytes)),
+        fleet: hex::encode(fleet::list_hash(&rehearsed)?),
+        members,
+        verdict,
+    })
+}
+
 fn short(s: &str) -> String {
     if s.len() > 14 {
         format!("{}…{}", &s[..6], &s[s.len() - 4..])
@@ -65,6 +142,15 @@ fn verdict_word(s: Severity) -> &'static str {
         Severity::Info => "PASS",
         Severity::Warn => "WARN",
         Severity::Block => "BLOCK",
+    }
+}
+
+/// What to say about a member without findings.
+fn matched_text(m: &MemberReport) -> &'static str {
+    if m.calls.is_empty() {
+        "no calls were made; see the replayed transactions"
+    } else {
+        "every call matched"
     }
 }
 
@@ -128,6 +214,13 @@ pub fn render_text(r: &Report) -> String {
             line(cost_text(&c, "replayed transactions"));
         }
     }
+    for f in &r.traffic {
+        line(format!(
+            "Transactions: {} {}",
+            verdict_word(f.severity),
+            f.what
+        ));
+    }
     line(String::new());
     for m in &r.members {
         line(format!(
@@ -136,7 +229,7 @@ pub fn render_text(r: &Report) -> String {
             verdict_word(m.verdict)
         ));
         if m.findings.is_empty() {
-            line("  every call matched".to_string());
+            line(format!("  {}", matched_text(m)));
         }
         for f in &m.findings {
             line(format!(
@@ -396,7 +489,7 @@ pub fn render_markdown(r: &Report) -> String {
         }
     }
     let _ = writeln!(s);
-    for f in r.lifetime.iter().chain(r.interface.iter()) {
+    for f in r.lifetime.iter().chain(&r.interface).chain(&r.traffic) {
         let _ = writeln!(
             s,
             "- **{}** `{}`: {}",
@@ -418,7 +511,7 @@ pub fn render_markdown(r: &Report) -> String {
             short(&m.address),
             verdict_word(m.verdict),
             if shown.is_empty() {
-                "every call matched".to_string()
+                matched_text(m).to_string()
             } else {
                 shown.len().to_string()
             }
