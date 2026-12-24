@@ -16,6 +16,7 @@ trap 'rm -rf "${WORK:?}"' EXIT
 DEMO=web/public/demo
 SOROSWAP=examples/soroswap/recorded
 AQUARIUS=examples/aquarius/recorded
+K2=examples/k2/recorded
 RELEASE=https://github.com/zzunkie/drydock/releases/latest/download
 RPC=https://soroban-testnet.stellar.org
 HORIZON=https://horizon-testnet.stellar.org
@@ -214,6 +215,22 @@ PY
   }
   check "one renamed storage key: identical spec, 32 of 32 pools blocked" renamed_key
 fi
+
+section "K2 on mainnet: five debt tokens, offline"
+# The build the tokens ran until December 19, 2026, from a public archive of mainnet's Wasm files.
+PREVIOUS=b4f4256cea989f83831193b1a59a713542f76fe0216061ad31fd36e62094790a
+ARCHIVE=https://raw.githubusercontent.com/stellar-experimental/contract-wasms/78a595f46a94c36010e5c4860e80db66d2f50adb/contracts
+rollback() {
+  curl -fsSL --retry 2 "$ARCHIVE/$PREVIOUS.wasm" -o "$WORK/k2.wasm" || return 1
+  [ "$(sha "$WORK/k2.wasm")" = "$PREVIOUS" ] || { echo "the download does not match its hash"; return 1; }
+  gunzip -c "$K2/previous.fork.json.gz" > "$WORK/k2.fork.json" || return 1
+  members=()
+  while read -r token; do members+=(--member "$token"); done < examples/k2/tokens.txt
+  exits 1 "$DRYDOCK" check --offline "$WORK/k2.fork.json" "${members[@]}" \
+    --candidate "$WORK/k2.wasm" --report "$WORK/k2.json" || return 1
+  jq -e '.interface == [] and (.members | length == 5 and all(.verdict == "block"))' "$WORK/k2.json"
+}
+check "the build they ran before: same functions, 5 of 5 tokens blocked" rollback
 
 printf '\n%d passed, %d failed\n' "$passed" "$failed"
 [ "$failed" -eq 0 ]

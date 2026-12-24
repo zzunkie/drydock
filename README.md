@@ -2,21 +2,19 @@
 
 Drydock is a command-line tool and GitHub Action that rehearses a Soroban contract upgrade against the live state of every contract that will run it. It makes the same calls on the current code and on the candidate, and can replay the contracts' recent transactions on both. It exits with an error if one of those calls or transactions fails on the candidate, returns a different value, no longer requires an authorization or writes different storage.
 
-An upgrade replaces a contract's code and keeps its stored data. If the new build renames a storage key or adds a field to a stored struct, it can no longer read what the old build wrote. Unit tests that start from fresh storage miss this, and [a diff of the two contract specs](#six-candidates-with-one-contract-spec) can miss it too.
+An upgrade replaces a contract's code and keeps its stored data. If the new build renames a storage key or adds a field to a stored struct, it can no longer read what the old build wrote. Unit tests that start from fresh storage miss this, and [a diff of the two contract specs](#six-candidates-with-one-contract-spec) can miss it too. A build can also call a function that another live contract no longer has, as in [a rollback of K2's debt tokens](#rolling-back-k2s-debt-tokens).
 
 For contracts that share one executable through a [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) tag, the repository also has a fleet manager contract. It moves the tag to new code only after a separate checker key has approved the SHA-256 of a rehearsal report. The admin alone can roll back once after each upgrade.
 
 Drydock is for teams that run many upgradeable instances of one contract, such as AMM pools, vaults and smart wallets. Most contract upgrades on Stellar mainnet happen in such fleets: of the 1,870 contracts we found whose code had been replaced, 1,418 moved between the same two builds in groups of ten or more ([count](#fleet-upgrades-on-mainnet)). `drydock check` takes existing contracts by address and does not need the fleet manager.
 
-Drydock is not affiliated with Aquarius, Soroswap or SushiSwap.
-
-The live page at https://drydock-nu.vercel.app reads the testnet demo fleet from your browser. A 2:31 demo video is at https://youtu.be/vFuTzWcSqO0; it shows an earlier testnet deployment.
+The live page at https://drydock-nu.vercel.app reads the testnet demo fleet from your browser. A 2:31 demo video is at https://youtu.be/vFuTzWcSqO0.
 
 | To check | Where to look |
 |---|---|
 | It runs and does what this page says | [`./scripts/verify.sh`](#check-the-recorded-results), the [upgrade of three vaults on testnet](#the-testnet-run), the [live page](https://drydock-nu.vercel.app) |
 | Transaction replay and the on-chain gate | [334 mainnet transactions replayed](#stress-test-on-soroswaps-232-mainnet-pairs) on a candidate build, [approvals bound to the rehearsal report](#how-it-works) |
-| Who upgrades fleets today | [16 fleets upgraded on mainnet](#fleet-upgrades-on-mainnet), [rehearsal on 32 Aquarius pools](#rehearsal-on-32-upgradeable-aquarius-pools) |
+| Who upgrades fleets today | [16 fleets upgraded on mainnet](#fleet-upgrades-on-mainnet), [rehearsal on 32 Aquarius pools](#rehearsal-on-32-upgradeable-aquarius-pools), [a rollback that fails on K2's five debt tokens](#rolling-back-k2s-debt-tokens) |
 | Tests | [attempts to get past the gate](crates/drydock/tests/adversarial.rs), [fleet manager tests](contracts/fleet-manager/src/test.rs), [CI](https://github.com/zzunkie/drydock/actions/workflows/ci.yml) |
 
 ## How to run
@@ -40,6 +38,7 @@ The script downloads the CLI from the latest release and needs no Rust toolchain
 | The web page serves that same report | downloads the file and compares its SHA-256 |
 | Calls on the fork return what the network returns | rehearses the live vaults and matches 24 of 24 calls with `simulateTransaction` |
 | One renamed storage key breaks 32 upgradeable Aquarius pools | takes the pools' Wasm from the saved mainnet fork, changes one byte of a key name and rehearses it offline; the spec stays identical and all 32 pools are blocked |
+| The build that five K2 debt tokens ran before December 19 fails on all of them | downloads that build, checks its hash and rehearses it offline on the saved mainnet fork; the functions are the same and all five tokens are blocked |
 | The Soroswap results match the tables in this README | counts the verdicts for 232 Soroswap pairs and 334 transactions in the recorded reports, then reruns two pairs and three transactions from the saved forks with both ports |
 
 To look without running anything, open [`web/public/demo/demo.json`](web/public/demo/demo.json) for the addresses and transaction hashes, and the [live page](https://drydock-nu.vercel.app/#fleet), which reads the release record from testnet and compares the hashes in your browser.
@@ -152,6 +151,21 @@ The previous build is Aquarius's own, taken from the ledger, so the second row t
 
 The `aquarius` workflow ran all three builds in 15 minutes ([run 51658497107](https://github.com/zzunkie/drydock/actions/runs/51658497107)). The reports, and how far each run matched the network, are in [`examples/aquarius`](examples/aquarius/README.md).
 
+## Rolling back K2's debt tokens
+
+In K2, a lending protocol, each asset has a debt token contract that asks the lending pool for the asset's borrow index. On December 19, 2026, K2 moved one of its pools and that pool's five debt tokens to new code in two transactions. [The first](https://stellar.expert/explorer/public/tx/0cbddd5f9c9fff1d79fe7e0cb92408f995dc94e7d2d436604b84c8c68c1b296a) upgraded the pool and one token, and [the second](https://stellar.expert/explorer/public/tx/c72293357b6076fa60fbcf7f9dc3e41d8cb54adb4c7f411cf421f518c0e64512) the other four tokens 25 seconds later.
+
+We rehearsed rolling back the five tokens while the pool stays on its new code. Both builds are K2's own, taken from the ledger.
+
+| Build | Tokens blocked |
+|---|---|
+| the code the tokens run now, as a control | 0 of 5 |
+| the build they ran until December 19 | 5 of 5 |
+
+`get_borrow_index()` and `total_supply()` fail on every token, because the previous build calls `get_reserve_indices` on the pool and the pool's new code has no such function. The two token builds have the same 34 functions with the same signatures, so comparing their interfaces does not show the problem. The tokens can go back only together with the pool. During those 25 seconds, four of the tokens ran the previous build against the new pool, the same combination.
+
+The reports are in [`examples/k2`](examples/k2/README.md) ([run 51666535178](https://github.com/zzunkie/drydock/actions/runs/51666535178)). Drydock is not affiliated with Aquarius, K2, Soroswap or SushiSwap.
+
 ## Stress test on Soroswap's 232 mainnet pairs
 
 Soroswap's 232 mainnet pairs all run one Wasm and carry real traffic. They have no upgrade function, so we used them to test Drydock at that size, and no candidate here can be deployed to them.
@@ -192,7 +206,7 @@ The fleet manager contract (`contracts/fleet-manager`) deploys the members, owns
 
 The manager stores the report's hash, and the verdict is read off chain: `drydock approve` refuses a blocked report before the checker signs. The report lists every call it made and the ledger it forked, so anyone with the saved fork, the scenario file and the candidate can run the rehearsal again.
 
-The admin alone can roll back, once after each upgrade, to the code that ran before it. A rollback needs no report. To rehearse one, run `drydock check` with the previous Wasm as the candidate.
+The admin alone can roll back, once after each upgrade, to the code that ran before it. A rollback needs no report, so a bad upgrade can be undone at once. The previous code can fail as well, as it does on [K2's debt tokens](#rolling-back-k2s-debt-tokens), so check it in advance: run `drydock check` with the previous Wasm as the candidate.
 
 After an upgrade the manager keeps a release record (from, to, report hash, ledger) in contract storage, so anyone can look up which report was approved for the code a fleet runs. The web page reads that record from testnet and compares the stored hash with the SHA-256 of the report file it serves.
 
@@ -258,6 +272,7 @@ Run on GitHub-hosted runners by separate workflows:
 - `demo`, by hand: the whole testnet flow, including `drydock approve` and the fleet upgrade
 - `soroswap`, by hand: the mainnet rehearsal of all 232 pairs with its transactions
 - `aquarius`, by hand: the mainnet rehearsal of 32 Aquarius pools
+- `k2-rollback`, by hand: the mainnet rehearsal of five K2 debt tokens
 - `replay`, on pull requests that change the CLI: the recorded Soroswap rehearsals again, from their saved forks
 
 Mocked or approximated:
@@ -272,7 +287,7 @@ Mocked or approximated:
 crates/drydock            the CLI and rehearsal engine
 contracts/fleet-manager   CAP-85 tag owner with checker-gated upgrades and release records
 contracts/demo-vault      vault with six upgrade candidates behind cargo features
-examples/                 scenario file for the demo vault, mainnet rehearsals of Soroswap and Aquarius, count of mainnet fleets
+examples/                 scenario file for the demo vault, mainnet rehearsals of Soroswap, Aquarius and K2, count of mainnet fleets
 scripts/                  contract build, testnet demo, copy of the demo run into web/, verify.sh
 web/                      static page: recorded rehearsals, live read of a fleet
 action.yml                GitHub Action
