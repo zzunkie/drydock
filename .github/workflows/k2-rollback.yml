@@ -1,0 +1,98 @@
+# Rehearses rolling back the five debt tokens of K2's main market on mainnet to the build
+# they ran until December 19, 2026. Read-only: state comes from public RPC, nothing is signed
+# or sent. Both builds are K2's own and published on the ledger, so nothing is compiled
+# except Drydock.
+#
+#   current    the Wasm the tokens run now, against itself
+#   previous   the Wasm they ran before, while the lending pool stays on its new code
+name: k2-rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      txs:
+        description: How many of the tokens' latest transactions to replay (0 turns it off).
+        default: "20"
+      rpc:
+        description: Mainnet RPC endpoint.
+        default: https://mainnet.sorobanrpc.com
+
+permissions:
+  contents: read
+
+concurrency:
+  group: k2-rollback
+  cancel-in-progress: false
+
+env:
+  RPC: ${{ inputs.rpc || 'https://mainnet.sorobanrpc.com' }}
+  TXS: ${{ inputs.txs || '20' }}
+  PASSPHRASE: Public Global Stellar Network ; September 2015
+  CURRENT: 67c0f4819a9044d34689e313223c07d025f8e3b086bba8b1c865c573252448f4
+  PREVIOUS: b4f4256cea989f83831193b1a59a713542f76fe0216061ad31fd36e62094790a
+  # Fallback copy of the same bytes, pinned; every file is checked against its hash.
+  MIRROR: https://raw.githubusercontent.com/stellar-experimental/contract-wasms/78a595f46a94c36010e5c4860e80db66d2f50adb/contracts
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build drydock
+        run: cargo build --release --locked -p drydock
+
+      - name: Stellar CLI
+        run: |
+          curl -fsSL "https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /usr/local/bin stellar
+
+      - name: Fetch the two builds
+        run: |
+          mkdir -p wasm out
+          fetch() { # hash, name
+            stellar contract fetch --wasm-hash "$1" --out-file "wasm/$2.wasm" \
+              --rpc-url "$RPC" --network-passphrase "$PASSPHRASE" \
+              || curl -fsSL "$MIRROR/$1.wasm" -o "wasm/$2.wasm"
+            echo "$1  wasm/$2.wasm" | sha256sum -c -
+          }
+          fetch "$CURRENT" current
+          fetch "$PREVIOUS" previous
+
+      - name: Rehearse both builds on the five tokens
+        run: |
+          members=()
+          while read -r t; do members+=(--member "$t"); done < examples/k2/tokens.txt
+          rehearse() { # name, then the transactions to replay
+            local name=$1 code=0
+            shift
+            ./target/release/drydock check --rpc "$RPC" "${members[@]}" "$@" --verify \
+              --candidate "wasm/$name.wasm" --report "out/$name.json" \
+              --summary "out/$name.md" --save-fork "out/$name.fork.json" || code=$?
+            # 0 is pass or warnings, 1 is blocked. Anything else means there is no result.
+            [ "$code" -le 1 ] || exit "$code"
+          }
+          # The tokens see little traffic, so look back as far as public RPC keeps events.
+          rehearse current --replay "$TXS" --replay-window 100000
+          jq -r '.transactions[]?.hash' out/current.json > out/txs.txt
+          replay=()
+          while read -r h; do replay+=(--tx "$h"); done < out/txs.txt
+          rehearse previous ${replay[@]+"${replay[@]}"}
+          cat out/current.md out/previous.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: The control passes on the five tokens
+        run: |
+          for name in current previous; do
+            jq -e --arg h "$CURRENT" '.current_wasm == $h
+              and (.members | length == 5 and all(.executable.hash == $h))' "out/$name.json"
+          done
+          jq -e '[.members[], .transactions[]?] | all(.verdict != "block")' out/current.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k2-rollback
+          path: out/
