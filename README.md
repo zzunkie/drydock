@@ -4,11 +4,18 @@ Drydock rehearses a Soroban contract upgrade against the live state of every con
 
 For contracts that share one executable through a [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) tag, the repository also has a fleet manager contract. It publishes new code only after a separate checker key has approved the SHA-256 of a rehearsal report. The admin alone can roll back once after each upgrade.
 
-Drydock is for teams that run many upgradeable instances of one contract, such as AMM pools and vaults. Aquarius is an example on mainnet: [StellarIndex's records](https://github.com/Stellar-Index/StellarIndex/blob/main/docs/operations/wasm-audits/aquarius.md) show 282 of its pools moving to one new build in early December 2026. The mainnet fork in `examples/soroswap/recorded/current.fork.json.gz` holds 32 pools on that build, and its Wasm exports `commit_upgrade` and `apply_upgrade`. `drydock check` takes existing contracts by address and does not need the fleet manager.
+Drydock is for teams that run many upgradeable instances of one contract, such as AMM pools and vaults. Most contract upgrades on Stellar mainnet happen in such fleets: of the 1,870 contracts we found whose code had been replaced, 1,418 went through the same two builds as at least nine others ([count](#fleet-upgrades-on-mainnet)). `drydock check` takes existing contracts by address and does not need the fleet manager.
 
-Drydock is not affiliated with Aquarius or Soroswap.
+Drydock is not affiliated with Aquarius, Soroswap or SushiSwap.
 
 The live page at https://drydock-nu.vercel.app reads the testnet demo fleet from your browser. A 2:31 demo video is at https://youtu.be/vFuTzWcSqO0, recorded with v0.2.0 and an earlier testnet deployment.
+
+| Full Orbit criterion | Evidence |
+|---|---|
+| Working product | [`./scripts/verify.sh`](#check-the-recorded-results), the [upgrade of three vaults on testnet](#the-testnet-run), the [live page](https://drydock-nu.vercel.app) |
+| Innovation | [334 mainnet transactions replayed](#stress-test-on-soroswaps-232-mainnet-pairs) on a candidate build, [approvals bound to the rehearsal report](#how-it-works) |
+| Market fit | [16 fleets upgraded on mainnet](#fleet-upgrades-on-mainnet), [rehearsal on 32 Aquarius pools](#rehearsal-on-32-upgradeable-aquarius-pools) |
+| Code quality | [attempts to get past the gate](crates/drydock/tests/adversarial.rs), [fleet manager tests](contracts/fleet-manager/src/test.rs), [CI](https://github.com/zzunkie/drydock/actions/workflows/ci.yml) |
 
 ## How to run
 
@@ -30,7 +37,8 @@ The script downloads the CLI from the latest release, so it needs no Rust toolch
 | The upgrade on testnet used an approval that names the report | finds the report's SHA-256 in the approval transaction and in the fleet manager's release record, and the candidate's hash in the upgrade transaction |
 | The web page serves that same report | downloads the file and compares its SHA-256 |
 | Calls on the fork return what the network returns | rehearses the live vaults and matches 24 of 24 calls with `simulateTransaction` |
-| The mainnet results match the tables in this README | counts the verdicts for 232 Soroswap pairs and 334 transactions in the recorded reports, then reruns two pairs and three transactions from the saved forks with both ports |
+| One renamed storage key breaks 32 upgradeable Aquarius pools | takes the pools' Wasm from the saved mainnet fork, changes one byte of a key name and rehearses it offline; the spec stays identical and all 32 pools are blocked |
+| The Soroswap results match the tables in this README | counts the verdicts for 232 Soroswap pairs and 334 transactions in the recorded reports, then reruns two pairs and three transactions from the saved forks with both ports |
 
 To look without running anything, open [`web/public/demo/demo.json`](web/public/demo/demo.json) for the addresses and transaction hashes, and the [live page](https://drydock-nu.vercel.app/#fleet), which reads the release record from testnet and compares the hashes in your browser.
 
@@ -89,6 +97,28 @@ cargo run --release -p drydock -- check --offline web/public/demo/v2-fee-regress
 ./examples/soroswap/rehearse.sh
 ```
 
+## Fleet upgrades on mainnet
+
+We counted the contracts on Stellar mainnet whose code has been replaced, from the daily downloads in [stellar-experimental/contract-wasms](https://github.com/stellar-experimental/contract-wasms) as of December 24, 2026. The repository lists every contract seen running each Wasm, so a contract listed under two hashes was upgraded. There are 1,870 of them, and 1,418 went through the same two builds as at least nine others. They form 16 fleets:
+
+| Contracts | Fleets | Contracts upgraded |
+|---|---|---|
+| Aquarius pools: constant product, stable swap and concentrated | 3 | 484 |
+| Pool share tokens | 1 | 384 |
+| Smart wallets | 3 | 220 |
+| Tokenized investment deals: offers, payouts and tokens | 4 | 136 |
+| Contract registry | 1 | 62 |
+| SushiSwap V3 pools | 1 | 54 |
+| Reward gauges | 1 | 38 |
+| Fund vaults | 1 | 30 |
+| Multisig wallets | 1 | 10 |
+
+StellarIndex recorded two of these upgrades pool by pool: [SushiSwap's 54 pools](https://github.com/Stellar-Index/StellarIndex/blob/main/docs/operations/wasm-audits/sushiswap_v3.md) moved within 147 ledgers, and [Aquarius's pools](https://github.com/Stellar-Index/StellarIndex/blob/main/docs/operations/wasm-audits/aquarius.md) within 1,355 ledgers in early December 2026. Each pool holds its own reserves and settings, so a build that works on the first can still fail on a later one.
+
+Old storage layouts are a known problem in these fleets. The build that 56 of the smart wallets moved to, [`c079d3a4…`](https://github.com/stellar-experimental/contract-wasms/blob/78a595f46a94c36010e5c4860e80db66d2f50adb/specs/c079d3a4136eb6ca68eb724acd3d8af11b0be4a0ed82605925a6dfd4dd83a97c.json), has a `migrate_signers` function that rewrites signer entries stored in an older layout. Its documentation says the function exists so that a wallet can later move to a stricter build "without decode failures".
+
+`python3 examples/fleets/count.py` downloads the same commit of that repository and prints the counts in a few seconds. The first column is our reading of each fleet's public functions and the two records above.
+
 ## Six candidates with one contract spec
 
 A diff of two contract specs can miss a change to stored data. With soroban-sdk 30.0.0 and Stellar CLI 30.0.1, a `#[contracttype]` that no public function takes or returns is left out of the spec, so storage keys and stored structs do not appear there. We built six upgrade candidates of one demo vault, and all six have a byte-for-byte identical spec. Drydock rehearsed each of them against three testnet vaults with balances of 100, 250 and 1,000.
@@ -105,6 +135,20 @@ A diff of two contract specs can miss a change to stored data. With soroban-sdk 
 `v2-fee-regression` is the reason every member is rehearsed on its own state. It changes nothing for the vaults holding 100 and 250, so a check on fresh test state, or on a single canary vault below 1,000, would let it through.
 
 The fleet manager then rejected an upgrade that had no approval (`Error(Contract, #3)`), accepted the checker's approval of the `v2-compatible` report and upgraded all three vaults in one transaction. In each of the six rehearsals, all 24 calls on the current code (8 per vault) matched the network's own `simulateTransaction`.
+
+## Rehearsal on 32 upgradeable Aquarius pools
+
+We ran Drydock on 32 of Aquarius's constant product pools on mainnet, read-only, with 200 of their latest transactions. They are the pools on that build in our saved Soroswap fork.
+
+| Build | Pools blocked | Transactions blocked |
+|---|---|---|
+| the code the pools run now, as a control | 0 of 32 | 0 of 200 |
+| the build they ran before the early December upgrade | 0 of 32 | 0 of 200 |
+| the current code with one storage key renamed | 32 of 32 | 200 of 200 |
+
+The previous build is Aquarius's own, taken from the ledger, and shows what a rollback would do today. Drydock found no difference that would block a rollback in the calls and transactions it ran. The renamed key is our test: one byte changed in the current Wasm. Its contract spec is byte-for-byte identical to the deployed one, so a spec diff shows nothing.
+
+The `aquarius` workflow ran all three builds in 15 minutes ([run 51658497107](https://github.com/zzunkie/drydock/actions/runs/51658497107)). The reports, and how far each run matched the network, are in [`examples/aquarius`](examples/aquarius/README.md).
 
 ## Stress test on Soroswap's 232 mainnet pairs
 
@@ -152,7 +196,7 @@ After an upgrade the manager keeps a release record (from, to, report hash, ledg
 
 ## The testnet run
 
-The recorded run behind the web page is in `web/public/demo/`: `demo.json` with the addresses and transaction hashes, and one report and one saved fork per candidate. It was recorded by the `demo` workflow, which runs `./scripts/demo-testnet.sh` on a clean GitHub-hosted runner ([run 51658220971](https://github.com/zzunkie/drydock/actions/runs/51658220971), about six minutes).
+The recorded run behind the web page is in `web/public/demo/`: `demo.json` with the addresses and transaction hashes, and one report and one saved fork per candidate. It was recorded by the `demo` workflow, which runs `./scripts/demo-testnet.sh` on a clean GitHub-hosted runner ([run 51658220971](https://github.com/zzunkie/drydock/actions/runs/51658220971), about four minutes).
 
 | | On testnet |
 |---|---|
@@ -211,6 +255,7 @@ Run on GitHub-hosted runners by separate workflows:
 - `rehearse`, on pull requests and when the code changes: the GitHub Action against the live testnet fleet, with `--verify`
 - `demo`, by hand: the whole testnet flow, including `drydock approve` and the fleet upgrade
 - `soroswap`, by hand: the mainnet rehearsal of all 232 pairs with its transactions
+- `aquarius`, by hand: the mainnet rehearsal of 32 Aquarius pools
 - `replay`, on pull requests that change the CLI: the recorded Soroswap rehearsals again, from their saved forks
 
 Mocked or approximated:
@@ -226,7 +271,7 @@ Mocked or approximated:
 crates/drydock            the CLI and rehearsal engine
 contracts/fleet-manager   CAP-85 tag owner with checker-gated upgrades and release records
 contracts/demo-vault      vault with six upgrade candidates behind cargo features
-examples/                 scenario file for the demo vault, Soroswap mainnet rehearsal
+examples/                 scenario file for the demo vault, mainnet rehearsals of Soroswap and Aquarius, count of mainnet fleets
 scripts/                  contract build, testnet demo, copy of the demo run into web/, verify.sh
 web/                      static page: recorded rehearsals, live read of a fleet
 action.yml                GitHub Action

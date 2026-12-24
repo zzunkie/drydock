@@ -1,0 +1,183 @@
+# Rehearses three builds of Aquarius's constant product pool against 32 of its pools on
+# mainnet. Read-only: state comes from public RPC, nothing is signed or sent. The 32 pools
+# are the ones Soroswap's recorded transactions went through (examples/soroswap/recorded).
+#
+#   current         the Wasm the pools run now, against itself
+#   previous        the Wasm they ran before the early December 2026 upgrade (a rollback)
+#   key-rename      our test: the current Wasm with one storage key renamed
+#                   (ReserveA -> ReserveX, one byte), so its spec is identical
+#
+# Every build but the last is published on the ledger, so nothing is compiled except Drydock.
+# The Wasm files are Aquarius's work, so wasm/ is not uploaded. The saved forks do hold the
+# pools' current code, because it is part of the ledger state they copy.
+name: aquarius
+
+on:
+  workflow_dispatch:
+    inputs:
+      txs:
+        description: How many of the pools' latest transactions to replay (0 turns it off).
+        default: "200"
+      rpc:
+        description: Mainnet RPC endpoint.
+        default: https://mainnet.sorobanrpc.com
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aquarius
+  cancel-in-progress: false
+
+env:
+  RPC: ${{ inputs.rpc || 'https://mainnet.sorobanrpc.com' }}
+  TXS: ${{ inputs.txs || '200' }}
+  PASSPHRASE: Public Global Stellar Network ; September 2015
+  CURRENT: ba2e2579b70bb3bf1df0ce47908b4c490bb17a926d3836fd5fc033e598b556b5
+  PREVIOUS: d691135aade93ff0f7c229e009cde042130a05124cf7202b03d11246b4f9b473
+  KEY_RENAME: 7d7f7020263a3975bdae745560f58c6ef553a1287d9b45fbcf50ab4ab7065cb4
+  # Fallback copy of the same bytes, pinned; every file is checked against its hash.
+  MIRROR: https://raw.githubusercontent.com/stellar-experimental/contract-wasms/86f78ee01d556314b2bd0659dd32de3946f8f685/contracts
+  POOLS: |
+    CA5RMECXLL2QUL5VHYHLYZNDYZ5QOWU5JS6VFJE6636YOX6ADZOWC7VI
+    CA6GAFOJCW4MGQQBUCQUSA3CLIH25G4SNKB2JHYKZCVWZTNW5VXMSC4O
+    CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE
+    CAB6MICC2WKRT372U3FRPKGGVB5R3FDJSMWSLPF2UJNJPYMBZ76RQVYE
+    CAC3AUH3A3ZCABCOPDCXVJXSIL57WHAPGUPTKAOMSNFLAVE7CPPGNGZB
+    CAEG2CDYEDSSZKJS7MWNINVBC4CQZGIJQ36OKSGE3A65VRSBDCFSE544
+    CAF63CNDJBATL376WDN5KUNN32JQKNYC26SQ62OLXYMAWBYE23P6M5WT
+    CAMPG46IY3FCD3QEXOFAX4ZGF435HM42L3EOR32PZGNQUZL4OJBGPQCL
+    CAQENB7J57NTUWKTPDJ6CRIMI734US7Q2U2VXRWTNMMFSVXDTPWEUJGU
+    CAUCGDPDPQL4EPMPPFST63VBDVN6H5LMDYM3OTBGJQZTCTM3DE4IWWWB
+    CAVQB5HD7XN47YJA5WU7N4XQOWPBIMINLD332QXWZJTMIUSV4NYESZV2
+    CAZNEWIDGTZB6IJW32RVOG2J3AYYQMNVVIDM7AB2IOZKLVVFHHQSP5IE
+    CB37QM6EHVBDDNK7MAVQESV7WPLKV6G36TR7MHAOYWPZXLPQUWSDOK4E
+    CB6R77BOKO24UOQNZSB4UOMAJ4M2I5T6LKEDXS4TQZLJXD6MNA5WMOWB
+    CB7FKGSTHP75ORTIZGGMVUTQLEMVTSEOI4QORQPCABJSGTAATDFCE2YV
+    CBDRLPPJBF2LQNGEEGRBHNLFL5QCMKLKP5BUCQVX3HKRTXODHTXEQRZ6
+    CBTJFBRZDAG6SJFJHPUIGCCC3F2KKCXC3G3H2BTG6B7GBOPTPSI4ES3O
+    CBW7MXDIGZMY6UZN6T7P6J2AFGOVZQ6ZMF7IPHUAPJBD2S7J735UI2O6
+    CBXCELPGAJPHC4XXYBOYLWNLH2IZBUNNXCR4IIBNJXL6BSVTHSLAOJYP
+    CCGYZEVHBYZVUD2C2VPREQRIBBV7Q46CKIP375VZTWQU7553Z3X5YH73
+    CCKGQSQG5JLZBMYMB4HT6M4H7FUC3NK5C75MIHN6627LRAY5B2SYL2AD
+    CCLGEOD6PIQQNYFIU4PQXNGM4455HHBD4MGINN46M2KTIVOWOWDTITCQ
+    CCX2TYR4AQTPPMTZOIMP3YIBHAYLLSTXVP47PAGTL753PCQFSKV32MIA
+    CCX7MKVYN5LZENM53VJOQT7ZE477RAIE3FIKEP76OHEWGNKC5TSCXUL2
+    CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV
+    CD2O2B6PWKXDVFXMHXHQMF25C4TWOSQAENA7DNFR5G27F5CHJ7AJP5F6
+    CD3XIX65YUNZTEWOBPFWTTJE6TXDXLXE5THMW3HYBZXCQU4TWK2DUKWL
+    CD65EROVLTDU2DWM4ZUJF4NHK4A46DX2UAOGCV7YDFPCSLFYNH57KGIY
+    CDE57N6XTUPBKYYDGQMXX7E7SLNOLFY3JEQB4MULSMR2AKTSAENGX2HC
+    CDFNPMDIWKCTVCDP2K75RI5J4FIKLTSZBWBNLS4BQVT6AS67MRD5GV2V
+    CDPBOIGPIMZW7ZUHXHDEIE5FN4GXC5T7HCAHT6NKAIXMNNZWPBHC3W54
+    CDTBY6MZUQADODPZWRF2TO5RSWOJHZGYJFF4IKSXZUPTGBCQIGI5IVUR
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build drydock
+        run: cargo build --release --locked -p drydock
+
+      - name: Stellar CLI
+        run: |
+          curl -fsSL "https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /usr/local/bin stellar
+
+      - name: Fetch the published builds and make the test build
+        run: |
+          mkdir -p wasm out
+          fetch() { # hash, name
+            stellar contract fetch --wasm-hash "$1" --out-file "wasm/$2.wasm" \
+              --rpc-url "$RPC" --network-passphrase "$PASSPHRASE" \
+              || curl -fsSL "$MIRROR/$1.wasm" -o "wasm/$2.wasm"
+            echo "$1  wasm/$2.wasm" | sha256sum -c -
+          }
+          fetch "$CURRENT" current
+          fetch "$PREVIOUS" previous
+          python3 - <<'PY'
+          b = open("wasm/current.wasm", "rb").read()
+          old, new = b"ReserveAReserveB", b"ReserveXReserveB"
+          assert b.count(old) == 1, "the key name must occur exactly once"
+          open("wasm/key-rename.wasm", "wb").write(b.replace(old, new))
+          PY
+          echo "$KEY_RENAME  wasm/key-rename.wasm" | sha256sum -c -
+
+      - name: Check that all 32 pools still run the current build
+        run: |
+          members=()
+          for p in $POOLS; do members+=(--member "$p"); done
+          [ "${#members[@]}" -eq 64 ]
+          ./target/release/drydock fleet --rpc "$RPC" "${members[@]}" > out/fleet.json
+          moved=$(jq -r --arg h "$CURRENT" '.members[] | select(.executable.hash != $h) | .address' out/fleet.json)
+          if [ -n "$moved" ]; then
+            echo "::error title=Pools changed::these pools no longer run $CURRENT; review the builds before rehearsing"
+            echo "$moved"
+            exit 1
+          fi
+
+      - name: Rehearse the three builds
+        run: |
+          members=()
+          for p in $POOLS; do members+=(--member "$p"); done
+          rehearse() { # name, then the transactions to replay
+            local name=$1 code=0
+            shift
+            ./target/release/drydock check --rpc "$RPC" "${members[@]}" "$@" --verify \
+              --candidate "wasm/$name.wasm" --report "out/$name.json" \
+              --summary "out/$name.md" --save-fork "out/$name.fork.json" || code=$?
+            # 0 is pass or warnings, 1 is blocked. Anything else means there is no result.
+            [ "$code" -le 1 ] || exit "$code"
+          }
+          rehearse current --replay "$TXS"
+          # Stop here if the control is wrong: the other runs would mean nothing.
+          jq -e '[.members[], .transactions[]?] | all(.verdict != "block")' out/current.json
+          jq -r '.transactions[]?.hash' out/current.json > out/txs.txt
+          replay=()
+          while read -r h; do replay+=(--tx "$h"); done < out/txs.txt
+          for name in previous key-rename; do
+            rehearse "$name" ${replay[@]+"${replay[@]}"}
+          done
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "| Build | Pools pass / warn / block | Calls matching simulateTransaction | Transactions pass / warn / block | Transactions matching the chain on the current code | Spec identical |"
+            echo "|---|---|---|---|---|---|"
+            for name in current previous key-rename; do
+              [ -f "out/$name.json" ] || continue
+              jq -r --arg n "$name" '
+                def c($l; $v): [$l[] | select(.verdict == $v)] | length;
+                def row($l): "\(c($l; "info")) / \(c($l; "warn")) / \(c($l; "block"))";
+                (.transactions // []) as $t | [.members[].verified // empty] as $v
+                | "| \($n) | \(row(.members)) | \($v | map(.matched) | add // 0) of \($v | map(.calls) | add // 0) (\($v | map(.moved // 0) | add // 0) moved) | \(row($t)) | \([$t[] | select(.reproduced)] | length) of \($t | length) | \(.spec_identical) |"
+              ' "out/$name.json"
+            done
+          } | tee out/table.md >> "$GITHUB_STEP_SUMMARY"
+
+      # Only the control and our own test build have a known answer. What the previous build
+      # does is the result, so it is recorded and never asserted.
+      - name: The control passes and the renamed key is blocked on every pool
+        run: |
+          jq -e '[.members[], .transactions[]?] | all(.verdict != "block")' out/current.json
+          for name in current previous key-rename; do
+            # Every run covers the same 32 pools, on the same code, with the same transactions.
+            jq -e --arg h "$CURRENT" --slurpfile c out/current.json '
+              .current_wasm == $h
+              and (.members | length == 32 and all(.executable.hash == $h))
+              and ([.transactions[]?.hash] | sort) == ([$c[0].transactions[]?.hash] | sort)
+            ' "out/$name.json"
+          done
+          jq -e '.spec_identical and (.members | length == 32 and all(.verdict == "block"))' out/key-rename.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aquarius-rehearsals
+          path: out/

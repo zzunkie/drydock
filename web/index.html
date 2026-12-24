@@ -15,8 +15,9 @@
       <div class="wrap top-row">
         <a class="mark" href="#">Drydock</a>
         <nav>
+          <a href="#fleets">Mainnet fleets</a>
           <a href="#candidates">Candidates</a>
-          <a href="#mainnet">Mainnet</a>
+          <a href="#mainnet">Soroswap test</a>
           <a href="#fleet">Live fleet</a>
           <a href="#gate">On-chain gate</a>
           <a href="#run">Run it</a>
@@ -29,9 +30,9 @@
       <section class="wrap hero">
         <h1>Test a Soroban upgrade on every live contract before you ship it.</h1>
         <p class="lede">
-          We built two new versions of Soroswap's pair contract. A diff of the contract specs shows the
-          same single change for both. Drydock ran each one on the live state of all 232 pairs on Stellar
-          mainnet and replayed 334 real transactions from the day before.
+          These two upgrades show the same change in a contract spec diff. One of them fails on all 232
+          live pairs. We built both from Soroswap's pair contract, and Drydock ran them on the state of
+          every pair on Stellar mainnet and on 334 real transactions.
         </p>
         <div class="trial" id="trial">
           <div>
@@ -65,12 +66,44 @@
           Since Protocol 28, contracts can share one executable through a CAP-85 tag, so a single
           transaction moves a whole fleet to new code. Drydock forks each member's live state from
           Stellar RPC, runs the same calls on the current code and on the candidate, and blocks the
-          upgrade when results or stored data differ, or when an authorization is no longer required. Changed events are a warning. It also replays the
-          fleet's recent transactions on the ledger state each one saw, verifying the signed
-          authorization entries it carried. On chain, a fleet manager contract upgrades the tag only after a
-          separate checker key has approved the SHA-256 of a rehearsal report.
+          upgrade when results or stored data differ, or when an authorization is no longer required.
+          Changed events are a warning. It also replays the fleet's recent transactions on the ledger
+          state each one saw, verifying the signed authorization entries it carried. On chain, a fleet
+          manager contract upgrades the tag only after a separate checker key has approved the SHA-256 of
+          a rehearsal report.
         </p>
         <p class="facts" id="facts"></p>
+      </section>
+
+      <section class="wrap" id="fleets">
+        <h2>Fleet upgrades on mainnet</h2>
+        <p class="section-lede">
+          Of the 1,870 mainnet contracts whose code has been replaced, 1,418 went through the same two
+          builds as at least nine others. They form 16 fleets, among them the pools of Aquarius and
+          SushiSwap V3, tokenized investment deals, fund vaults and smart wallets
+          (<a href="https://github.com/zzunkie/drydock#fleet-upgrades-on-mainnet">table and script</a>).
+        </p>
+        <p class="section-lede">
+          We ran three builds on 32 of Aquarius's upgradeable pools, read-only, with 200 of their latest
+          transactions. The last build is our test. It has one byte changed in a storage key, and its
+          contract spec is identical to the deployed one.
+        </p>
+        <div class="matrix-wrap">
+          <table class="trial-table">
+            <thead>
+              <tr><th>Build</th><th>Pools blocked</th><th>Transactions blocked</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>The code the pools run now</td><td class="ok">0 of 32</td><td class="ok">0 of 200</td></tr>
+              <tr><td>The build they ran before the early December upgrade</td><td class="ok">0 of 32</td><td class="ok">0 of 200</td></tr>
+              <tr><td>The current code with one storage key renamed</td><td class="bad">32 of 32</td><td class="bad">200 of 200</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="trial-note">
+          Drydock is not affiliated with Aquarius, Soroswap or SushiSwap.
+          <a href="https://github.com/zzunkie/drydock/tree/main/examples/aquarius">Reports and saved fork</a>
+        </p>
       </section>
 
       <section class="wrap" id="candidates">
@@ -89,13 +122,14 @@
         <h2>Stress test on Soroswap's 232 mainnet pairs</h2>
         <p class="section-lede">
           Soroswap runs 232 pair contracts on one Wasm. They have no upgrade function, so this is a test
-          at production size and not a planned Soroswap release. Drydock forked every pair from a public mainnet
-          RPC and rehearsed three candidates: the deployed Wasm, Soroswap's pair source ported from
-          soroban-sdk 20.2 to 30.1, and the same port with its storage keys rewritten as a
+          at production size. Drydock forked every pair from a public mainnet RPC and rehearsed three
+          candidates: the deployed Wasm, Soroswap's pair source ported from soroban-sdk 20.2 to 30.1, and
+          the same port with its storage keys rewritten as a
           <span class="mono">#[contracttype]</span> enum. For each run, Pairs shows all 232 contracts and
-          Transactions shows the 334 mainnet transactions from the day before the fork, each replayed on
-          the state it saw, verifying any signed authorization entries again, once on the deployed code and once with every
-          pair it touched running the candidate. Select any square to see its results.
+          Transactions shows the 334 mainnet transactions from the day before the fork. Each transaction
+          was replayed on the state it saw, once on the deployed code and once with every pair it touched
+          running the candidate, and any signed authorization entries were verified again. Select any
+          square to see its results.
         </p>
         <div id="mainnet-out"><p class="muted">Loading the recorded runs…</p></div>
       </section>
@@ -121,8 +155,9 @@
         <p class="section-lede">
           The manager upgrades the tag only after a separate checker key has approved the move. The
           approval covers the current Wasm hash, the candidate hash, the SHA-256 of the Drydock report
-          and a hash of the members it rehearsed. It expires within a day, can be used once, and becomes void if a
-          member joins or the tag moves first. The admin alone can roll back once after each upgrade. The steps below are from the recorded testnet run.
+          and a hash of the members it rehearsed. It expires within a day, can be used once, and becomes
+          void if a member joins or the tag moves first. The admin alone can roll back once after each
+          upgrade. The steps below are from the recorded testnet run.
         </p>
         <div id="gate-out"></div>
       </section>
