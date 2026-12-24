@@ -125,10 +125,11 @@
 
         <h3 id="k2">Rolling back K2's debt tokens</h3>
         <p class="section-lede">
-          K2, a lending protocol, upgraded a pool and its five debt tokens on December 19, 2026. We
-          rehearsed returning only the tokens to the build they ran before. That build calls a function
-          that the upgraded pool no longer has. The two token builds have the same functions, so comparing
-          their interfaces does not show the problem.
+          On December 19, 2026, the lending protocol K2 upgraded a pool and its five debt tokens on mainnet.
+          Using K2's own builds from the ledger, we rehearsed rolling only the tokens back to their earlier
+          build while the pool stays on its upgraded code. The earlier token build calls a function that the
+          upgraded pool no longer has. Both token builds have the same 34 functions with identical
+          signatures, so comparing those does not show the problem.
         </p>
         <div class="matrix-wrap">
           <table class="trial-table">
@@ -137,7 +138,7 @@
             </thead>
             <tbody>
               <tr><td>The code the tokens run now</td><td class="ok">0 of 5</td></tr>
-              <tr><td>The build they ran until December 19</td><td class="bad">5 of 5</td></tr>
+              <tr><td>The build they ran before the December 19 upgrade</td><td class="bad">5 of 5</td></tr>
             </tbody>
           </table>
         </div>
@@ -196,7 +197,7 @@
           The manager moves the tag only after a separate checker key has approved that exact upgrade: the
           current Wasm hash, the candidate hash, the SHA-256 of the Drydock report and a hash of the members it
           rehearsed. An approval expires within a day, can be used once, and becomes void if a member joins or
-          the tag moves first. Returning to earlier code needs an approval too. The steps below are from the
+          the tag moves first. Rolling back to earlier code needs a new approval too. The steps below are from the
           recorded testnet run.
         </p>
         <div id="gate-out"></div>
