@@ -82,10 +82,29 @@
         <h2>Fleet upgrades on mainnet</h2>
         <p class="section-lede">
           Of the 1,870 mainnet contracts whose code has been replaced, 1,418 moved between the same two
-          builds in groups of ten or more. Those groups are 16 fleets, among them the pools of Aquarius and
-          SushiSwap V3, tokenized investment deals, fund vaults and smart wallets
-          (<a href="https://github.com/zzunkie/drydock#fleet-upgrades-on-mainnet">table and script</a>).
+          builds in groups of ten or more. Those groups are 16 fleets
+          (<a href="https://github.com/zzunkie/drydock#fleet-upgrades-on-mainnet">source and script</a>).
         </p>
+        <div class="matrix-wrap">
+          <table class="trial-table" id="fleet-count">
+            <thead>
+              <tr><th>Contracts</th><th>Fleets</th><th>Contracts upgraded</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Aquarius pools: constant product, stable swap and concentrated</td><td>3</td><td>484</td></tr>
+              <tr><td>Pool share tokens</td><td>1</td><td>384</td></tr>
+              <tr><td>Smart wallets</td><td>3</td><td>220</td></tr>
+              <tr><td>Tokenized investment deals: offers, payouts and tokens</td><td>4</td><td>136</td></tr>
+              <tr><td>Contract registry</td><td>1</td><td>62</td></tr>
+              <tr><td>SushiSwap V3 pools</td><td>1</td><td>54</td></tr>
+              <tr><td>Reward gauges</td><td>1</td><td>38</td></tr>
+              <tr><td>Fund vaults</td><td>1</td><td>30</td></tr>
+              <tr><td>Multisig wallets</td><td>1</td><td>10</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="aquarius">Rehearsal on 32 Aquarius pools</h3>
         <p class="section-lede">
           We ran three builds on 32 of Aquarius's upgradeable pools, read-only, with 200 of their latest
           transactions. For the last build we changed one byte in the current Wasm, which renames a
@@ -103,12 +122,25 @@
             </tbody>
           </table>
         </div>
+
+        <h3 id="k2">Rolling back K2's debt tokens</h3>
         <p class="section-lede">
-          We also rehearsed returning five debt tokens of K2, a lending protocol, to the build they ran
-          before December 19, 2026. All five are blocked: that build calls a function that K2's upgraded
-          lending pool no longer has. The two token builds have the same functions, so comparing their
-          interfaces does not show the problem.
+          K2, a lending protocol, upgraded a pool and its five debt tokens on December 19, 2026. We
+          rehearsed returning only the tokens to the build they ran before. That build calls a function
+          that the upgraded pool no longer has. The two token builds have the same functions, so comparing
+          their interfaces does not show the problem.
         </p>
+        <div class="matrix-wrap">
+          <table class="trial-table">
+            <thead>
+              <tr><th>Build</th><th>Tokens blocked</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>The code the tokens run now</td><td class="ok">0 of 5</td></tr>
+              <tr><td>The build they ran until December 19</td><td class="bad">5 of 5</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p class="trial-note">
           Drydock is not affiliated with Aquarius, K2, Soroswap or SushiSwap. Reports and saved forks:
           <a href="https://github.com/zzunkie/drydock/tree/main/examples/aquarius">Aquarius</a>,
@@ -180,7 +212,7 @@
 <pre><code>base=https://github.com/zzunkie/drydock/releases/latest/download
 curl -fsSL "$base/drydock-$(uname -s)-$(uname -m).tar.gz" | tar -xz
 curl -fsSL "$base/demo-vault-candidates.tar.gz" | tar -xz
-./drydock check --manager CBRCHRBISR6JBTA6C7Q72V46ALJOVL74T54SAKFERU5AEYW3TCGZSNEB --tag stable \
+./drydock check --manager CDH2GGQDVTDCIITUTKK6QXXBMCEWRC2PLORVS6FWETW7CAQGJMCNLDF7 --tag stable \
   --candidate demo-vault/v2-fee-regression.wasm --scenarios demo-vault/demo-vault.toml --verify</code></pre>
         <p class="section-lede">
           Building from source needs Rust 1.91 or newer with the <code>wasm32v1-none</code> target,

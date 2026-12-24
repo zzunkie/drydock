@@ -204,8 +204,8 @@ h3 {
   max-width: 800px;
   margin: 0 0 22px;
 }
-.matrix-wrap + .section-lede {
-  margin-top: 28px;
+.matrix-wrap + h3 {
+  margin-top: 40px;
 }
 
 .mono {
