@@ -6,7 +6,7 @@ branding:
 
 inputs:
   candidate:
-    description: Path to the Wasm you plan to publish.
+    description: Path to the Wasm you plan to upgrade to.
     required: true
   manager:
     description: Contract that owns the CAP-85 executable tag. Every member on its list is rehearsed.
@@ -37,7 +37,7 @@ inputs:
     required: false
     default: "true"
   replay:
-    description: "How many of the fleet's latest transactions (from the last day) to replay as well, each on the ledger state it saw. `0` turns it off."
+    description: "How many of the fleet's latest transactions (from the last day) to replay as well, each with the entries it changed restored from its metadata. `0` turns it off."
     required: false
     default: "0"
   fail-on:

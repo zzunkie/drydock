@@ -264,7 +264,7 @@ function renderGate(demo: Demo, reports: Map<string, Report>) {
   const names = hashNames(demo, reports);
   $('gate-out').innerHTML = `<ol class="steps">
     <li>
-      <div class="step-what">The admin tries to publish <span class="mono">v2-fee-regression</span> with no approval.</div>
+      <div class="step-what">The admin tries to upgrade to <span class="mono">v2-fee-regression</span> with no approval.</div>
       <div class="step-result bad">Refused by the manager: <span class="mono">${esc(demo.refused.error)}</span>, NoApproval</div>
     </li>
     <li>
@@ -311,7 +311,7 @@ async function renderFleet(
       ? `<span class="mono">${esc(names.get(h)!)}</span> <span class="hash">${esc(short(h, 8))}</span>`
       : `<span class="mono">${esc(short(h, 8))}</span>`;
 
-  let release = '<p class="muted">No release record: the current code was not published through an approved upgrade.</p>';
+  let release = '<p class="muted">No release record: the current code did not come from an approved upgrade.</p>';
   if (fleet.release) {
     const rel = fleet.release;
     const match = [...reports.entries()].find(([, r]) => r.candidate_wasm === rel.to);
@@ -562,7 +562,7 @@ async function renderMainnet() {
           } pass <span class="key key-warn"></span>${t.counts.warn} warn <span class="key key-block"></span>${t.counts.block} block</p>
           <p class="meta">${count(t.n)} mainnet transactions from ledgers ${count(t.first_ledger)} to ${count(
             t.last_ledger,
-          )}, each replayed on the state it saw. On the current code, ${count(t.reproduced)} of ${count(
+          )}, each replayed with the entries it changed restored from its metadata. On the current code, ${count(t.reproduced)} of ${count(
             t.n,
           )} gave the result, events and ledger entries the chain recorded${
             t.n > t.reproduced ? `; the faded squares are the other ${count(t.n - t.reproduced)}` : ''

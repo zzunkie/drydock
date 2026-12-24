@@ -126,7 +126,7 @@ function summarize(name: string, v: Record<string, unknown>): string {
     case 'approved':
       return `${h(v.from)} → ${h(v.to)} approved for report ${h(v.report)}, until ledger ${v.expires}`;
     case 'upgraded':
-      return `${h(v.from)} → ${h(v.to)} published to ${v.members} members, report ${h(v.report)}`;
+      return `${h(v.from)} → ${h(v.to)} upgraded ${v.members} members, report ${h(v.report)}`;
     case 'rolled_back':
       return `${h(v.from)} → ${h(v.to)}`;
     default:

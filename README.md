@@ -1,21 +1,23 @@
 # Drydock
 
-Drydock rehearses a Soroban contract upgrade against the live state of every contract that will run it. It makes the same calls on the current code and on the candidate, and can replay the contracts' recent transactions on both. The upgrade is blocked if one of those calls or transactions fails on the candidate, returns a different value, no longer requires an authorization or writes different storage.
+Drydock is a command-line tool and GitHub Action that rehearses a Soroban contract upgrade against the live state of every contract that will run it. It makes the same calls on the current code and on the candidate, and can replay the contracts' recent transactions on both. It exits with an error if one of those calls or transactions fails on the candidate, returns a different value, no longer requires an authorization or writes different storage.
 
-For contracts that share one executable through a [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) tag, the repository also has a fleet manager contract. It publishes new code only after a separate checker key has approved the SHA-256 of a rehearsal report. The admin alone can roll back once after each upgrade.
+An upgrade replaces a contract's code and keeps its stored data. If the new build renames a storage key or adds a field to a stored struct, it can no longer read what the old build wrote. Unit tests that start from fresh storage miss this, and [a diff of the two contract specs](#six-candidates-with-one-contract-spec) can miss it too.
 
-Drydock is for teams that run many upgradeable instances of one contract, such as AMM pools and vaults. Most contract upgrades on Stellar mainnet happen in such fleets: of the 1,870 contracts we found whose code had been replaced, 1,418 went through the same two builds as at least nine others ([count](#fleet-upgrades-on-mainnet)). `drydock check` takes existing contracts by address and does not need the fleet manager.
+For contracts that share one executable through a [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) tag, the repository also has a fleet manager contract. It moves the tag to new code only after a separate checker key has approved the SHA-256 of a rehearsal report. The admin alone can roll back once after each upgrade.
+
+Drydock is for teams that run many upgradeable instances of one contract, such as AMM pools, vaults and smart wallets. Most contract upgrades on Stellar mainnet happen in such fleets: of the 1,870 contracts we found whose code had been replaced, 1,418 moved between the same two builds in groups of ten or more ([count](#fleet-upgrades-on-mainnet)). `drydock check` takes existing contracts by address and does not need the fleet manager.
 
 Drydock is not affiliated with Aquarius, Soroswap or SushiSwap.
 
-The live page at https://drydock-nu.vercel.app reads the testnet demo fleet from your browser. A 2:31 demo video is at https://youtu.be/vFuTzWcSqO0, recorded with v0.2.0 and an earlier testnet deployment.
+The live page at https://drydock-nu.vercel.app reads the testnet demo fleet from your browser. A 2:31 demo video is at https://youtu.be/vFuTzWcSqO0; it shows an earlier testnet deployment.
 
-| Full Orbit criterion | Evidence |
+| To check | Where to look |
 |---|---|
-| Working product | [`./scripts/verify.sh`](#check-the-recorded-results), the [upgrade of three vaults on testnet](#the-testnet-run), the [live page](https://drydock-nu.vercel.app) |
-| Innovation | [334 mainnet transactions replayed](#stress-test-on-soroswaps-232-mainnet-pairs) on a candidate build, [approvals bound to the rehearsal report](#how-it-works) |
-| Market fit | [16 fleets upgraded on mainnet](#fleet-upgrades-on-mainnet), [rehearsal on 32 Aquarius pools](#rehearsal-on-32-upgradeable-aquarius-pools) |
-| Code quality | [attempts to get past the gate](crates/drydock/tests/adversarial.rs), [fleet manager tests](contracts/fleet-manager/src/test.rs), [CI](https://github.com/zzunkie/drydock/actions/workflows/ci.yml) |
+| It runs and does what this page says | [`./scripts/verify.sh`](#check-the-recorded-results), the [upgrade of three vaults on testnet](#the-testnet-run), the [live page](https://drydock-nu.vercel.app) |
+| Transaction replay and the on-chain gate | [334 mainnet transactions replayed](#stress-test-on-soroswaps-232-mainnet-pairs) on a candidate build, [approvals bound to the rehearsal report](#how-it-works) |
+| Who upgrades fleets today | [16 fleets upgraded on mainnet](#fleet-upgrades-on-mainnet), [rehearsal on 32 Aquarius pools](#rehearsal-on-32-upgradeable-aquarius-pools) |
+| Tests | [attempts to get past the gate](crates/drydock/tests/adversarial.rs), [fleet manager tests](contracts/fleet-manager/src/test.rs), [CI](https://github.com/zzunkie/drydock/actions/workflows/ci.yml) |
 
 ## How to run
 
@@ -28,12 +30,12 @@ git clone https://github.com/zzunkie/drydock && cd drydock
 ./scripts/verify.sh
 ```
 
-The script downloads the CLI from the latest release, so it needs no Rust toolchain. It uses no keys and sends no transaction. It prints one line per check and exits 1 if any of them fails. The testnet checks need the public RPC and Horizon; the others run on files in the repository.
+The script downloads the CLI from the latest release and needs no Rust toolchain or keys. It prints one line per check and exits 1 if any of them fails. The testnet checks need the public RPC and Horizon; the others run on files in the repository.
 
 | Claim | How the script checks it |
 |---|---|
 | Drydock tells six upgrades with identical specs apart | rehearses each one offline on the recorded state of the three testnet vaults and compares the verdicts with the table below |
-| A fleet member cannot be left out, and a rehearsal without calls gives no verdict | names only one vault that passes, makes no calls, tries to approve a blocked report, and tries to approve a report with two members removed; each attempt has to be caught |
+| A fleet member cannot be left out, and a rehearsal without calls gives no verdict | tries four things that have to be refused: rehearsing only one vault that passes, rehearsing without any call, approving a blocked report, and approving a report with two members removed |
 | The upgrade on testnet used an approval that names the report | finds the report's SHA-256 in the approval transaction and in the fleet manager's release record, and the candidate's hash in the upgrade transaction |
 | The web page serves that same report | downloads the file and compares its SHA-256 |
 | Calls on the fork return what the network returns | rehearses the live vaults and matches 24 of 24 calls with `simulateTransaction` |
@@ -42,7 +44,7 @@ The script downloads the CLI from the latest release, so it needs no Rust toolch
 
 To look without running anything, open [`web/public/demo/demo.json`](web/public/demo/demo.json) for the addresses and transaction hashes, and the [live page](https://drydock-nu.vercel.app/#fleet), which reads the release record from testnet and compares the hashes in your browser.
 
-Two checks take longer because they compile. The first runs attempts that need the contracts, including an admin acting alone, a member that joins after the rehearsal and a stored value that changes only its type. The [`ci` workflow](https://github.com/zzunkie/drydock/actions/workflows/ci.yml) runs it on every push to `main`.
+Two checks take longer because they compile. The first tries to get past the gate with the compiled contracts: an admin acting alone, a member that joins after the rehearsal, a stored value that changes only its type, and others. The [`ci` workflow](https://github.com/zzunkie/drydock/actions/workflows/ci.yml) runs it on every push to `main`.
 
 ```sh
 # needs Rust 1.91 with the wasm32v1-none target, and Stellar CLI 30.0.1
@@ -99,7 +101,7 @@ cargo run --release -p drydock -- check --offline web/public/demo/v2-fee-regress
 
 ## Fleet upgrades on mainnet
 
-We counted the contracts on Stellar mainnet whose code has been replaced, from the daily downloads in [stellar-experimental/contract-wasms](https://github.com/stellar-experimental/contract-wasms) as of December 24, 2026. The repository lists every contract seen running each Wasm, so a contract listed under two hashes was upgraded. There are 1,870 of them, and 1,418 went through the same two builds as at least nine others. They form 16 fleets:
+We counted the contracts on Stellar mainnet whose code has been replaced, from the daily downloads in [stellar-experimental/contract-wasms](https://github.com/stellar-experimental/contract-wasms) as of December 24, 2026. The repository lists every contract seen running each Wasm, so a contract listed under two hashes was upgraded. There are 1,870 of them, and 1,418 moved between the same two builds in groups of ten or more. Those groups are 16 fleets:
 
 | Contracts | Fleets | Contracts upgraded |
 |---|---|---|
@@ -115,9 +117,9 @@ We counted the contracts on Stellar mainnet whose code has been replaced, from t
 
 StellarIndex recorded two of these upgrades pool by pool: [SushiSwap's 54 pools](https://github.com/Stellar-Index/StellarIndex/blob/main/docs/operations/wasm-audits/sushiswap_v3.md) moved within 147 ledgers, and [Aquarius's pools](https://github.com/Stellar-Index/StellarIndex/blob/main/docs/operations/wasm-audits/aquarius.md) within 1,355 ledgers in early December 2026. Each pool holds its own reserves and settings, so a build that works on the first can still fail on a later one.
 
-Old storage layouts are a known problem in these fleets. The build that 56 of the smart wallets moved to, [`c079d3a4…`](https://github.com/stellar-experimental/contract-wasms/blob/78a595f46a94c36010e5c4860e80db66d2f50adb/specs/c079d3a4136eb6ca68eb724acd3d8af11b0be4a0ed82605925a6dfd4dd83a97c.json), has a `migrate_signers` function that rewrites signer entries stored in an older layout. Its documentation says the function exists so that a wallet can later move to a stricter build "without decode failures".
+Old storage layouts are a known problem in these fleets. The build that 56 of the smart wallets moved to, [`c079d3a4…`](https://github.com/stellar-experimental/contract-wasms/blob/78a595f46a94c36010e5c4860e80db66d2f50adb/specs/c079d3a4136eb6ca68eb724acd3d8af11b0be4a0ed82605925a6dfd4dd83a97c.json), has a `migrate_signers` function that rewrites signer entries stored in an older layout. The doc comment in its spec says the function exists so that a wallet can later move to a stricter build "without decode failures".
 
-`python3 examples/fleets/count.py` downloads the same commit of that repository and prints the counts in a few seconds. The first column is our reading of each fleet's public functions and the two records above.
+`python3 examples/fleets/count.py` downloads the same commit of that repository and prints the counts in a few seconds. We named the fleets in the first column from their public functions and the two records above.
 
 ## Six candidates with one contract spec
 
@@ -126,7 +128,7 @@ A diff of two contract specs can miss a change to stored data. With soroban-sdk 
 | Candidate | Change | Drydock on the 100 / 250 / 1,000 vaults | Why |
 |---|---|---|---|
 | `v2-compatible` | fee math refactored | PASS / PASS / PASS | |
-| `v2-enum-reorder` | storage key enum reordered | PASS / PASS / PASS | `#[contracttype]` enum variants are stored by name, not by position |
+| `v2-enum-reorder` | storage key enum reordered | PASS / PASS / PASS | `#[contracttype]` stores enum variants by name, so their order does not matter |
 | `v2-key-rename` | `DataKey::Position` renamed | BLOCK / BLOCK / BLOCK | every call that reads the position fails |
 | `v2-required-field` | required field added to `Position` | BLOCK / BLOCK / BLOCK | the stored position no longer decodes |
 | `v2-fee-regression` | 3% fee for vaults holding 1,000 or more | PASS / PASS / BLOCK | `quote(100)` returns less, and `withdraw` stores a different position |
@@ -138,7 +140,7 @@ The fleet manager then rejected an upgrade that had no approval (`Error(Contract
 
 ## Rehearsal on 32 upgradeable Aquarius pools
 
-We ran Drydock on 32 of Aquarius's constant product pools on mainnet, read-only, with 200 of their latest transactions. They are the pools on that build in our saved Soroswap fork.
+We ran Drydock on 32 of Aquarius's constant product pools on mainnet, read-only, with 200 of their latest transactions. They are the pools on Aquarius's current constant product build that appear in our saved Soroswap fork.
 
 | Build | Pools blocked | Transactions blocked |
 |---|---|---|
@@ -146,15 +148,15 @@ We ran Drydock on 32 of Aquarius's constant product pools on mainnet, read-only,
 | the build they ran before the early December upgrade | 0 of 32 | 0 of 200 |
 | the current code with one storage key renamed | 32 of 32 | 200 of 200 |
 
-The previous build is Aquarius's own, taken from the ledger, and shows what a rollback would do today. Drydock found no difference that would block a rollback in the calls and transactions it ran. The renamed key is our test: one byte changed in the current Wasm. Its contract spec is byte-for-byte identical to the deployed one, so a spec diff shows nothing.
+The previous build is Aquarius's own, taken from the ledger, so the second row tests what a rollback would do today. For the third row we changed one byte in the current Wasm, which renames the storage key `ReserveA` to `ReserveX`. The contract spec stays byte-for-byte identical, so a spec diff shows nothing.
 
 The `aquarius` workflow ran all three builds in 15 minutes ([run 51658497107](https://github.com/zzunkie/drydock/actions/runs/51658497107)). The reports, and how far each run matched the network, are in [`examples/aquarius`](examples/aquarius/README.md).
 
 ## Stress test on Soroswap's 232 mainnet pairs
 
-The deployed pairs have no upgrade function, and neither does the factory that created them, so no candidate here can be deployed to them. We used them as a test of size: 232 live states on one Wasm, with real transactions.
+Soroswap's 232 mainnet pairs all run one Wasm and carry real traffic. They have no upgrade function, so we used them to test Drydock at that size, and no candidate here can be deployed to them.
 
-We rehearsed three candidates of the pair contract, two of which we built for this test, with `--verify`. Drydock calls the ten zero-argument public functions on each pair, for 2,320 calls per candidate. Each run also replays the 334 successful transactions that touched a pair in the day before the forked ledger. They call 21 contracts, among them Soroswap's router, and 216 of them call one trading contract. Together they went through 54 of the pairs; the other 178 pairs are covered by the ten calls. The `soroswap` workflow runs each candidate in about 14 minutes on a GitHub-hosted runner ([run 50555106205](https://github.com/zzunkie/drydock/actions/runs/50555106205)), and the reports and saved forks, recorded with v0.2.0, are in `examples/soroswap/recorded/`. The `replay` workflow reruns them with the current CLI.
+We rehearsed three candidates of the pair contract, two of which we built for this test, with `--verify`. Drydock calls the ten zero-argument public functions on each pair, for 2,320 calls per candidate. Each run also replays the 334 successful transactions that touched a pair in the day before the forked ledger. They enter through 21 other contracts, among them Soroswap's router and one trading contract that 216 of them call, and reach 54 of the pairs. The ten calls cover all 232. The `soroswap` workflow runs each candidate in about 14 minutes on a GitHub-hosted runner ([run 50555106205](https://github.com/zzunkie/drydock/actions/runs/50555106205)), and the reports and saved forks, recorded with v0.2.0, are in `examples/soroswap/recorded/`. The `replay` workflow reruns them with the current CLI.
 
 | Candidate | Change | Pairs blocked | Transactions blocked | What Drydock found |
 |---|---|---|---|---|
@@ -164,9 +166,9 @@ We rehearsed three candidates of the pair contract, two of which we built for th
 
 The pairs store their keys as raw `u32` values, while a `#[contracttype]` enum encodes each key by its variant name, so the new build looks for every value under a different key. A spec diff of the two ports shows the same single change (`transfer`), because storage types are not in the spec.
 
-All 6,960 calls made on the deployed code across the three runs matched mainnet's own `simulateTransaction`. The replays are checked against the chain itself. In the control run, 297 of the 334 transactions reproduced exactly what the chain recorded: return value, events and ledger entries. The two candidate runs, which forked later, reproduced 299 each. In the other 37 of the control run at least one ledger entry differs, and 10 of them also return a different value; the report lists every difference. Entries a transaction only read come from the fork, so they can be newer than the ones the transaction saw. In 21 of the 37 the differing entries include ticks of a pool outside Soroswap. Both runs of a transaction start from the same state, so the candidate and the deployed code are still compared on equal inputs.
+All 6,960 calls made on the deployed code across the three runs matched mainnet's own `simulateTransaction`. The replays are checked against the chain itself: in the control run, 297 of the 334 transactions reproduced the recorded return value, events and ledger entries exactly, and the two candidate runs, which forked later, reproduced 299 each. Stellar RPC serves only current state, so an entry that a transaction only read can be newer than the one it saw. In 21 of the 37 transactions that differ, for example, the difference includes ticks of a busy pool outside Soroswap. The report lists every difference, and both runs of a transaction start from the same state, so the candidate and the deployed code are still compared on equal inputs.
 
-Of the 334 transactions, 224 carry signed authorization entries, and the host verified those signatures again. The other 110 authorize through the transaction's source account. The network checks that signature before the contract runs, and Drydock takes it as valid.
+Of the 334 transactions, 224 carry signed authorization entries, and the host verified those signatures again. The other 110 authorize through the transaction's source account, whose signature the network checks before the contract runs.
 
 ## How it works
 
@@ -178,7 +180,7 @@ State is read lazily from Stellar RPC. The first time the Soroban host asks for 
 
 Drydock calls every public function that takes no arguments, plus the calls listed in a scenario file (`examples/demo-vault.toml`). For each call it compares the result or error, the addresses that had to authorize it, the events the member emitted and the storage entries it wrote. A call that fails only on the candidate, a changed result, a dropped authorization or different stored data blocks the upgrade. Changed events, a new authorization or a call that needs more than 1.5 times the CPU instructions is a warning. A report that has only warnings can be approved. Values are compared with their types, so an `i128` rewritten as a `u128` with the same number is a difference. A call that fails on the current code too is a warning, as is a member on which nothing could be compared, and if nothing could be compared on any member the check stops with exit code 2. The scenario file can name functions whose result is expected to change, such as `version`; for those, a different result does not block. Effects on other contracts, such as token balances, are compared in replayed transactions.
 
-With `--replay <n>`, Drydock also replays up to n of the fleet's latest successful transactions, found through the events its members emitted over the last day (`--replay-window` sets how many ledgers back), and `--tx <hash>` adds any transaction by hash. The report warns about requested transactions it could not replay, for example because RPC no longer has them. Stellar RPC serves only the current ledger state, but each transaction's metadata records the pre-transaction value of every entry the transaction modified. Drydock overlays those values onto the fork, sets the transaction's original ledger sequence and close time, and runs the recorded call with its real arguments twice: once on the current code, to check that the return value, events and written entries match what the chain recorded, and once with every member the transaction touched running the candidate. Both runs enforce Soroban authorization: the host verifies the signed authorization entries and consumes their nonces, so a candidate that demands a different authorization fails the transaction. For a smart account the host runs the account's own `__check_auth`; the recorded Soroswap transactions include none. Drydock compares the two runs like the calls above and reports where a failure started (for example `VM call trapped: UnreachableCodeReached, get_reserves` when a router swap fails inside a pair). When a replay on the current code does not match the chain, for example because an entry the transaction only read has changed since, the report lists what differs next to its verdict.
+With `--replay <n>`, Drydock also replays up to n of the fleet's latest successful transactions, found through the events its members emitted over the last day (`--replay-window` sets how many ledgers back), and `--tx <hash>` adds any transaction by hash. The report warns about requested transactions it could not replay, for example because RPC no longer has them. Stellar RPC serves only the current ledger state, but each transaction's metadata records the pre-transaction value of every entry the transaction modified. Drydock overlays those values onto the fork, sets the transaction's original ledger sequence and close time, and runs the recorded call with its real arguments twice: once on the current code, to check that the return value, events and written entries match what the chain recorded, and once with every member the transaction touched running the candidate. Both runs enforce Soroban authorization: the host verifies the signed authorization entries and consumes their nonces, so a candidate that demands a different authorization fails the transaction. Drydock compares the two runs like the calls above and reports where a failure started (for example `VM call trapped: UnreachableCodeReached, get_reserves` when a router swap fails inside a pair). When a replay on the current code does not match the chain, for example because an entry the transaction only read has changed since, the report lists what differs next to its verdict.
 
 The host enforces mainnet's per-transaction CPU and memory limits, so a candidate that runs out of budget on some member's state is blocked on that member like any other failure. Drydock also records the metered CPU instructions and the fee soroban-sdk estimates for every call (without rent, which depends on how close each entry is to archival), and prints the range of changes over the whole fleet.
 
@@ -188,7 +190,7 @@ The report also warns when the tag, its code or a member instance is archived or
 
 The fleet manager contract (`contracts/fleet-manager`) deploys the members, owns their tag and upgrades it only after a separate checker key has approved that exact move. The approval covers the current code hash, the candidate hash, the SHA-256 of the Drydock report and a hash of the members the report rehearsed. The manager refuses it if those are not exactly the members on its list. An approval expires within one day of being signed, can be used once, and becomes void if a member joins or the tag moves first. The admin and the checker must be different addresses, and replacing the checker needs both of them to sign.
 
-The manager stores the report's hash and does not read the report. Judging the rehearsal is the checker's job: the report lists every call it made and the ledger it forked, and anyone with the saved fork, the scenario file and the candidate can run it again.
+The manager stores the report's hash, and the verdict is read off chain: `drydock approve` refuses a blocked report before the checker signs. The report lists every call it made and the ledger it forked, so anyone with the saved fork, the scenario file and the candidate can run the rehearsal again.
 
 The admin alone can roll back, once after each upgrade, to the code that ran before it. A rollback needs no report. To rehearse one, run `drydock check` with the previous Wasm as the candidate.
 
@@ -261,8 +263,7 @@ Run on GitHub-hosted runners by separate workflows:
 Mocked or approximated:
 
 - Calls Drydock makes itself (the zero-argument functions and scenario calls) run with mocked authorizations, recorded to compare which addresses had to sign. `--replay` and `--tx` verify signed authorization entries.
-- Replay covers transactions that call a contract; uploads and deployments are skipped. Entries a transaction modified are rebuilt from its metadata, and entries it only read come from the fork.
-- Entries are read when a call first needs them, so the fork of a long run holds values from several ledgers. The report names the ledger it started from.
+- Replay covers transactions that call a contract; uploads and deployments are skipped. Entries that a transaction only read come from the fork, and a long run reads them from several ledgers.
 - Fee estimates use the mainnet fee settings built into soroban-sdk 30 and exclude rent.
 
 ## Layout
