@@ -230,15 +230,16 @@ The unapproved upgrade to `v2-fee-regression` fails in simulation with `Error(Co
 Install the CLI with `cargo install --locked --path crates/drydock` from a clone (or `cargo install --locked --git https://github.com/zzunkie/drydock drydock`).
 
 ```sh
-drydock check --manager <fleet manager> --tag stable --candidate target/new.wasm --scenarios drydock.toml --verify
+export DRYDOCK_RPC=https://mainnet.sorobanrpc.com   # or pass --rpc; the default is testnet
 drydock check --member <contract> --member <contract> --candidate target/new.wasm
+drydock check --manager <fleet manager> --tag stable --candidate target/new.wasm --scenarios drydock.toml --verify
 ```
 
 Exit code 0 means pass (or warnings only), 1 means blocked, 2 means the check could not run or compared nothing. When the report passes, the checker approves it on the fleet manager. `drydock approve` refuses a blocked report or one that did not cover the manager's member list, hashes the report file and submits the approval through Stellar CLI:
 
 ```sh
-drydock approve --report drydock-report.json --source <checker identity>
-stellar contract invoke --id <fleet manager> --source <admin> -- upgrade --tag stable --to <candidate hash>
+drydock approve --network <network> --report drydock-report.json --source <checker identity>
+stellar contract invoke --network <network> --id <fleet manager> --source <admin> -- upgrade --tag stable --to <candidate hash>
 ```
 
 The same check runs on pull requests as a GitHub Action. It writes the verdict and a findings table to the job summary, uploads the report and the fork, and fails the job on a blocked report:
@@ -249,6 +250,7 @@ The same check runs on pull requests as a GitHub Action. It writes the verdict a
     candidate: target/wasm32v1-none/release/pool.wasm
     manager: C...        # members: C... C... adds contracts, or works without a manager
     tag: stable
+    rpc: https://mainnet.sorobanrpc.com   # the default is testnet
     scenarios: drydock.toml
     replay: 200          # also replay the fleet's latest 200 transactions
 ```

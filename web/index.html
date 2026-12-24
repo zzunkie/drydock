@@ -225,8 +225,8 @@ curl -fsSL "$base/demo-vault-candidates.tar.gz" | tar -xz
 cargo test                       # rehearsal engine end to end, no network
 ./scripts/demo-testnet.sh        # deploy, rehearse, refuse, approve, upgrade
 
-# check your own fleet before an upgrade
-cargo run --release -p drydock -- check \
+# check your own fleet before an upgrade; without --rpc it reads testnet
+cargo run --release -p drydock -- check --rpc https://mainnet.sorobanrpc.com \
   --manager C... --tag stable --candidate new.wasm --scenarios drydock.toml
 
 # replay a recorded rehearsal without the network
