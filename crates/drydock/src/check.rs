@@ -2,7 +2,7 @@
 
 use crate::fleet::{self, Executable, Fleet};
 use crate::history::Replay;
-use crate::rehearse::{self, Candidate, Finding, Policy, Severity};
+use crate::rehearse::{self, Candidate, Finding, MemberReport, Policy, Severity, TxReport};
 use crate::report::Report;
 use crate::scenarios::Scenarios;
 use crate::source::Fork;
@@ -110,6 +110,32 @@ fn lifetime(fork: &Fork, fleet: &Fleet, current: [u8; 32]) -> Vec<Finding> {
     out
 }
 
+/// Warn about every member nothing was compared on: no call succeeded on its current code,
+/// and no replayed transaction that touched it did. Returns how many members have evidence.
+fn flag_unrehearsed(members: &mut [MemberReport], transactions: &[TxReport]) -> usize {
+    let mut rehearsed = 0;
+    for m in members {
+        let by_call = m.calls.iter().any(|c| c.current.outcome.is_ok());
+        let by_tx = transactions
+            .iter()
+            .any(|t| t.current.outcome.is_ok() && t.members.contains(&m.address));
+        if by_call || by_tx {
+            rehearsed += 1;
+        } else if m.verdict != Severity::Block {
+            m.findings.push(Finding {
+                severity: Severity::Warn,
+                call: "-".into(),
+                what: "nothing was compared on this member: no call succeeded on its current code and no replayed transaction touched it".into(),
+                before: "-".into(),
+                after: "-".into(),
+                note: None,
+            });
+            m.verdict = Severity::Warn;
+        }
+    }
+    rehearsed
+}
+
 pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<Report> {
     let fleet = fleet::resolve(fork, input.manager, input.tag, input.members)?;
     let current = current_hash(&fleet)?;
@@ -147,8 +173,31 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
     }
 
     let mut transactions = Vec::new();
+    let mut traffic = Vec::new();
     if input.replay > 0 || !input.txs.is_empty() {
+        let mut warn = |what: String| {
+            traffic.push(Finding {
+                severity: Severity::Warn,
+                call: "transactions".into(),
+                what,
+                before: "-".into(),
+                after: "-".into(),
+                note: None,
+            })
+        };
         let mut fetched = fork.transactions(input.txs)?;
+        let missing: Vec<&String> = input
+            .txs
+            .iter()
+            .filter(|h| !fetched.iter().any(|t| &t.hash == *h))
+            .collect();
+        if let Some(first) = missing.first() {
+            warn(format!(
+                "{} of {} requested transaction(s) were not replayed, because the state source no longer has them or they failed; the first is {first}",
+                missing.len(),
+                input.txs.len()
+            ));
+        }
         if input.replay > 0 {
             let addresses: Vec<String> = fleet.members.iter().map(|m| m.address.clone()).collect();
             for t in fork.recent_transactions(&addresses, input.replay_window, input.replay)? {
@@ -162,6 +211,20 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
             .iter()
             .filter_map(|t| Replay::decode(t).transpose())
             .collect::<Result<_>>()?;
+        let skipped = input
+            .txs
+            .iter()
+            .filter(|h| fetched.iter().any(|t| &t.hash == *h))
+            .filter(|h| !replays.iter().any(|r| &r.hash == *h))
+            .count();
+        if skipped > 0 {
+            warn(format!(
+                "{skipped} requested transaction(s) were not replayed, because they are not a single contract call"
+            ));
+        }
+        if input.replay > 0 && replays.is_empty() {
+            warn("no transaction of the fleet was found to replay".into());
+        }
         // One batch for every entry the transactions declared, instead of one request each.
         let keys: BTreeSet<LedgerKey> = replays
             .iter()
@@ -196,6 +259,15 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
             );
             transactions.push(t);
         }
+        let outside = transactions
+            .iter()
+            .filter(|t: &&TxReport| t.members.is_empty())
+            .count();
+        if outside > 0 {
+            warn(format!(
+                "{outside} replayed transaction(s) touch no member, so the candidate never ran in them"
+            ));
+        }
     }
 
     let errors = fork.rpc_errors();
@@ -205,7 +277,8 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
             errors[0]
         );
     }
-    Ok(Report {
+    let rehearsed = flag_unrehearsed(&mut members, &transactions);
+    let report = Report {
         drydock_version: env!("CARGO_PKG_VERSION"),
         network_passphrase: fork.ledger.network_passphrase.clone(),
         ledger: fork.ledger.sequence_number,
@@ -217,9 +290,25 @@ pub fn run(fork: &Rc<Fork>, input: &CheckInput, state_source: String) -> Result<
         lifetime: lifetime(fork, &fleet, current),
         calls: calls.iter().map(|c| c.label()).collect(),
         members,
+        traffic,
         transactions,
         fleet,
         verdict: Severity::Info,
     }
-    .finish())
+    .finish();
+    if rehearsed == 0 && report.verdict != Severity::Block {
+        let failure = report
+            .members
+            .iter()
+            .flat_map(|m| &m.calls)
+            .find_map(|c| {
+                let e = c.current.outcome.as_ref().err()?;
+                Some(format!(" ({} fails on the current code: {e})", c.call))
+            })
+            .unwrap_or_default();
+        bail!(
+            "nothing was compared on any member{failure}; add calls that succeed today to a --scenarios file, or replay transactions with --replay or --tx"
+        );
+    }
+    Ok(report)
 }

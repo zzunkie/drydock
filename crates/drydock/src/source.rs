@@ -412,6 +412,12 @@ impl Fork {
         Ok(())
     }
 
+    /// Whether the fork can say what `key` holds, including that it holds nothing. A saved
+    /// fork only knows the entries its run asked for; [`Fork::get`] answers `None` for the rest.
+    pub fn knows(&self, key: &LedgerKey) -> bool {
+        self.upstream.is_some() || self.cache.borrow().contains_key(key)
+    }
+
     pub fn get(&self, key: &LedgerKey) -> Result<Cached, String> {
         if let Some(hit) = self.cache.borrow().get(key) {
             return Ok(hit.clone());

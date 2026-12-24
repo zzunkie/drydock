@@ -16,6 +16,10 @@ KEYS="$ROOT/.demo-keys"
 NET=(--network testnet --config-dir "$KEYS")
 OUT="$ROOT/.drydock/demo"
 mkdir -p "$OUT"
+# Setup commands write their errors here; the last lines are shown if the script stops.
+LOG="$OUT/setup.log"
+: > "$LOG"
+trap 'code=$?; [ "$code" -eq 0 ] || { echo "stopped with exit code $code; last lines of $LOG:" >&2; tail -n 10 "$LOG" >&2; }' EXIT
 say() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
 # Transaction hash from the explorer link Stellar CLI prints.
 txhash() { grep -o 'tx/[0-9a-f]\{64\}' | head -1 | cut -d/ -f2; }
@@ -28,7 +32,7 @@ DRYDOCK="$ROOT/target/release/drydock"
 say "Testnet identities"
 for id in drydock-admin drydock-checker; do
   if ! stellar keys address "$id" --config-dir "$KEYS" > /dev/null 2>&1; then
-    stellar keys generate "$id" --fund "${NET[@]}" > /dev/null
+    stellar keys generate "$id" --fund "${NET[@]}" > /dev/null 2>> "$LOG"
   fi
 done
 ADMIN=$(stellar keys address drydock-admin --config-dir "$KEYS")
@@ -37,11 +41,11 @@ echo "admin   $ADMIN"
 echo "checker $CHECKER"
 
 say "Upload v1 and deploy the fleet manager"
-V1=$(stellar contract upload --wasm artifacts/demo-vault/v1.wasm --source drydock-admin "${NET[@]}" 2> /dev/null)
+V1=$(stellar contract upload --wasm artifacts/demo-vault/v1.wasm --source drydock-admin "${NET[@]}" 2>> "$LOG")
 MANAGER=$(stellar contract deploy --wasm artifacts/fleet-manager/fleet-manager.wasm \
-  --source drydock-admin "${NET[@]}" -- --admin "$ADMIN" --checker "$CHECKER" 2> /dev/null)
+  --source drydock-admin "${NET[@]}" -- --admin "$ADMIN" --checker "$CHECKER" 2>> "$LOG")
 stellar contract invoke --id "$MANAGER" --source drydock-admin "${NET[@]}" -- \
-  create_tag --tag stable --wasm_hash "$V1" > /dev/null 2>&1
+  create_tag --tag stable --wasm_hash "$V1" > /dev/null 2>> "$LOG"
 echo "manager $MANAGER"
 echo "v1      $V1"
 
@@ -54,7 +58,7 @@ for balance in 100 250 1000; do
   args=$(jq -nc --arg owner "$ADMIN" --arg b "$balance" \
     '[{"address": $owner}, {"i128": {"hi": 0, "lo": ($b | tonumber)}}, {"u32": 100}]')
   member=$(stellar contract invoke --id "$MANAGER" --source drydock-admin "${NET[@]}" -- \
-    spawn --tag stable --salt "$salt" --constructor_args "$args" 2> /dev/null | tr -d '"')
+    spawn --tag stable --salt "$salt" --constructor_args "$args" 2>> "$LOG" | tr -d '"')
   VAULTS+=("$member")
   echo "vault $i  $member  balance $balance"
 done
@@ -94,7 +98,7 @@ for candidate in v2-compatible v2-enum-reorder v2-key-rename v2-required-field v
 done
 
 say "Publishing a blocked candidate is refused on chain (no approval)"
-BAD=$(stellar contract upload --wasm artifacts/demo-vault/v2-fee-regression.wasm --source drydock-admin "${NET[@]}" 2> /dev/null)
+BAD=$(stellar contract upload --wasm artifacts/demo-vault/v2-fee-regression.wasm --source drydock-admin "${NET[@]}" 2>> "$LOG")
 if stellar contract invoke --id "$MANAGER" --source drydock-admin "${NET[@]}" -- \
   upgrade --tag stable --to "$BAD" > "$OUT/refused.txt" 2>&1; then
   echo "unexpected: upgrade went through"; exit 1
@@ -104,7 +108,7 @@ echo "$REFUSED (NoApproval)"
 
 say "Approve the passing candidate and publish it to the whole fleet"
 REPORT="$OUT/v2-compatible.json"
-GOOD=$(stellar contract upload --wasm artifacts/demo-vault/v2-compatible.wasm --source drydock-admin "${NET[@]}" 2> /dev/null)
+GOOD=$(stellar contract upload --wasm artifacts/demo-vault/v2-compatible.wasm --source drydock-admin "${NET[@]}" 2>> "$LOG")
 [ "$GOOD" = "$(jq -r .candidate_wasm "$REPORT")" ] || { echo "uploaded hash differs from the rehearsed one"; exit 1; }
 # drydock approve refuses blocked reports and signs through Stellar CLI with the checker key.
 "$DRYDOCK" approve --report "$REPORT" --source drydock-checker -- --config-dir "$KEYS" > "$OUT/approve.txt" 2>&1 \
@@ -121,9 +125,9 @@ keep --id "$MANAGER" --key-xdr "$(echo '{"vec":[{"symbol":"Release"},{"string":"
 
 say "Every vault now runs the new code with its state intact"
 for member in $(stellar contract invoke --id "$MANAGER" --source drydock-admin "${NET[@]}" --send=no -- \
-  members --tag stable 2> /dev/null | jq -r '.[]'); do
-  v=$(stellar contract invoke --id "$member" --source drydock-admin "${NET[@]}" --send=no -- version 2> /dev/null)
-  b=$(stellar contract invoke --id "$member" --source drydock-admin "${NET[@]}" --send=no -- balance 2> /dev/null)
+  members --tag stable 2>> "$LOG" | jq -r '.[]'); do
+  v=$(stellar contract invoke --id "$member" --source drydock-admin "${NET[@]}" --send=no -- version 2>> "$LOG")
+  b=$(stellar contract invoke --id "$member" --source drydock-admin "${NET[@]}" --send=no -- balance 2>> "$LOG")
   echo "$member  version $v  balance $b"
 done
 

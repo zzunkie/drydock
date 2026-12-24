@@ -9,7 +9,7 @@ inputs:
     description: Path to the Wasm you plan to publish.
     required: true
   manager:
-    description: Contract that owns the CAP-85 executable tag. Members are read from it.
+    description: Contract that owns the CAP-85 executable tag. Every member on its list is rehearsed.
     required: false
     default: ""
   tag:
@@ -17,7 +17,7 @@ inputs:
     required: false
     default: ""
   members:
-    description: Contracts to rehearse, separated by spaces or new lines. Use instead of, or in addition to, `manager`.
+    description: Contracts to rehearse, separated by spaces or new lines. With `manager`, they are added to its member list; without it, they are the whole fleet.
     required: false
     default: ""
   scenarios:
@@ -104,6 +104,11 @@ runs:
         args=(check --candidate "$IN_CANDIDATE" --rpc "$IN_RPC"
           --report "$OUT/drydock-report.json" --save-fork "$OUT/drydock-fork.json"
           --summary "$GITHUB_STEP_SUMMARY")
+        # Either one alone is a mistake that would leave the manager's members out.
+        if [ "${IN_MANAGER:+set}" != "${IN_TAG:+set}" ]; then
+          echo "::error title=Drydock::manager and tag go together"
+          exit 2
+        fi
         if [ -n "$IN_MANAGER" ]; then args+=(--manager "$IN_MANAGER" --tag "$IN_TAG"); fi
         for m in $IN_MEMBERS; do args+=(--member "$m"); done
         if [ -n "$IN_SCENARIOS" ]; then args+=(--scenarios "$IN_SCENARIOS"); fi
@@ -122,6 +127,9 @@ runs:
           echo "report=$OUT/drydock-report.json"
           echo "report-sha256=$(sha256sum "$OUT/drydock-report.json" | cut -d' ' -f1)"
         } >> "$GITHUB_OUTPUT"
+        if [ "$verdict" = warn ]; then
+          echo "::warning title=Drydock::the rehearsal has warnings; read the job summary before approving"
+        fi
         if [ "$verdict" = block ] && [ "$IN_FAIL_ON" = block ]; then
           echo "::error title=Drydock::the candidate breaks or changes live members; see the job summary"
           exit 1

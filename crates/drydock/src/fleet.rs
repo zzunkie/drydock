@@ -3,9 +3,11 @@
 use crate::source::Fork;
 use anyhow::{anyhow, bail, Result};
 use serde::Serialize;
+use sha2::{Digest, Sha256};
 use stellar_xdr::{
     ContractDataDurability, ContractExecutable, Hash, LedgerEntryData, LedgerKey,
-    LedgerKeyContractCode, LedgerKeyContractData, ScAddress, ScString, ScSymbol, ScVal, ScVec,
+    LedgerKeyContractCode, LedgerKeyContractData, Limits, ScAddress, ScString, ScSymbol, ScVal,
+    ScVec, WriteXdr,
 };
 
 pub fn instance_key(contract: &ScAddress) -> LedgerKey {
@@ -42,6 +44,48 @@ fn members_key(manager: &ScAddress, tag: &str) -> Result<LedgerKey> {
         key,
         durability: ContractDataDurability::Persistent,
     }))
+}
+
+/// The contracts the fleet manager lists under the tag, in its order. Empty when it keeps
+/// no list, as a tag owner that is not a Drydock fleet manager does not.
+fn manager_list(fork: &Fork, t: &TagInfo) -> Result<Vec<String>> {
+    let key = members_key(&t.owner_sc, &t.tag)?;
+    if !fork.knows(&key) {
+        bail!(
+            "the saved state does not hold the member list of tag {:?}, so members could be missing; fork the network again",
+            t.tag
+        );
+    }
+    let Some((entry, _)) = fork.get(&key).map_err(|e| anyhow!(e))? else {
+        return Ok(Vec::new());
+    };
+    let LedgerEntryData::ContractData(d) = entry.data else {
+        bail!("the member list entry is not contract data");
+    };
+    let ScVal::Vec(Some(items)) = d.val else {
+        bail!("the member list of tag {:?} is not a list", t.tag);
+    };
+    items
+        .iter()
+        .map(|v| match v {
+            ScVal::Address(a) => Ok(a.to_string()),
+            _ => Err(anyhow!(
+                "the member list of tag {:?} holds something other than addresses",
+                t.tag
+            )),
+        })
+        .collect()
+}
+
+/// SHA-256 of a member list as the fleet manager's `fleet_hash` computes it: over the XDR
+/// of the `Vec<Address>`.
+pub fn list_hash(members: &[String]) -> Result<[u8; 32]> {
+    let items = members
+        .iter()
+        .map(|m| parse_address(m).map(ScVal::Address))
+        .collect::<Result<Vec<_>>>()?;
+    let xdr = ScVal::Vec(Some(ScVec(items.try_into()?))).to_xdr(Limits::none())?;
+    Ok(Sha256::digest(&xdr).into())
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -88,6 +132,10 @@ pub struct TagInfo {
 pub struct Fleet {
     pub tag: Option<TagInfo>,
     pub members: Vec<Member>,
+    /// How many of `members`, from the first, are the fleet manager's list for the tag, whole
+    /// and in its order. An approval is bound to them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub on_manager_list: Option<usize>,
     /// Where the member list came from.
     pub membership: String,
 }
@@ -104,8 +152,8 @@ fn hash32(v: &ScVal) -> Option<[u8; 32]> {
     }
 }
 
-/// Resolve the tag (if any) and the members. Members come from `explicit` when given,
-/// otherwise from the Drydock fleet manager's `Members(tag)` list.
+/// Resolve the tag (if any) and the members: everything on the Drydock fleet manager's
+/// `Members(tag)` list, then the `explicit` contracts that are not on it.
 pub fn resolve(
     fork: &Fork,
     owner: Option<&str>,
@@ -138,38 +186,31 @@ pub fn resolve(
         _ => bail!("--manager and --tag go together"),
     };
 
-    let (addresses, membership) = if !explicit.is_empty() {
-        (explicit.to_vec(), "listed on the command line".to_string())
-    } else if let Some(t) = &tag_info {
-        let key = members_key(&t.owner_sc, &t.tag)?;
-        let list = match fork.get(&key).map_err(|e| anyhow!(e))? {
-            Some((entry, _)) => match entry.data {
-                LedgerEntryData::ContractData(d) => match d.val {
-                    ScVal::Vec(Some(items)) => items
-                        .iter()
-                        .filter_map(|v| match v {
-                            ScVal::Address(a) => Some(a.to_string()),
-                            _ => None,
-                        })
-                        .collect(),
-                    _ => vec![],
-                },
-                _ => vec![],
-            },
-            None => vec![],
-        };
-        if list.is_empty() {
-            bail!(
-                "the manager keeps no member list for {:?}; pass --member for each contract",
-                t.tag
-            );
+    let mut addresses = match &tag_info {
+        Some(t) => manager_list(fork, t)?,
+        None => Vec::new(),
+    };
+    let listed = addresses.len();
+    for a in explicit {
+        let a = parse_address(a)?.to_string();
+        if !addresses.contains(&a) {
+            addresses.push(a);
         }
-        (
-            list,
-            "read from the fleet manager's member list".to_string(),
-        )
-    } else {
-        bail!("pass --manager and --tag, or at least one --member");
+    }
+    let membership = match (&tag_info, listed, addresses.len() - listed) {
+        (None, _, 0) => bail!("pass --manager and --tag, or at least one --member"),
+        (Some(t), 0, 0) => bail!(
+            "the manager keeps no member list for {:?}; pass --member for each contract",
+            t.tag
+        ),
+        (None, _, _) => "listed on the command line".to_string(),
+        (Some(_), 0, _) => {
+            "listed on the command line; the manager keeps no member list for this tag".to_string()
+        }
+        (Some(_), _, 0) => "read from the fleet manager's member list".to_string(),
+        (Some(_), _, added) => format!(
+            "read from the fleet manager's member list, plus {added} listed on the command line"
+        ),
     };
 
     let instance_keys = addresses
@@ -216,6 +257,7 @@ pub fn resolve(
     Ok(Fleet {
         tag: tag_info,
         members,
+        on_manager_list: (listed > 0).then_some(listed),
         membership,
     })
 }

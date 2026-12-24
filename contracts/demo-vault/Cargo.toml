@@ -17,6 +17,8 @@ v2-key-rename = []
 v2-required-field = []
 v2-fee-regression = []
 v2-auth-regression = []
+# Only for drydock's adversarial tests: stores the same numbers as u128 instead of i128.
+adversarial-retype = []
 
 [dependencies]
 soroban-sdk = { workspace = true }

@@ -87,7 +87,8 @@ fn u128_of(p: &UInt128Parts) -> u128 {
     ((p.hi as u128) << 64) | p.lo as u128
 }
 
-/// Short, stable text for an ScVal. Used in reports and for comparisons.
+/// Short, stable text for an ScVal. Different values can read the same (`100` as an i128
+/// and as a u128), so compare the values themselves, not this text.
 pub fn show(v: &ScVal) -> String {
     match v {
         ScVal::Bool(b) => b.to_string(),
@@ -122,6 +123,27 @@ pub fn show(v: &ScVal) -> String {
         ScVal::LedgerKeyContractInstance => "<instance>".into(),
         ScVal::ExecutableTag(t) => format!("<tag {:?}>", t.to_utf8_string_lossy()),
         other => format!("{other:?}"),
+    }
+}
+
+/// Like [`show`], with the type after every value but a symbol, for two values that differ
+/// and read the same: `{balance: 100 (i128)}`.
+pub fn typed(v: &ScVal) -> String {
+    match v {
+        ScVal::Symbol(_) => show(v),
+        ScVal::Vec(Some(items)) => format!(
+            "[{}]",
+            items.iter().map(typed).collect::<Vec<_>>().join(", ")
+        ),
+        ScVal::Map(Some(ScMap(entries))) => format!(
+            "{{{}}}",
+            entries
+                .iter()
+                .map(|e| format!("{}: {}", typed(&e.key), typed(&e.val)))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+        other => format!("{} ({})", show(other), other.name().to_lowercase()),
     }
 }
 
@@ -161,6 +183,15 @@ mod tests {
         ] {
             assert_eq!(show(&arg_from_json(&arg).unwrap()), text);
         }
+    }
+
+    #[test]
+    fn typed_tells_apart_values_that_read_the_same() {
+        let signed = arg_from_json(&json!({"vec": [{"i128": 100}]})).unwrap();
+        let unsigned = arg_from_json(&json!({"vec": [{"u128": 100}]})).unwrap();
+        assert_eq!(show(&signed), show(&unsigned));
+        assert_eq!(typed(&signed), "[100 (i128)]");
+        assert_eq!(typed(&unsigned), "[100 (u128)]");
     }
 
     #[test]

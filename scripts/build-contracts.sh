@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/artifacts"
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP:?}"' EXIT
-mkdir -p "$OUT/demo-vault" "$OUT/fleet-manager"
+mkdir -p "$OUT/demo-vault" "$OUT/fleet-manager" "$OUT/adversarial"
 cd "$ROOT/contracts"
 
 build() { # build <package> <features or ""> <dest>
@@ -26,3 +26,5 @@ for candidate in v2-compatible v2-enum-reorder v2-key-rename v2-required-field v
   build demo-vault "$candidate" "$OUT/demo-vault/$candidate.wasm"
 done
 build fleet-manager "" "$OUT/fleet-manager/fleet-manager.wasm"
+# Not a demo candidate: crates/drydock/tests/adversarial.rs checks that it is blocked.
+build demo-vault adversarial-retype "$OUT/adversarial/retype.wasm"

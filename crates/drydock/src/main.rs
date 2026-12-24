@@ -39,7 +39,8 @@ struct Target {
     /// Executable tag the fleet follows.
     #[arg(long, requires = "manager")]
     tag: Option<String>,
-    /// Contract to rehearse. Repeat for several. Defaults to the manager's member list.
+    /// Contract to rehearse. Repeat for several. With --manager, these are added to the
+    /// manager's member list; they never replace it.
     #[arg(long = "member")]
     members: Vec<String>,
 }
@@ -91,7 +92,8 @@ enum Command {
         target: Target,
     },
     /// Sign a passing report's approval on the fleet manager with the checker key.
-    /// Refuses blocked reports. Signing goes through Stellar CLI, so keys stay in its keystore.
+    /// Refuses blocked reports and reports that left out a member on the manager's list.
+    /// Signing goes through Stellar CLI, so keys stay in its keystore.
     Approve {
         /// Report written by `drydock check`.
         #[arg(long, default_value = "drydock-report.json")]
@@ -118,32 +120,22 @@ fn approve(
     valid_for: u32,
     stellar_args: &[String],
 ) -> Result<i32> {
-    use sha2::{Digest, Sha256};
     let bytes = std::fs::read(report).with_context(|| format!("read {}", report.display()))?;
-    let r: serde_json::Value = serde_json::from_slice(&bytes)?;
-    let field = |path: &str| -> Result<String> {
-        r.pointer(path)
-            .and_then(|v| v.as_str())
-            .map(str::to_string)
-            .ok_or_else(|| anyhow::anyhow!("report has no {path}"))
-    };
-    let verdict = field("/verdict")?;
-    if verdict == "block" {
-        anyhow::bail!("the report blocks this upgrade; nothing to approve");
-    }
-    let manager = field("/fleet/tag/owner")?;
-    let tag = field("/fleet/tag/tag")?;
-    let from = field("/current_wasm")?;
-    let to = field("/candidate_wasm")?;
-    let hash = hex::encode(Sha256::digest(&bytes));
-    println!("Approving {tag:?} on {manager}: {from} -> {to}");
-    println!("Report sha256 {hash}, valid for {valid_for} ledgers");
+    let a = report::approval_request(&bytes)?;
+    println!(
+        "Approving {:?} on {}: {} -> {}",
+        a.tag, a.manager, a.from, a.to
+    );
+    println!(
+        "Report sha256 {}, {} member(s), verdict {}, valid for {valid_for} ledgers",
+        a.report, a.members, a.verdict
+    );
     let status = std::process::Command::new("stellar")
         .args([
             "contract",
             "invoke",
             "--id",
-            &manager,
+            &a.manager,
             "--source",
             source,
             "--network",
@@ -151,8 +143,9 @@ fn approve(
         ])
         .args(stellar_args)
         .args([
-            "--", "approve", "--tag", &tag, "--from", &from, "--to", &to, "--report", &hash,
+            "--", "approve", "--tag", &a.tag, "--from", &a.from, "--to", &a.to,
         ])
+        .args(["--report", &a.report, "--fleet", &a.fleet])
         .args(["--valid_for_ledgers", &valid_for.to_string()])
         .status()
         .context("run stellar (is Stellar CLI installed?)")?;

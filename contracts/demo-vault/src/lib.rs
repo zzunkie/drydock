@@ -73,6 +73,16 @@ pub struct Position {
     pub limit: i128,
 }
 
+/// `Position` with unsigned fields. The numbers read the same, but the next call can no
+/// longer load what this one stored. Used by drydock's adversarial tests, not by the demo.
+#[cfg(feature = "adversarial-retype")]
+#[contracttype]
+#[derive(Clone)]
+pub struct RetypedPosition {
+    pub balance: u128,
+    pub withdrawn: u128,
+}
+
 #[cfg(not(feature = "v2-key-rename"))]
 fn position_key() -> DataKey {
     DataKey::Position
@@ -103,7 +113,16 @@ fn load_position(env: &Env) -> Position {
 
 fn save_position(env: &Env, position: &Position) {
     let key = position_key();
+    #[cfg(not(feature = "adversarial-retype"))]
     env.storage().persistent().set(&key, position);
+    #[cfg(feature = "adversarial-retype")]
+    env.storage().persistent().set(
+        &key,
+        &RetypedPosition {
+            balance: position.balance as u128,
+            withdrawn: position.withdrawn as u128,
+        },
+    );
     env.storage()
         .persistent()
         .extend_ttl(&key, POSITION_TTL_THRESHOLD, POSITION_TTL);
