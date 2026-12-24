@@ -1,0 +1,55 @@
+# Replays the recorded Soroswap rehearsals from their saved forks with the drydock in this
+# commit, and checks that every verdict is the recorded one. Reads no network state.
+name: replay
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [crates/**, Cargo.lock, .github/workflows/replay.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  soroswap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [current, sdk30, sdk30-contracttype]
+    env:
+      RUN: ${{ matrix.run }}
+      REC: examples/soroswap/recorded
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Find the candidate
+        run: |
+          mkdir -p out
+          gunzip -c "$REC/$RUN.json.gz" > out/recorded.json
+          if [ "$RUN" = current ]; then
+            gunzip -c "$REC/current.fork.json.gz" | python3 -c '
+          import json, sys
+          want = json.load(open("out/recorded.json"))["candidate_wasm"]
+          codes = (e["entry"]["data"].get("contract_code") for e in json.load(sys.stdin)["snapshot"]["ledger_entries"])
+          open("out/candidate.wasm", "wb").write(bytes.fromhex(next(c["code"] for c in codes if c and c["hash"] == want)))'
+          else
+            cp "$REC/pair-$RUN.wasm" out/candidate.wasm
+          fi
+          echo "$(jq -r .candidate_wasm out/recorded.json)  out/candidate.wasm" | sha256sum -c -
+
+      - name: Replay
+        run: |
+          code=0
+          OUT="$PWD/out" NAME=replayed REPLAY="$REC/$RUN.fork.json.gz" TX_FILE="$REC/txs.txt" \
+            CANDIDATE="$PWD/out/candidate.wasm" ./examples/soroswap/rehearse.sh || code=$?
+          [ "$code" -le 1 ]
+
+      - name: Every verdict is the recorded one
+        run: |
+          verdicts='{v: .verdict, m: [.members[] | [.address, .verdict]], t: ([.transactions[] | [.hash, .verdict, .reproduced]] | sort)}'
+          diff <(jq "$verdicts" out/recorded.json) <(jq "$verdicts" out/replayed.json)
+          echo "$(jq '.members | length' out/replayed.json) pairs and $(jq '.transactions | length' out/replayed.json) transactions: same verdicts"
