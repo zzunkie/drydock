@@ -86,7 +86,7 @@ main > section.hero {
 }
 
 .hero {
-  padding-top: 72px;
+  padding-top: 44px;
   padding-bottom: 4px;
 }
 h1 {
@@ -117,6 +117,77 @@ h1 {
   content: '·';
   margin-right: 20px;
   color: #b9bfc8;
+}
+
+/* first screen: two builds over the same pairs */
+.trial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 40px;
+  margin-top: 28px;
+}
+.trial h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.trial p {
+  margin: 0 0 10px;
+}
+.field {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 12px);
+  gap: 3px;
+  align-content: start;
+  min-height: 102px;
+}
+.field i {
+  height: 12px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.field .picked {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+#trial-pair {
+  min-height: 116px;
+  margin-top: 18px;
+  overflow-x: auto;
+}
+.trial-table th,
+.trial-table td {
+  padding: 7px 16px 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  text-align: left;
+}
+.trial-table thead th {
+  color: var(--muted);
+}
+.trial-table tbody th {
+  font-weight: 400;
+}
+.trial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin: 16px 0 0;
+}
+.trial-actions button {
+  font: 600 14px system-ui, sans-serif;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+}
+.trial-note {
+  max-width: 800px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 h2 {
@@ -471,6 +542,12 @@ footer.wrap {
 @media (max-width: 720px) {
   h1 {
     font-size: 30px;
+  }
+  .trial {
+    grid-template-columns: 1fr;
+  }
+  .field {
+    min-height: 162px;
   }
   nav a:not(:last-child) {
     display: none;

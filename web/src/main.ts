@@ -154,10 +154,7 @@ async function loadDemo(): Promise<{ demo: Demo; reports: Map<string, Report> }>
 
 function renderFacts(demo: Demo, any: Report) {
   $('facts').innerHTML = [
-    'Stellar testnet and mainnet',
-    'soroban-sdk 30',
-    'CAP-85 shared executables',
-    `testnet run recorded ${esc(demo.at.slice(0, 10))} at ledger ${any.ledger.toLocaleString('en-US')}`,
+    `Testnet run recorded ${esc(demo.at.slice(0, 10))} at ledger ${any.ledger.toLocaleString('en-US')}`,
     ...(demo.run ? [`<a href="${esc(demo.run)}">by GitHub Actions</a>`] : []),
   ]
     .map((f) => `<span>${f}</span>`)
@@ -208,7 +205,7 @@ function renderMatrix(demo: Demo, reports: Map<string, Report>) {
     const verdict =
       r.verdict === 'block'
         ? `<td class="verdict v-block">Blocked on ${blocked} of ${r.members.length}</td>`
-        : `<td class="verdict v-pass">Safe to ship</td>`;
+        : `<td class="verdict v-pass">No differences found</td>`;
     const details = order
       .map((addr) => {
         const m = memberOf(r, addr);
@@ -479,6 +476,64 @@ function pairDetail(run: MainnetRun, i: number): string {
     .join('')}</tbody></table>${more}`;
 }
 
+/** The first screen: two builds over the same pairs, and one pair's results on each. */
+function renderTrial(runs: MainnetRun[]) {
+  const good = runs.find((r) => r.id === 'sdk30');
+  const bad = runs.find((r) => r.id === 'sdk30-contracttype');
+  if (!good || !bad) return;
+  const trial = $('trial');
+  for (const run of [good, bad]) {
+    trial.querySelector(`[data-run="${run.id}"]`)!.innerHTML = run.members
+      .map((m) => `<i class="dot-${m.v}" data-pair="${m.a}"></i>`)
+      .join('');
+  }
+
+  const FAILS = 'call fails on the candidate';
+  const cell = (v: Severity) =>
+    v === 'block' ? '<td class="bad">Call fails</td>' : '<td class="ok">Same result</td>';
+  const show = (pair: string) => {
+    const onGood = good.members.find((m) => m.a === pair);
+    const onBad = bad.members.find((m) => m.a === pair);
+    const read = onBad?.f.find((f) => f.c === 'get_reserves()' && f.w === FAILS);
+    if (!onGood || !read) return;
+    // A replayed transaction through this pair that matched the chain on the deployed code, a named swap if there is one.
+    const txs = (bad.transactions?.list ?? []).filter(
+      (t) => t.r && t.m.includes(pair) && t.f.some((f) => f.w === FAILS),
+    );
+    const tx = txs.find((t) => t.fn.startsWith('swap')) ?? txs[0];
+    const sameTx = good.transactions?.list.find((t) => t.h === tx?.h);
+    const txRow =
+      tx && sameTx
+        ? `<tr><th scope="row">Transaction <a href="${MAINNET_EXPLORER}/tx/${tx.h}" target="_blank" rel="noopener" class="mono">${esc(
+            short(tx.h, 4),
+          )}</a> <span class="mono">${esc(tx.fn)}</span></th>
+          <td class="mono">${esc(tx.f.find((f) => f.w === FAILS)!.b)}</td>${cell(sameTx.v)}${cell(tx.v)}</tr>`
+        : '';
+    $('trial-pair').innerHTML = `<table class="trial-table">
+      <thead><tr><th>Pair ${contractLink(pair)}</th><th>Deployed code</th><th>Ported</th><th>Rewritten keys</th></tr></thead>
+      <tbody><tr><th scope="row"><span class="mono">get_reserves()</span></th>
+        <td class="mono">${esc(read.b)}</td>${cell(onGood.v)}${cell(onBad!.v)}</tr>${txRow}</tbody></table>`;
+    trial.querySelectorAll('.picked').forEach((d) => d.classList.remove('picked'));
+    trial.querySelectorAll(`[data-pair="${pair}"]`).forEach((d) => d.classList.add('picked'));
+  };
+
+  // Start on a pair that a Soroswap router swap went through, then step through the other traded pairs.
+  const traded = [...new Set(bad.transactions?.list.filter((t) => t.r).flatMap((t) => t.m) ?? [])];
+  const swap = bad.transactions?.list.find((t) => t.r && t.fn === 'swap_exact_tokens_for_tokens');
+  let at = Math.max(0, traded.indexOf(swap?.m[0] ?? ''));
+  show(traded[at] ?? bad.members[0].a);
+  trial.addEventListener('click', (ev) => {
+    const pair = (ev.target as HTMLElement).dataset.pair;
+    if (pair) show(pair);
+  });
+  const next = $<HTMLButtonElement>('trial-next');
+  next.hidden = traded.length < 2;
+  next.addEventListener('click', () => {
+    at = (at + 1) % traded.length;
+    show(traded[at]);
+  });
+}
+
 async function renderMainnet() {
   const out = $('mainnet-out');
   let runs: MainnetRun[];
@@ -488,6 +543,7 @@ async function renderMainnet() {
     out.innerHTML = `<p class="error">Could not load the recorded mainnet runs: ${esc(String(e))}</p>`;
     return;
   }
+  renderTrial(runs);
   out.innerHTML = runs
     .map((run, r) => {
       const c = run.counts;
