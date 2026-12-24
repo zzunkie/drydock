@@ -1,5 +1,5 @@
 //! drydock: rehearse a Soroban upgrade against the live state of every contract that
-//! will run it, before the upgrade is published.
+//! will run it, before the upgrade happens.
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
@@ -74,9 +74,10 @@ enum Command {
         #[arg(long, conflicts_with = "offline")]
         verify: bool,
         /// Also replay up to this many of the fleet's latest successful transactions, found
-        /// through the events its members emitted. Each runs on the ledger state it saw, at
-        /// its own ledger, once on the current code and once with the members it touched on
-        /// the candidate. Offline, the transactions saved with the fork are used.
+        /// through the events its members emitted. Each runs at its own ledger, with the
+        /// entries it changed restored from its metadata, once on the current code and once
+        /// with the members it touched on the candidate. Offline, the transactions saved with
+        /// the fork are used.
         #[arg(long, default_value_t = 0)]
         replay: usize,
         /// How many ledgers back to look for transactions to replay (17280 is about a day).

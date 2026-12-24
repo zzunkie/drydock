@@ -4,7 +4,7 @@ Drydock is a command-line tool and GitHub Action that rehearses a Soroban contra
 
 An upgrade replaces a contract's code and keeps its stored data. If the new build renames a storage key or adds a field to a stored struct, it can no longer read what the old build wrote. Unit tests that start from fresh storage miss this, and [a diff of the two contract specs](#six-candidates-with-one-contract-spec) can miss it too. A build can also call a function that another live contract no longer has, as in [a rollback of K2's debt tokens](#rolling-back-k2s-debt-tokens).
 
-For contracts that share one executable through a [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) tag, the repository also has a fleet manager contract. It moves the tag to new code only after a separate checker key has approved the SHA-256 of a rehearsal report. The admin alone can roll back once after each upgrade.
+For contracts that share one executable through a [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) tag, the repository also has a fleet manager contract. It moves the tag only after a separate checker key has approved the SHA-256 of a rehearsal report.
 
 Drydock is for teams that run many upgradeable instances of one contract, such as AMM pools, vaults and smart wallets. Most contract upgrades on Stellar mainnet happen in such fleets: of the 1,870 contracts we found whose code had been replaced, 1,418 moved between the same two builds in groups of ten or more ([count](#fleet-upgrades-on-mainnet)). `drydock check` takes existing contracts by address and does not need the fleet manager.
 
@@ -206,7 +206,7 @@ The fleet manager contract (`contracts/fleet-manager`) deploys the members, owns
 
 The manager stores the report's hash, and the verdict is read off chain: `drydock approve` refuses a blocked report before the checker signs. The report lists every call it made and the ledger it forked, so anyone with the saved fork, the scenario file and the candidate can run the rehearsal again.
 
-The admin alone can roll back, once after each upgrade, to the code that ran before it. A rollback needs no report, so a bad upgrade can be undone at once. The previous code can fail as well, as it does on [K2's debt tokens](#rolling-back-k2s-debt-tokens), so check it in advance: run `drydock check` with the previous Wasm as the candidate.
+Returning a fleet to earlier code takes the same path as any upgrade: rehearse the earlier Wasm as the candidate, approve the report, then upgrade. The earlier build can fail too, as it does on [K2's debt tokens](#rolling-back-k2s-debt-tokens).
 
 After an upgrade the manager keeps a release record (from, to, report hash, ledger) in contract storage, so anyone can look up which report was approved for the code a fleet runs. The web page reads that record from testnet and compares the stored hash with the SHA-256 of the report file it serves.
 
@@ -244,7 +244,7 @@ stellar contract invoke --id <fleet manager> --source <admin> -- upgrade --tag s
 The same check runs on pull requests as a GitHub Action. It writes the verdict and a findings table to the job summary, uploads the report and the fork, and fails the job on a blocked report:
 
 ```yaml
-- uses: zzunkie/drydock@v0.3.0
+- uses: zzunkie/drydock@v0.3.1
   with:
     candidate: target/wasm32v1-none/release/pool.wasm
     manager: C...        # members: C... C... adds contracts, or works without a manager
@@ -263,7 +263,7 @@ Tested by the `ci` workflow on every push, without a network:
 
 - rehearsal of fleet members and standalone contracts, comparing results, authorizations, events, stored data and metered cost; archival warnings
 - replay of three mainnet transactions, one of them with a signed authorization entry
-- the fleet manager's approvals, checker replacement, release records, rollback and TTL extension
+- the fleet manager's approvals, checker replacement, release records and TTL extension, and that returning to earlier code needs an approval
 - a report that leaves members out, a rehearsal that compares nothing and a stored value that changes only its type
 
 Run on GitHub-hosted runners by separate workflows:

@@ -119,7 +119,6 @@ fn approved_upgrade_moves_every_member_in_one_call() {
     approve(&f, &f.v1, &f.v2, &report, 100);
     f.manager.upgrade(&f.tag, &f.v2);
     assert_eq!(versions(&f), [2, 2, 2]);
-    assert_eq!(f.manager.previous(&f.tag), Some(f.v1.clone()));
     assert_eq!(f.manager.approval(&f.tag), None);
     let release = f.manager.release(&f.tag).unwrap();
     assert_eq!(
@@ -136,8 +135,6 @@ fn approval_is_single_use() {
     let report = BytesN::from_array(&f.env, &[7u8; 32]);
     approve(&f, &f.v1, &f.v2, &report, 100);
     f.manager.upgrade(&f.tag, &f.v2);
-    f.manager.rollback(&f.tag);
-    assert_eq!(f.manager.release(&f.tag), None);
     let err = f.manager.try_upgrade(&f.tag, &f.v2).unwrap_err().unwrap();
     assert_eq!(err, Error::NoApproval.into());
 }
@@ -206,15 +203,19 @@ fn approval_needs_the_checker_and_upgrade_needs_the_admin() {
 }
 
 #[test]
-fn rollback_returns_to_the_previous_hash() {
+fn returning_to_earlier_code_needs_its_own_approval() {
     let f = fleet(2);
     let report = BytesN::from_array(&f.env, &[7u8; 32]);
     approve(&f, &f.v1, &f.v2, &report, 100);
     f.manager.upgrade(&f.tag, &f.v2);
-    f.manager.rollback(&f.tag);
+    let err = f.manager.try_upgrade(&f.tag, &f.v1).unwrap_err().unwrap();
+    assert_eq!(err, Error::NoApproval.into());
+    assert_eq!(versions(&f), [2, 2]);
+    let back = BytesN::from_array(&f.env, &[8u8; 32]);
+    approve(&f, &f.v2, &f.v1, &back, 100);
+    f.manager.upgrade(&f.tag, &f.v1);
     assert_eq!(versions(&f), [1, 1]);
-    let err = f.manager.try_rollback(&f.tag).unwrap_err().unwrap();
-    assert_eq!(err, Error::NoPrevious.into());
+    assert_eq!(f.manager.release(&f.tag).unwrap().report, back);
 }
 
 #[test]

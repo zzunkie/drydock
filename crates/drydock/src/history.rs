@@ -1,5 +1,5 @@
-//! Real traffic: a fleet's recent transactions, decoded so each one can run again on the
-//! ledger state it saw.
+//! Real traffic: a fleet's recent transactions, decoded so each one can run again at
+//! its own ledger.
 //!
 //! RPC serves only the current state, but a transaction's meta records every entry the
 //! transaction changed as it was just before (and after) it. Laying those earlier values

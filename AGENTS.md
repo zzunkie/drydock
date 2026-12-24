@@ -7,7 +7,7 @@ Drydock rehearses a Soroban contract upgrade against the live state of every con
 | Path | What it is |
 |---|---|
 | `crates/drydock` | The CLI and the rehearsal engine (Rust, soroban-sdk 30 testutils host) |
-| `contracts/fleet-manager` | Owns a CAP-85 executable tag; upgrades it only with a checker approval bound to a report hash and the members it covered. The admin alone can roll back once after each upgrade |
+| `contracts/fleet-manager` | Owns a CAP-85 executable tag; upgrades it only with a checker approval bound to a report hash and the members it covered |
 | `contracts/demo-vault` | A vault with six upgrade candidates behind cargo features (`v2-*`) |
 | `examples/demo-vault.toml` | Scenario file: calls to make and results allowed to change |
 | `examples/soroswap/` | Read-only rehearsal against Soroswap's 232 pairs on mainnet, and two candidates built from Soroswap's source |

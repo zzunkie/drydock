@@ -1,5 +1,5 @@
 //! Drydock: rehearse a Soroban upgrade against the live state of every contract that
-//! will run it, before the upgrade is published.
+//! will run it, before the upgrade happens.
 //!
 //! The pieces, in the order a check uses them:
 //! - [`source`]: fork ledger state from RPC (or a saved file) for local execution

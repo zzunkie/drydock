@@ -26,7 +26,7 @@ pub struct Report {
     /// Transactions that were asked for and could not be replayed, or show nothing.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub traffic: Vec<Finding>,
-    /// The fleet's recent transactions, each replayed on the state it saw.
+    /// The fleet's recent transactions, each replayed at its own ledger.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub transactions: Vec<TxReport>,
     pub verdict: Severity,
@@ -327,7 +327,7 @@ fn replay_text(r: &Report) -> String {
     let n = r.transactions.len();
     let reproduced = r.transactions.iter().filter(|t| t.reproduced).count();
     format!(
-        "Transactions: {n} transaction(s) from the fleet's traffic, each replayed on the ledger state it saw; on the current code {reproduced} of {n} give the result, events and ledger entries the chain recorded"
+        "Transactions: {n} transaction(s) from the fleet's traffic, each replayed at its own ledger with the entries it changed restored; on the current code {reproduced} of {n} give the result, events and ledger entries the chain recorded"
     )
 }
 

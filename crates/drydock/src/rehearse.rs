@@ -957,8 +957,8 @@ pub fn rehearse_member(
     })
 }
 
-/// One transaction from the fleet's recent traffic, run again on the ledger state it saw:
-/// once on the current code and once with the fleet members it touched on the candidate.
+/// One transaction from the fleet's recent traffic, run again at its own ledger
+/// with the entries it changed restored: once on the current code and once with the fleet members it touched on the candidate.
 #[derive(Debug, Clone, Serialize)]
 pub struct TxReport {
     pub hash: String,

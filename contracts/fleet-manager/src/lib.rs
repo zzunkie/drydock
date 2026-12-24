@@ -5,8 +5,9 @@
 //! whatever Wasm hash this contract stores under `tag`. Moving the tag upgrades the
 //! whole fleet in one transaction, so this contract refuses an upgrade unless a
 //! separate checker key has approved that exact move (from hash, to hash, the members
-//! the rehearsal covered) within the last day. The admin alone can only undo the last
-//! upgrade (`rollback`); replacing the checker needs the current checker too.
+//! the rehearsal covered) within the last day. Returning to earlier code is an upgrade
+//! like any other: the earlier build can fail on the state or the contracts it meets now.
+//! Replacing the checker needs the current checker too.
 
 use soroban_sdk::{
     contract, contracterror, contractevent, contractimpl, contracttype, panic_with_error,
@@ -30,7 +31,6 @@ pub enum Error {
     StaleApproval = 5,
     WrongTarget = 6,
     FleetChanged = 7,
-    NoPrevious = 8,
     ApprovalTooLong = 9,
     SameHash = 10,
     CheckerIsAdmin = 11,
@@ -72,7 +72,6 @@ enum Key {
     Checker,
     Members(String),
     Approval(String),
-    Previous(String),
     Release(String),
 }
 
@@ -101,14 +100,6 @@ pub struct Upgraded {
     pub to: BytesN<32>,
     pub report: BytesN<32>,
     pub members: u32,
-}
-
-#[contractevent(topics = ["rolled_back"])]
-pub struct RolledBack {
-    #[topic]
-    pub tag: String,
-    pub from: BytesN<32>,
-    pub to: BytesN<32>,
 }
 
 #[contract]
@@ -153,11 +144,7 @@ fn bump(env: &Env, tag: &String) {
         .extend_ttl(ENTRY_TTL_THRESHOLD, ENTRY_TTL);
     env.executable_refs()
         .extend_ttl(tag, ENTRY_TTL_THRESHOLD, ENTRY_TTL);
-    for key in [
-        Key::Members(tag.clone()),
-        Key::Previous(tag.clone()),
-        Key::Release(tag.clone()),
-    ] {
+    for key in [Key::Members(tag.clone()), Key::Release(tag.clone())] {
         if env.storage().persistent().has(&key) {
             env.storage()
                 .persistent()
@@ -276,9 +263,6 @@ impl FleetManager {
             panic_with_error!(&env, Error::FleetChanged);
         }
         env.storage().persistent().remove(&key);
-        env.storage()
-            .persistent()
-            .set(&Key::Previous(tag.clone()), &current);
         env.storage().persistent().set(
             &Key::Release(tag.clone()),
             &Release {
@@ -300,31 +284,6 @@ impl FleetManager {
         .publish(&env);
     }
 
-    /// Point `tag` back at the hash it ran before the last upgrade. The admin can do this
-    /// alone, once per upgrade, so a bad release can be undone without waiting for the checker.
-    pub fn rollback(env: Env, tag: String) {
-        admin(&env).require_auth();
-        let current = current_or_panic(&env, &tag);
-        let prev_key = Key::Previous(tag.clone());
-        let previous: BytesN<32> = match env.storage().persistent().get(&prev_key) {
-            Some(p) => p,
-            None => panic_with_error!(&env, Error::NoPrevious),
-        };
-        env.storage().persistent().remove(&prev_key);
-        // No report approved the code we return to, so there is no release to show.
-        env.storage()
-            .persistent()
-            .remove(&Key::Release(tag.clone()));
-        env.executable_refs().set(&tag, &previous);
-        bump(&env, &tag);
-        RolledBack {
-            tag,
-            from: current,
-            to: previous,
-        }
-        .publish(&env);
-    }
-
     /// Anyone can keep the tag, member list and manager alive. If the tag entry is
     /// archived, every member stops resolving its code.
     pub fn extend(env: Env, tag: String) {
@@ -334,8 +293,7 @@ impl FleetManager {
 
     /// Hand the checker role to another key. Needs the admin and the current checker:
     /// otherwise the admin could install a key of its own and approve its own upgrade.
-    /// If the checker key is lost it cannot be replaced, and the tag can no longer be
-    /// upgraded, only rolled back once.
+    /// If the checker key is lost it cannot be replaced, and the tag can no longer move.
     pub fn set_checker(env: Env, checker: Address) {
         let admin = admin(&env);
         admin.require_auth();
@@ -346,10 +304,6 @@ impl FleetManager {
 
     pub fn current(env: Env, tag: String) -> Option<BytesN<32>> {
         env.executable_refs().get(&tag)
-    }
-
-    pub fn previous(env: Env, tag: String) -> Option<BytesN<32>> {
-        env.storage().persistent().get(&Key::Previous(tag))
     }
 
     /// The approved upgrade behind the tag's current code, if it got there by `upgrade`.

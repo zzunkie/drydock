@@ -1,6 +1,6 @@
 [package]
 name = "drydock"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 publish = false
 description = "Rehearse a Soroban upgrade against the live state of every contract that will run it."
