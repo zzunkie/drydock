@@ -162,7 +162,7 @@ We rehearsed rolling back only the five tokens while the pool stays on its upgra
 | the code the tokens run now, as a control | 0 of 5 |
 | the build they ran before the December 19 upgrade | 5 of 5 |
 
-On the earlier build, `get_borrow_index()` and `total_supply()` fail on every token, because it calls `get_reserve_indices` on the pool and the upgraded pool no longer has that function. Both token builds have the same 34 functions with identical signatures, so comparing those does not show the problem. The tokens can be rolled back only together with the pool.
+On the earlier build, `get_borrow_index()` and `total_supply()` fail on every token, because it calls `get_reserve_indices` on the pool and the upgraded pool no longer has that function. Both token builds have the same 34 functions with identical signatures, so comparing those does not show the problem.
 
 The reports are in [`examples/k2`](examples/k2/README.md) ([run 51666535178](https://github.com/zzunkie/drydock/actions/runs/51666535178)). Drydock is not affiliated with Aquarius, K2, Soroswap or SushiSwap.
 
