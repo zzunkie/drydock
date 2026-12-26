@@ -97,7 +97,7 @@ for candidate in v2-compatible v2-enum-reorder v2-key-rename v2-required-field v
   CANDIDATES+=("$candidate")
 done
 
-say "Publishing a blocked candidate is refused on chain (no approval)"
+say "The manager refuses a candidate nobody approved"
 BAD=$(stellar contract upload --wasm artifacts/demo-vault/v2-fee-regression.wasm --source drydock-admin "${NET[@]}" 2>> "$LOG")
 if stellar contract invoke --id "$MANAGER" --source drydock-admin "${NET[@]}" -- \
   upgrade --tag stable --to "$BAD" > "$OUT/refused.txt" 2>&1; then
