@@ -8,7 +8,7 @@ For contracts that share one executable through a [CAP-85](https://github.com/st
 
 Drydock is for teams that run many upgradeable instances of one contract, such as AMM pools, vaults and smart wallets. Most contract upgrades on Stellar mainnet happen in such fleets: of the 1,870 contracts we found whose code had been replaced, 1,418 moved between the same two builds in groups of ten or more ([count](#fleet-upgrades-on-mainnet)). `drydock check` takes existing contracts by address and does not need the fleet manager.
 
-The live page at https://drydock-nu.vercel.app reads the testnet demo fleet from your browser. A 2:31 demo video is at https://youtu.be/vFuTzWcSqO0.
+The live page at https://drydock-nu.vercel.app reads the testnet demo fleet from your browser. A 2:44 demo video is at https://youtu.be/hPxup4_JpgM.
 
 | To check | Where to look |
 |---|---|
