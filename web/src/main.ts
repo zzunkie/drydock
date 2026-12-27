@@ -265,7 +265,7 @@ function renderGate(demo: Demo, reports: Map<string, Report>) {
   $('gate-out').innerHTML = `<ol class="steps">
     <li>
       <div class="step-what">The admin tries to upgrade to <span class="mono">v2-fee-regression</span> with no approval.</div>
-      <div class="step-result bad">Refused by the manager: <span class="mono">${esc(demo.refused.error)}</span>, NoApproval</div>
+      <div class="step-result bad">Refused by the manager in simulation: <span class="mono">${esc(demo.refused.error)}</span>, NoApproval</div>
     </li>
     <li>
       <div class="step-what">The checker runs <span class="mono">drydock approve</span> on the passing report for

@@ -11,6 +11,9 @@ Drydock rehearses a Soroban contract upgrade against the live state of every con
 | `contracts/demo-vault` | A vault with six upgrade candidates behind cargo features (`v2-*`) |
 | `examples/demo-vault.toml` | Scenario file: calls to make and results allowed to change |
 | `examples/soroswap/` | Read-only rehearsal against Soroswap's 232 pairs on mainnet, and two candidates built from Soroswap's source |
+| `examples/aquarius/` | Read-only rehearsal of three builds on 32 Aquarius pools on mainnet, with the recorded reports |
+| `examples/k2/` | Read-only rehearsal of rolling K2's five debt tokens back to their earlier build, with the recorded reports |
+| `examples/fleets/count.py` | Counts the contracts and fleets upgraded on mainnet |
 | `scripts/` | `build-contracts.sh`, `demo-testnet.sh`, `publish-demo.sh`, and `verify.sh`, which checks the recorded evidence with the released CLI |
 | `web/` | Static page (Vite, TypeScript, `@stellar/stellar-sdk` 17.5) |
 | `web/public/demo/` | The recorded testnet run: `demo.json`, one report and one saved fork per candidate |
@@ -63,6 +66,8 @@ CANDIDATE=.drydock/soroswap/pair-sdk30-contracttype.wasm ./examples/soroswap/reh
 ```
 
 Read-only: state comes from a public mainnet RPC and nothing is signed or sent. `examples/soroswap/README.md` has the recorded results.
+
+The `aquarius` and `k2-rollback` workflows rehearse 32 Aquarius pools and K2's five debt tokens the same way. Their recorded results are in `examples/aquarius/README.md` and `examples/k2/README.md`. From the saved forks, `./scripts/verify.sh` reruns the Aquarius build that renames a storage key and the K2 rollback check; the K2 check downloads one Wasm file.
 
 ## Conventions
 

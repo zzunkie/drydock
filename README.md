@@ -116,7 +116,7 @@ We counted the contracts on Stellar mainnet whose code has been replaced, from t
 
 StellarIndex recorded two of these upgrades pool by pool: [SushiSwap's 54 pools](https://github.com/Stellar-Index/StellarIndex/blob/main/docs/operations/wasm-audits/sushiswap_v3.md) moved within 147 ledgers, and [Aquarius's pools](https://github.com/Stellar-Index/StellarIndex/blob/main/docs/operations/wasm-audits/aquarius.md) within 1,355 ledgers in early December 2026. Each pool holds its own reserves and settings, so a build that works on the first can still fail on a later one.
 
-Old storage layouts are a known problem in these fleets. The build that 56 of the smart wallets moved to, [`c079d3a4…`](https://github.com/stellar-experimental/contract-wasms/blob/78a595f46a94c36010e5c4860e80db66d2f50adb/specs/c079d3a4136eb6ca68eb724acd3d8af11b0be4a0ed82605925a6dfd4dd83a97c.json), has a `migrate_signers` function that rewrites signer entries stored in an older layout. The doc comment in its spec says the function exists so that a wallet can later move to a stricter build "without decode failures".
+One of these fleets has already dealt with an old storage layout. The build that 56 of the smart wallets moved to, [`c079d3a4…`](https://github.com/stellar-experimental/contract-wasms/blob/78a595f46a94c36010e5c4860e80db66d2f50adb/specs/c079d3a4136eb6ca68eb724acd3d8af11b0be4a0ed82605925a6dfd4dd83a97c.json), has a `migrate_signers` function that rewrites signer entries stored in an older layout. The doc comment in its spec says the function exists so that a wallet can later move to a stricter build "without decode failures".
 
 `python3 examples/fleets/count.py` downloads the same commit of that repository and prints the counts in a few seconds. We named the fleets in the first column from their public functions and the two records above.
 
@@ -230,9 +230,9 @@ The unapproved upgrade to `v2-fee-regression` fails in simulation with `Error(Co
 Install the CLI with `cargo install --locked --path crates/drydock` from a clone (or `cargo install --locked --git https://github.com/zzunkie/drydock drydock`).
 
 ```sh
-export DRYDOCK_RPC=https://mainnet.sorobanrpc.com   # or pass --rpc; the default is testnet
-drydock check --member <contract> --member <contract> --candidate target/new.wasm
-drydock check --manager <fleet manager> --tag stable --candidate target/new.wasm --scenarios drydock.toml --verify
+# pass --rpc for mainnet; the default is testnet
+drydock check --rpc https://mainnet.sorobanrpc.com --member <contract> --member <contract> --candidate target/new.wasm
+drydock check --rpc https://mainnet.sorobanrpc.com --manager <fleet manager> --tag stable --candidate target/new.wasm --scenarios drydock.toml --verify
 ```
 
 Exit code 0 means pass (or warnings only), 1 means blocked, 2 means the check could not run or compared nothing. When the report passes, the checker approves it on the fleet manager. `drydock approve` refuses a blocked report or one that did not cover the manager's member list, hashes the report file and submits the approval through Stellar CLI:
@@ -297,4 +297,4 @@ action.yml                GitHub Action
 
 ## License
 
-Apache-2.0. The two pair builds in `examples/soroswap/recorded/` are modified from [soroswap/core](https://github.com/soroswap/core) (Apache-2.0). The saved forks hold mainnet ledger entries, including the deployed code of other projects' contracts.
+Drydock's own code is under Apache-2.0. The two pair builds in `examples/soroswap/recorded/` are modified from [soroswap/core](https://github.com/soroswap/core) (Apache-2.0), and the two patches in `examples/soroswap/` contain all the changes. The saved forks and the test fixture hold public mainnet ledger entries, including the deployed code of other projects' contracts; that code stays under each project's terms.
